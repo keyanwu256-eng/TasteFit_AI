@@ -6,7 +6,7 @@ import numpy as np
 from scipy.optimize import least_squares, minimize
 
 from contracts import Axis, IngredientAmount, IngredientMaster, RebalanceResult
-from contracts import RecipeDraft, TargetSpec, TasteVector
+from contracts import RecipeDraft, TargetSpec, TasteVector, finite_nonnegative, format_grams
 
 
 class NoFeasibleRecipe(ValueError):
@@ -41,19 +41,25 @@ def rebalance(
     fixed, excluded = set(target.fixed_ingredients), set(target.excluded_ingredients)
     if fixed & excluded:
         raise NoFeasibleRecipe("같은 재료를 고정 재료와 제외 재료로 동시에 지정할 수 없습니다.")
-    baseline = taste_vector(recipe)
+    baseline = taste_vector(recipe).normalized()
     axes = [Axis.SALTY, Axis.SWEET, Axis.UMAMI]
     if target.changes.get(Axis.SOUR):
         axes.append(Axis.SOUR)
-    goals = {
-        axis: baseline.ratios[axis] * (1 + target.changes.get(axis, 0))
-        for axis in axes if baseline.ratios.get(axis) is not None
-    }
+    goals = {}
+    for axis in axes:
+        ratio = baseline.ratios[axis]
+        if ratio is not None:
+            goal = finite_nonnegative(ratio * (1 + target.changes.get(axis, 0)))
+            if goal is not None:
+                goals[axis] = goal
     requested = {axis for axis, change in target.changes.items() if change}
     mass = sum(item.grams for item in original.values())
     min_mass, max_mass = mass * (1 - mass_tolerance), mass * (1 + mass_tolerance)
+    if not isfinite(max_mass):
+        raise ValueError("레시피의 총중량을 계산할 수 없습니다.")
+    constraint_tolerance = min(1e-7, min_mass * 1e-6)
     best = None
-    best_score = float("inf")
+    best_score = (float("inf"), float("inf"))
 
     candidates = [None]
     candidates.extend(
@@ -89,6 +95,12 @@ def rebalance(
         if sum(lower) > max_mass or sum(upper) < min_mass:
             continue
         initial = np.clip(starting, lower, upper)
+        if initial.sum() < min_mass:
+            room = upper - initial
+            initial += room * ((min_mass - initial.sum()) / room.sum())
+        elif initial.sum() > max_mass:
+            room = initial - lower
+            initial -= room * ((initial.sum() - max_mass) / room.sum())
         varied = lower < upper
         starting_values = np.asarray(starting)[varied]
         scale = np.where(starting_values > 0, starting_values, upper[varied])
@@ -100,22 +112,23 @@ def rebalance(
             grams[varied] = values
             amounts = []
             for name, quantity in zip(names, grams):
-                if quantity <= 1e-8 and name not in fixed:
+                if quantity <= 0 or (name not in original and quantity <= 1e-8):
                     continue
                 prior = original.get(name)
-                if prior and abs(prior.grams - quantity) <= 1e-9:
+                if prior and prior.grams == quantity:
                     amounts.append(prior)
                 else:
-                    amounts.append(IngredientAmount(name, f"{quantity:.2f} g", float(quantity), "조정 결과"))
+                    amounts.append(IngredientAmount(name, format_grams(quantity), float(quantity), "조정 결과"))
             return replace(recipe, ingredients=tuple(amounts), steps=())
 
         def residual(values):
-            taste = taste_vector(draft_for(values))
+            draft = draft_for(values)
+            taste = taste_vector(draft).normalized() if draft.ingredients else None
             errors = []
             for axis, goal in goals.items():
-                ratio = taste.ratios.get(axis)
-                if ratio is None or not isfinite(ratio):
-                    errors.append(10.0)
+                ratio = taste.ratios[axis] if taste else None
+                if ratio is None:
+                    errors.append(10.0 + goal)
                     continue
                 weight = 1.0 if axis in requested else 0.1
                 if axis == Axis.SOUR:
@@ -133,40 +146,59 @@ def rebalance(
             total = sum(item.grams for item in draft.ingredients)
             margins = [total - min_mass, max_mass - total]
             if target.max_salinity_pct is not None:
-                salinity = taste_vector(draft).salinity_pct
-                margins.append(
-                    target.max_salinity_pct - salinity
-                    if salinity is not None and isfinite(salinity) else -1e6
-                )
+                salinity = taste_vector(draft).normalized().salinity_pct if draft.ingredients else None
+                margins.append(target.max_salinity_pct - salinity if salinity is not None else -1e6)
             return np.asarray(margins)
+
+        def feasible(values):
+            return (np.isfinite(values).all()
+                    and np.all(values >= lower[varied])
+                    and np.all(values <= upper[varied])
+                    and np.all(constraints(values) >= -constraint_tolerance))
 
         values = initial[varied]
         if varied.any():
             solution = least_squares(residual, values, bounds=(lower[varied], upper[varied]))
-            values = solution.x
-            if np.any(constraints(values) < -1e-8):
+            if solution.success and feasible(solution.x):
+                values = solution.x
+            else:
                 constrained = minimize(
                     score, values, method="SLSQP", bounds=list(zip(lower[varied], upper[varied])),
                     constraints={"type": "ineq", "fun": constraints}, options={"ftol": 1e-10},
                 )
+                if not constrained.success:
+                    continue
                 values = constrained.x
-        if np.any(constraints(values) < -1e-7):
+        if not feasible(values):
             continue
-        candidate_score = score(values) + (0.002 if swap else 0)
-        if candidate_score < best_score:
-            best = draft_for(values), swap
+        draft = draft_for(values)
+        taste = taste_vector(draft).normalized()
+        missing = sum(taste.ratios[axis] is None for axis in goals)
+        candidate_score = (missing, score(values) + (0.002 if swap else 0))
+        if best is None or candidate_score < best_score:
+            best = draft, swap, taste
             best_score = candidate_score
 
     if best is None:
         raise NoFeasibleRecipe("총중량과 염도 제약을 충족하는 재료 조합이 없습니다.")
-    adjusted, swap = best
-    taste = taste_vector(adjusted)
+    adjusted, swap, taste = best
+    unavailable = tuple(
+        axis for axis in axes
+        if (axis in requested and axis not in goals) or (axis in goals and taste.ratios[axis] is None)
+    )
     unmet = tuple(
         axis for axis in Axis if axis in requested and (
-            axis not in goals or taste.ratios.get(axis) is None
-            or (taste.ratios[axis] - goals[axis]) * (1 if target.changes[axis] < 0 else -1)
+            axis not in axes or (axis not in unavailable
+            and (taste.ratios[axis] - goals[axis]) * (1 if target.changes[axis] < 0 else -1)
             > abs(goals[axis]) * 0.05
-        )
+        ))
     )
     swaps = (swap,) if swap and any(item.name == swap[1] for item in adjusted.ingredients) else ()
-    return RebalanceResult(adjusted.ingredients, swaps, contributions(adjusted), taste, unmet)
+    shares = {
+        axis: {
+            name: valid for name, share in by_ingredient.items()
+            if (valid := finite_nonnegative(share, maximum=1)) is not None
+        }
+        for axis, by_ingredient in contributions(adjusted).items()
+    }
+    return RebalanceResult(adjusted.ingredients, swaps, shares, taste, unmet, unavailable)

@@ -1,6 +1,6 @@
 import plotly.graph_objects as go
 
-from contracts import Axis, TargetSpec, TasteVector
+from contracts import Axis, TargetSpec, TasteVector, finite_nonnegative
 
 
 LABELS = {
@@ -15,8 +15,8 @@ REFERENCE_AXES = (Axis.SOUR, Axis.BITTER)
 
 def target_ratios(original: TasteVector, target: TargetSpec) -> dict[Axis, float | None]:
     return {
-        axis: None if ratio is None else ratio * (1 + target.changes.get(axis, 0))
-        for axis, ratio in original.ratios.items()
+        axis: None if ratio is None else finite_nonnegative(ratio * (1 + target.changes.get(axis, 0)))
+        for axis, ratio in original.normalized().ratios.items()
     }
 
 
@@ -31,10 +31,10 @@ def radar_chart(
         mode="lines", line=dict(color="#85968D", dash="dot", width=1), hoverinfo="skip",
     )
     series = [
-        ("기존 레시피", original.ratios, "#557499", "rgba(85,116,153,0.14)"),
+        ("기존 레시피", original.normalized().ratios, "#557499", "rgba(85,116,153,0.14)"),
     ]
     if revised is not None:
-        series.append(("조정 결과", revised.ratios, "#087457", "rgba(8,116,87,0.14)"))
+        series.append(("조정 결과", revised.normalized().ratios, "#087457", "rgba(8,116,87,0.14)"))
     if target is not None:
         series.append(("입력한 목표", target_ratios(original, target), "#A35423", None))
 

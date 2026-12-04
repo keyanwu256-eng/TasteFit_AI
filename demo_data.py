@@ -1,10 +1,10 @@
 """화면 시연용 모의 데이터입니다. 계수는 실제 영양 성분이나 관능 평가 수치를 나타내지 않습니다."""
 
-from contracts import Axis, IngredientAmount, IngredientProfile, RebalanceResult, RecipeDraft, TasteVector
+from contracts import Axis, IngredientAmount, IngredientProfile, RebalanceResult, RecipeDraft, TasteVector, format_grams
 
 
 def ingredient(name: str, grams: float) -> IngredientAmount:
-    return IngredientAmount(name, f"{grams:g} g", grams, "모의 데이터")
+    return IngredientAmount(name, format_grams(grams), grams, "모의 데이터")
 
 
 ORIGINAL = RecipeDraft(
@@ -13,6 +13,7 @@ ORIGINAL = RecipeDraft(
      ingredient("대파", 15), ingredient("굴소스", 12), ingredient("식용유", 8)),
     ("식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
      "밥과 굴소스를 넣고 골고루 섞으며 볶아요."),
+    recipe_id="demo-shrimp-rice",
 )
 
 CHICKEN = RecipeDraft(
@@ -21,6 +22,7 @@ CHICKEN = RecipeDraft(
      ingredient("대파", 15), ingredient("간장", 12), ingredient("식용유", 8)),
     ("잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
      "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."),
+    recipe_id="demo-chicken-rice",
 )
 
 MUSHROOM = RecipeDraft(
@@ -29,6 +31,7 @@ MUSHROOM = RecipeDraft(
      ingredient("마늘", 8), ingredient("소금", 2), ingredient("식용유", 8)),
     ("식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
      "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."),
+    recipe_id="demo-mushroom-rice",
 )
 
 BI_BIM_BAP = RecipeDraft(
@@ -37,6 +40,7 @@ BI_BIM_BAP = RecipeDraft(
      ingredient("당근", 35), ingredient("고추장", 18), ingredient("참기름", 5)),
     ("채소를 익히고 잘게 썬 소고기를 볶아요.",
      "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."),
+    recipe_id="demo-bibimbap",
 )
 
 TOMATO_EGGS = RecipeDraft(
@@ -45,6 +49,7 @@ TOMATO_EGGS = RecipeDraft(
      ingredient("소금", 2), ingredient("설탕", 4), ingredient("식용유", 8)),
     ("달걀을 부드럽게 익혀 덜어 둬요.",
      "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."),
+    recipe_id="demo-tomato-eggs",
 )
 
 PEPPER_BEEF = RecipeDraft(
@@ -53,6 +58,7 @@ PEPPER_BEEF = RecipeDraft(
      ingredient("마늘", 8), ingredient("굴소스", 15), ingredient("식용유", 8)),
     ("식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
      "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."),
+    recipe_id="demo-pepper-beef",
 )
 
 TOMATO_PASTA = RecipeDraft(
@@ -62,6 +68,7 @@ TOMATO_PASTA = RecipeDraft(
      ingredient("소금", 2), ingredient("올리브유", 10)),
     ("올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
      "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."),
+    recipe_id="demo-tomato-pasta",
 )
 
 MUSHROOM_CHICKEN = RecipeDraft(
@@ -71,6 +78,7 @@ MUSHROOM_CHICKEN = RecipeDraft(
      ingredient("소금", 2), ingredient("올리브유", 8)),
     ("올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
      "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."),
+    recipe_id="demo-mushroom-chicken",
 )
 
 OYAKODON = RecipeDraft(
@@ -80,6 +88,7 @@ OYAKODON = RecipeDraft(
      ingredient("설탕", 4)),
     ("다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
      "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."),
+    recipe_id="demo-oyakodon",
 )
 
 PAD_KRA_PAO = RecipeDraft(
@@ -89,6 +98,7 @@ PAD_KRA_PAO = RecipeDraft(
      ingredient("굴소스", 8), ingredient("설탕", 3), ingredient("식용유", 8)),
     ("식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
      "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."),
+    recipe_id="demo-pad-kra-pao",
 )
 
 RECIPES_BY_CUISINE = {
@@ -160,10 +170,10 @@ SUBSTITUTIONS = {
     "토마토 페이스트": ("무염 토마토 페이스트",),
 }
 ADDITIONS_BY_RECIPE = {
-    recipe.name: {"표고버섯 가루": 6.0}
+    recipe.recipe_id: {"표고버섯 가루": 6.0}
     for recipe in (ORIGINAL, CHICKEN, MUSHROOM, BI_BIM_BAP, PEPPER_BEEF, MUSHROOM_CHICKEN)
 }
-ADDITIONS_BY_RECIPE[TOMATO_EGGS.name] = {"무염 토마토 페이스트": 10.0}
+ADDITIONS_BY_RECIPE[TOMATO_EGGS.recipe_id] = {"무염 토마토 페이스트": 10.0}
 
 
 def axis_amounts(recipe: RecipeDraft, index: int) -> dict[str, float]:
@@ -197,16 +207,16 @@ def demo_change_summary(recipe: RecipeDraft, result: RebalanceResult) -> tuple[s
     adjusted = {item.name: item.grams for item in result.ingredients}
     replaced = dict(result.substitutions)
     descriptions = [
-        f"{old} {originals[old]:.2f} g을(를) {new} {adjusted[new]:.2f} g으로 대체했어요."
+        f"{old} {format_grams(originals[old])}을(를) {new} {format_grams(adjusted[new])}으로 대체했어요."
         for old, new in replaced.items()
     ]
     for name, amount in adjusted.items():
         if name in replaced.values():
             continue
         if name not in originals:
-            descriptions.append(f"{name} {amount:.2f} g을(를) 추가했어요.")
+            descriptions.append(f"{name} {format_grams(amount)}을(를) 추가했어요.")
         elif round(amount, 2) != round(originals[name], 2):
-            descriptions.append(f"{name}을(를) {originals[name]:.2f} g에서 {amount:.2f} g으로 조절했어요.")
+            descriptions.append(f"{name}을(를) {format_grams(originals[name])}에서 {format_grams(amount)}으로 조절했어요.")
     for name in originals.keys() - adjusted.keys() - replaced.keys():
         descriptions.append(f"{name}을(를) 제외했어요.")
     return tuple(descriptions)

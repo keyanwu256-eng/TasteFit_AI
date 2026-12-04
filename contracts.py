@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from math import isfinite
 from typing import Mapping, Protocol
 
 
@@ -37,6 +38,7 @@ class RecipeDraft:
     name: str
     ingredients: tuple[IngredientAmount, ...]
     steps: tuple[str, ...]
+    recipe_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -46,6 +48,29 @@ class TasteVector:
     salinity_pct: float | None = None
     sugars_g_per_100g: float | None = None
     missing_mass_fraction: float | None = None
+
+    def normalized(self) -> "TasteVector":
+        """누락되거나 유효하지 않은 맛 수치를 None으로 통일합니다."""
+        return TasteVector(
+            {axis: finite_nonnegative(self.ratios.get(axis)) for axis in Axis},
+            {axis: self.confidence[axis] for axis in Axis if axis in self.confidence},
+            finite_nonnegative(self.salinity_pct),
+            finite_nonnegative(self.sugars_g_per_100g),
+            finite_nonnegative(self.missing_mass_fraction, maximum=1),
+        )
+
+
+def finite_nonnegative(value: float | None, *, maximum: float = float("inf")) -> float | None:
+    if value is None or isinstance(value, bool) or not isfinite(value) or not 0 <= value <= maximum:
+        return None
+    return float(value)
+
+
+def format_grams(grams: float) -> str:
+    """계산용 중량은 그대로 유지하고 화면에서 소수점 둘째 자리까지 표시합니다."""
+    if 0 < grams < 0.005:
+        return "< 0.01 g"
+    return f"{grams:.2f}".rstrip("0").rstrip(".") + " g"
 
 
 @dataclass(frozen=True)
@@ -63,6 +88,7 @@ class RebalanceResult:
     contributions: Mapping[Axis, Mapping[str, float]]
     taste: TasteVector
     unmet_axes: tuple[Axis, ...]
+    unavailable_axes: tuple[Axis, ...] = ()
 
 
 @dataclass(frozen=True)

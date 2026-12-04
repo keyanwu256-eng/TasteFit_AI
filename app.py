@@ -1,8 +1,10 @@
+from collections import Counter
+from dataclasses import replace
 from html import escape
 
 import streamlit as st
 
-from contracts import Axis, RecipeDraft, TargetSpec, TasteVector
+from contracts import Axis, RecipeDraft, TargetSpec, TasteVector, format_grams
 from demo_data import ADDITIONS_BY_RECIPE, MASTER, RECIPES_BY_CUISINE, SUBSTITUTIONS
 from demo_data import demo_change_summary, demo_contributions, demo_taste
 from optimizer import NoFeasibleRecipe, rebalance
@@ -14,12 +16,13 @@ CUISINE_OPTIONS = ("전체", "한식", "중식", "일식", "동남아식", "양�
 
 def recipe_card(recipe: RecipeDraft, other: RecipeDraft | None, heading: str) -> None:
     st.caption(heading)
-    st.markdown(f"#### {recipe.name}")
-    other_amounts = {item.name: round(item.grams, 2) for item in other.ingredients} if other else {}
+    st.html(f"<h4>{escape(recipe.name)}</h4>")
+    other_amounts = {item.name: format_grams(item.grams) for item in other.ingredients} if other else {}
     rows = []
     for item in recipe.ingredients:
-        changed = other is not None and other_amounts.get(item.name) != round(item.grams, 2)
-        name, amount = escape(item.name), escape(item.amount)
+        amount = format_grams(item.grams)
+        changed = other is not None and other_amounts.get(item.name) != amount
+        name, amount = escape(item.name), escape(amount)
         if changed:
             name = f"<mark>{name}</mark>"
         rows.append(f'<div class="ingredient"><span>{name}</span><span>{amount}</span></div>')
@@ -30,7 +33,13 @@ def recipe_card(recipe: RecipeDraft, other: RecipeDraft | None, heading: str) ->
                 st.write(f"{index}. {step}")
 
 
+def format_taste(value: float | None, digits: int = 2, unit: str = "") -> str:
+    return "자료 없음" if value is None else f"{value:.{digits}f}{unit}"
+
+
 def show_comparison(original: TasteVector, target: TargetSpec | None, adjusted: TasteVector | None) -> None:
+    original = original.normalized()
+    adjusted = adjusted.normalized() if adjusted else None
     chart_column, values_column = st.columns([1.55, 1], vertical_alignment="center")
     with chart_column:
         st.plotly_chart(
@@ -44,9 +53,9 @@ def show_comparison(original: TasteVector, target: TargetSpec | None, adjusted: 
         for axis, label in LABELS.items():
             cells = (
                 f"{label} · 참고" if axis in REFERENCE_AXES else label,
-                f"{original.ratios[axis]:.2f}",
-                f"{ratios[axis]:.2f}" if axis in ratios else "—",
-                f"{adjusted.ratios[axis]:.2f}" if adjusted else "—",
+                format_taste(original.ratios[axis]),
+                format_taste(ratios[axis]) if axis in ratios else "—",
+                format_taste(adjusted.ratios[axis]) if adjusted else "—",
             )
             rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")
         st.html(
@@ -57,8 +66,10 @@ def show_comparison(original: TasteVector, target: TargetSpec | None, adjusted: 
         st.caption("모의 기준선 1.0 · 같은 레시피의 조정 전후를 비교해요. 신맛과 쓴맛은 참고 지표예요.")
         if adjusted:
             st.caption(
-                f"모의 염도 {original.salinity_pct:.2f}% → {adjusted.salinity_pct:.2f}% · "
-                f"모의 당류 {original.sugars_g_per_100g:.1f} → {adjusted.sugars_g_per_100g:.1f} g/100 g"
+                f"모의 염도 {format_taste(original.salinity_pct, unit='%')} → "
+                f"{format_taste(adjusted.salinity_pct, unit='%')} · "
+                f"모의 당류 {format_taste(original.sugars_g_per_100g, 1, ' g/100 g')} → "
+                f"{format_taste(adjusted.sugars_g_per_100g, 1, ' g/100 g')}"
             )
 
 
@@ -92,18 +103,27 @@ settings, results = st.columns([1, 2.25], gap="large")
 with settings, st.container(border=True):
     st.subheader("레시피와 목표 설정")
     cuisine = st.selectbox("요리 스타일", CUISINE_OPTIONS)
-    recipes = {
-        recipe.name: recipe
+    entries = [
+        recipe
         for category, category_recipes in RECIPES_BY_CUISINE.items()
         if cuisine == "전체" or category == cuisine
         for recipe in category_recipes
-    }
-    if not recipes:
+    ]
+    if not entries:
         st.info("이 요리 스타일에 등록된 레시피가 없어요.")
         st.stop()
-    original = recipes[st.selectbox("기존 레시피", list(recipes))]
+    recipes = {recipe.recipe_id: recipe for recipe in entries}
+    if "" in recipes or len(recipes) != len(entries):
+        st.error("레시피 ID가 비어 있거나 중복되어 목록을 표시할 수 없어요.")
+        st.stop()
+    name_counts = Counter(recipe.name for recipe in entries)
+    recipe_labels = {
+        identifier: f"{recipe.name} ({identifier})" if name_counts[recipe.name] > 1 else recipe.name
+        for identifier, recipe in recipes.items()
+    }
+    original = recipes[st.selectbox("기존 레시피", list(recipes), format_func=recipe_labels.__getitem__)]
     saved = st.session_state.setdefault("recipe_results", {})
-    applied_target, applied_result = saved.get(original.name, (None, None))
+    applied_target, applied_result = saved.get(original.recipe_id, (None, None))
     mode = st.radio("목표 입력 방식", ["슬라이더", "자연어"], horizontal=True)
     if mode == "슬라이더":
         with st.form("target"):
@@ -118,7 +138,7 @@ with settings, st.container(border=True):
                 percent = st.slider(
                     f"{label} · 참고" if reference else label,
                     -50, 50, default, step=5, format="%d%%", disabled=reference,
-                    key=f"axis_{axis.value}_{original.name}",
+                    key=f"axis_{axis.value}_{original.recipe_id}",
                 )
                 if not reference and percent:
                     changes[axis] = percent / 100
@@ -127,12 +147,12 @@ with settings, st.container(border=True):
                 try:
                     applied_result = rebalance(
                         original, applied_target, MASTER, demo_taste, SUBSTITUTIONS,
-                        ADDITIONS_BY_RECIPE.get(original.name, {}),
+                        ADDITIONS_BY_RECIPE.get(original.recipe_id, {}),
                         demo_contributions,
                     )
                 except NoFeasibleRecipe:
                     applied_result = None
-                saved[original.name] = (applied_target, applied_result)
+                saved[original.recipe_id] = (applied_target, applied_result)
         if applied_target is not None and applied_result is None:
             st.warning("현재 제약을 만족하는 재료 조합을 찾지 못했어요.")
     else:
@@ -140,7 +160,7 @@ with settings, st.container(border=True):
         st.caption("자연어 입력은 LLM 연결 후 목표 맛으로 변환돼요.")
 
 target, adjusted = (applied_target, applied_result) if mode == "슬라이더" else (None, None)
-adjusted_recipe = RecipeDraft(original.name, adjusted.ingredients, ()) if adjusted else None
+adjusted_recipe = replace(original, ingredients=adjusted.ingredients, steps=()) if adjusted else None
 
 with results:
     original_tab, comparison_tab = st.tabs(["레시피 비교", "오미 레이더"])
@@ -163,6 +183,9 @@ with results:
                 if adjusted.unmet_axes:
                     labels = ", ".join(LABELS[axis] for axis in adjusted.unmet_axes)
                     st.warning(f"목표에 미치지 못한 맛: {labels}")
+                if adjusted.unavailable_axes:
+                    labels = ", ".join(LABELS[axis] for axis in adjusted.unavailable_axes)
+                    st.warning(f"맛 자료가 없어 평가할 수 없는 항목: {labels}")
     with comparison_tab, st.container(border=True):
         st.markdown("#### 다섯 가지 맛 비교")
         show_comparison(demo_taste(original), target, adjusted.taste if adjusted else None)
