@@ -63,6 +63,16 @@ class OptimizerTests(unittest.TestCase):
             with self.assertRaises(NoFeasibleRecipe):
                 solve(ORIGINAL, TargetSpec({Axis.SALTY: -.3}))
 
+    def test_tight_mass_and_salinity_constraints(self):
+        original_mass = sum(item.grams for item in ORIGINAL.ingredients)
+        result = solve(
+            ORIGINAL, TargetSpec({Axis.SALTY: -.3, Axis.UMAMI: .25}, max_salinity_pct=.55),
+            mass_tolerance=.005,
+        )
+        self.assertLessEqual(result.taste.salinity_pct, .5500001)
+        adjusted_mass = sum(item.grams for item in result.ingredients)
+        self.assertLessEqual(abs(adjusted_mass - original_mass), original_mass * .005 + 1e-7)
+
     def test_all_demo_recipes_and_chart_values(self):
         for recipes in RECIPES_BY_CUISINE.values():
             for recipe in recipes:

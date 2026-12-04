@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from enum import Enum
 from math import isfinite
+from numbers import Real
 from typing import Mapping, Protocol
 
 
@@ -61,7 +62,7 @@ class TasteVector:
 
 
 def finite_nonnegative(value: float | None, *, maximum: float = float("inf")) -> float | None:
-    if value is None or isinstance(value, bool) or not isfinite(value) or not 0 <= value <= maximum:
+    if not isinstance(value, Real) or isinstance(value, bool) or not isfinite(value) or not 0 <= value <= maximum:
         return None
     return float(value)
 

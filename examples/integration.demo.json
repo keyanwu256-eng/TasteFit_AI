@@ -1,0 +1,39 @@
+{
+  "data_kind": "simulated",
+  "notice": "연동 형식 확인용 모의 예시입니다. 수치는 성분표나 실험 결과가 아닙니다.",
+  "ingredient_master": {
+    "밥": {"per_100g": {"sodium_mg": null, "sugars_g": null, "free_glutamate_mg": null, "imp_mg": null, "gmp_mg": null}, "unit_grams": {}, "quantity_ratio_bounds": [1, 1], "sources": {}},
+    "굴소스": {"per_100g": {"sodium_mg": 1000, "sugars_g": null, "free_glutamate_mg": null, "imp_mg": null, "gmp_mg": null}, "unit_grams": {}, "quantity_ratio_bounds": [0, 2], "sources": {"sodium_mg": "임의 모의 수치"}}
+  },
+  "recipe_draft": {
+    "recipe_id": "demo-integration-001",
+    "name": "연동 테스트용 모의 볶음밥",
+    "ingredients": [
+      {"name": "밥", "amount": "200 g", "grams": 200, "amount_source": "모의 예시"},
+      {"name": "굴소스", "amount": "10 g", "grams": 10, "amount_source": "모의 예시"}
+    ],
+    "steps": ["밥에 굴소스를 넣고 볶아요."]
+  },
+  "taste_vector": {
+    "ratios": {"sweet": 0.9, "salty": 1.2, "sour": null, "bitter": null, "umami": 1.0},
+    "confidence": {"sweet": "모의 자료", "salty": "모의 자료", "umami": "모의 자료"},
+    "salinity_pct": 0.5,
+    "sugars_g_per_100g": null,
+    "missing_mass_fraction": null
+  },
+  "target_spec": {
+    "changes": {"salty": -0.2}, "fixed_ingredients": ["밥"], "excluded_ingredients": [],
+    "max_salinity_pct": null
+  },
+  "rebalance_result": {
+    "ingredients": [
+      {"name": "밥", "amount": "200 g", "grams": 200, "amount_source": "모의 예시"},
+      {"name": "굴소스", "amount": "8 g", "grams": 8, "amount_source": "모의 예시"}
+    ],
+    "substitutions": [],
+    "contributions": {"salty": {"굴소스": 1.0}},
+    "taste": {"ratios": {"salty": 0.96}, "confidence": {"salty": "모의 자료"}},
+    "unmet_axes": [],
+    "unavailable_axes": []
+  }
+}
