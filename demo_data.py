@@ -1,4 +1,4 @@
-"""Synthetic UI fixtures. Coefficients have no nutritional or sensory meaning."""
+"""화면 시연용 모의 데이터입니다. 계수는 실제 영양 성분이나 관능 평가 수치를 나타내지 않습니다."""
 
 from contracts import Axis, IngredientAmount, IngredientProfile, RebalanceResult, RecipeDraft, TasteVector
 
@@ -99,7 +99,7 @@ RECIPES_BY_CUISINE = {
     "양식": (TOMATO_PASTA, MUSHROOM_CHICKEN),
 }
 
-# Values are arbitrary per-gram coefficients, in Axis order.
+# Axis의 선언 순서에 따른 1 g당 임의의 맛 계수입니다.
 COEFFICIENTS = {
     "밥": (0.85, 0.10, 0.28, 0.26, 0.39),
     "손질 새우": (0.70, 1.00, 0.43, 0.25, 1.80),

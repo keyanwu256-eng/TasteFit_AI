@@ -72,7 +72,7 @@ class RecipeWriteup:
 
 
 class TeammateServices(Protocol):
-    """Provisional adapter boundary. Map the teammate's final schema here."""
+    """팀원의 최종 데이터 형식에 맞춰 연결할 임시 인터페이스입니다."""
 
     def parse_recipe(self, text: str) -> RecipeDraft: ...
 

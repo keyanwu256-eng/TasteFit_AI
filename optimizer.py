@@ -24,23 +24,23 @@ def rebalance(
     *,
     mass_tolerance: float = 0.10,
 ) -> RebalanceResult:
-    """Compare the original ingredient list and each single substitution."""
+    """기존 재료 조합과 한 가지 재료를 대체한 각 후보를 비교합니다."""
     original = {item.name: item for item in recipe.ingredients}
     if len(original) != len(recipe.ingredients) or not original:
-        raise ValueError("Expected a nonempty recipe with unique ingredient names.")
+        raise ValueError("레시피에는 재료가 하나 이상 있어야 하며 재료 이름은 중복될 수 없습니다.")
     if any(not isfinite(item.grams) or item.grams <= 0 for item in original.values()):
-        raise ValueError("Original ingredient quantities must be positive and finite.")
+        raise ValueError("기존 레시피의 재료 중량은 0보다 큰 유한한 값이어야 합니다.")
     if not 0 <= mass_tolerance < 1:
-        raise ValueError("Mass tolerance must be in [0, 1).")
+        raise ValueError("총중량 허용 오차는 0 이상 1 미만이어야 합니다.")
     if any(not isfinite(change) or change < -1 for change in target.changes.values()):
-        raise ValueError("Target changes must be finite fractions of at least -1.")
+        raise ValueError("목표 변화율은 -1 이상의 유한한 값이어야 합니다.")
     if target.max_salinity_pct is not None and (
         not isfinite(target.max_salinity_pct) or target.max_salinity_pct < 0
     ):
-        raise ValueError("Salinity cap must be finite and nonnegative.")
+        raise ValueError("염도 상한은 0 이상의 유한한 값이어야 합니다.")
     fixed, excluded = set(target.fixed_ingredients), set(target.excluded_ingredients)
     if fixed & excluded:
-        raise NoFeasibleRecipe("An ingredient is both fixed and excluded.")
+        raise NoFeasibleRecipe("같은 재료를 고정 재료와 제외 재료로 동시에 지정할 수 없습니다.")
     baseline = taste_vector(recipe)
     axes = [Axis.SALTY, Axis.SWEET, Axis.UMAMI]
     if target.changes.get(Axis.SOUR):
@@ -85,7 +85,7 @@ def rebalance(
         lower, upper = np.asarray(bounds, dtype=float).T
         if (not np.isfinite(lower).all() or not np.isfinite(upper).all()
                 or np.any(lower < 0) or np.any(lower > upper)):
-            raise ValueError("Ingredient bounds must be finite, nonnegative and ordered.")
+            raise ValueError("재료 중량의 하한과 상한은 0 이상의 유한한 값이어야 하며, 하한은 상한보다 클 수 없습니다.")
         if sum(lower) > max_mass or sum(upper) < min_mass:
             continue
         initial = np.clip(starting, lower, upper)
@@ -158,7 +158,7 @@ def rebalance(
             best_score = candidate_score
 
     if best is None:
-        raise NoFeasibleRecipe("No candidate met the mass and salinity constraints.")
+        raise NoFeasibleRecipe("총중량과 염도 제약을 충족하는 재료 조합이 없습니다.")
     adjusted, swap = best
     taste = taste_vector(adjusted)
     unmet = tuple(
