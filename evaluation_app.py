@@ -12,6 +12,8 @@ from benchmark import CONDITIONS, FAIL_REASON, FIELDS, IMPROVEMENT, benchmark_ca
 from evaluation import AUDIT_FIELDS, DATA_LABELS, KEY_FIELDS, RATING_FIELDS, TASTING_FIELDS
 from evaluation import blind_materials, blind_summary, csv_bytes, data_kind, read_csv
 from evaluation import sodium_audit, tasting_summary
+from verification import Status
+from verification_import import RULE_LABELS, run_verification_import
 
 
 REQUEST_FILE = Path(__file__).parent / "examples" / "evaluation_requests.ko.json"
@@ -52,6 +54,42 @@ def plot_summary(rows, category, traces, y_title=None):
         chart.add_bar(name=label, x=[row[category] for row in rows], y=[row[label] for row in rows])
     chart.update_layout(barmode="group", yaxis_title=y_title)
     st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
+
+
+def show_verification_report(report, details):
+    st.caption(
+        f'두 모델 기록이 제출된 쌍: {report["submitted_pairs"]}개 · '
+        f'유효 비교 쌍: {report["comparable_pairs"]}개'
+    )
+    rows, charts = [], {}
+    for condition, model in report["models"].items():
+        scopes = [
+            ("전체 요청", "지시 이행", model["all_requests"]),
+            ("유효 비교 쌍", "지시 이행", model["paired_requests"]),
+            *(("규칙 유형", RULE_LABELS[kind], rates) for kind, rates in model["by_rule_type"].items()),
+        ]
+        for scope, label, rates in scopes:
+            rows.append({
+                "data_kind": report["data_kind"], "자료 세트 ID": report["dataset_id"],
+                "규칙 버전": report["rule_version"], "평가 범위": scope, "항목": label,
+                "조건": CONDITIONS[condition], "충족": rates["passed"], "미충족": rates["failed"],
+                "검증 불가": rates["unverifiable"], "평가 가능 수": rates["evaluated"],
+                "전체 수": rates["total"], "지시 이행률 또는 규칙 통과율 (%)": rates["adherence_pct"],
+                "검증 가능 비율 (%)": rates["coverage_pct"],
+            })
+            chart_label = label if scope == "규칙 유형" else f"{scope} 이행률"
+            charts.setdefault(chart_label, {})[CONDITIONS[condition]] = rates["adherence_pct"]
+            if scope == "전체 요청":
+                charts.setdefault("전체 요청 검증 가능 비율", {})[CONDITIONS[condition]] = rates["coverage_pct"]
+    show_rows(rows, "instruction_verification_summary.csv")
+    plotted = [
+        {"지표": label, **values} for label, values in charts.items()
+        if any(value is not None for value in values.values())
+    ]
+    if plotted:
+        plot_summary(plotted, "지표", tuple(CONDITIONS.values()), "%")
+    with st.expander("요청별 검증 결과"):
+        show_rows(details, "instruction_verification_details.csv")
 
 
 def blind_template():
@@ -145,6 +183,7 @@ with tasting_tab:
             st.error(f"시식 기록을 집계할 수 없어요. {error}")
 
 benchmark_rows, cases, file_id = [], [], ""
+verification_details = []
 with benchmark_tab:
     st.subheader("모델 성능 비교 및 평가")
     st.caption("같은 레시피와 요청에서 일반 LLM과 파인튜닝 LLM을 비교합니다. 참조 나트륨은 동일한 계산기와 1인분 기준으로 입력해 주세요.")
@@ -185,6 +224,28 @@ with benchmark_tab:
                     else:
                         st.info("모델 출력 데이터 없음")
 
+    st.subheader("지시 이행 검증")
+    st.caption("기존 모델 평가 CSV와 별도로 같은 레시피·요청·규칙 버전의 지시와 최종 레시피를 연결합니다.")
+    st.caption("알레르기 규칙의 충족은 제공된 자료에 대한 검증 결과이며 실제 섭취 안전을 보장하지 않습니다.")
+    rule_file = st.file_uploader("지시 규칙 JSON", type="json", key="verification_rules")
+    output_file = st.file_uploader("일반·파인튜닝 LLM 출력 JSON", type="json", key="verification_outputs")
+    evidence_file = st.file_uploader("검토 근거 JSON (선택)", type="json", key="verification_evidence")
+    if rule_file is None or output_file is None:
+        st.info("데이터 없음 · 지시 규칙과 두 조건의 모델 출력 기록을 올려 주세요.")
+    else:
+        try:
+            rules = read_json(rule_file.getvalue().decode("utf-8-sig"))
+            outputs = read_json(output_file.getvalue().decode("utf-8-sig"))
+            evidence = read_json(evidence_file.getvalue().decode("utf-8-sig")) if evidence_file else None
+            if evidence_file is not None and not isinstance(evidence, dict):
+                raise ValueError("검토 근거 파일은 JSON 객체여야 합니다.")
+            report, verification_details = run_verification_import(rules, outputs, evidence)
+            if evidence_file is None:
+                st.info("검토 근거 데이터 없음 · 근거가 필요한 항목은 검증 불가로 표시합니다.")
+            show_verification_report(report, verification_details)
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError) as error:
+            st.error(f"지시 이행 검증 기록을 읽을 수 없어요. {error}")
+
 with failure_tab:
     st.subheader("실패 사례 분석")
     st.caption("모델 성능 비교 탭에 올린 기록을 사용합니다. 평가에 필요한 데이터가 빠진 경우 실패로 집계하지 않아요.")
@@ -215,3 +276,12 @@ with failure_tab:
                 case[FAIL_REASON], case[IMPROVEMENT] = annotations[file_id, i]
         show_rows(failures, "model_failure_cases.csv")
         st.caption("기록은 이 세션에 유지됩니다. 보관하려면 집계 CSV를 내려받으세요.")
+    if verification_details:
+        st.subheader("지시 이행 위반")
+        show_rows([row for row in verification_details if row["규칙 결과"] == Status.FAIL.value],
+                  "instruction_verification_failures.csv")
+        st.subheader("지시 이행 검증 불가")
+        st.caption("근거가 부족한 항목은 위반 건수에 포함하지 않습니다.")
+        show_rows([row for row in verification_details
+                   if row["규칙 결과"] == Status.UNKNOWN.value and row["코드"] != "output_invalid"],
+                  "instruction_verification_unverifiable.csv")

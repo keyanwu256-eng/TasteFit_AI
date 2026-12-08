@@ -1,0 +1,232 @@
+{
+  "data_kind": "simulated",
+  "dataset_id": "MOCK-VERIFICATION-PAGE",
+  "rule_version": "v1",
+  "notice": "테스트 데이터 · 실제 영양 정보 또는 모델 평가 결과가 아닙니다.",
+  "cases": [
+    {
+      "recipe_id": "MOCK-RECIPE-001",
+      "request_id": "MOCK-V1",
+      "original": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 원본",
+        "ingredients": [
+          {
+            "name": "mock-meat",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sugar",
+            "amount": "10 g",
+            "grams": 10,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "rules": [
+        {
+          "rule_id": "no-sugar",
+          "kind": "forbid_ingredient",
+          "subject_id": "mock-sugar"
+        },
+        {
+          "rule_id": "allergen",
+          "kind": "exclude_allergen",
+          "subject_id": "mock-allergen"
+        },
+        {
+          "rule_id": "replace-meat",
+          "kind": "replace_category",
+          "subject_id": "mock-meat",
+          "replacement_id": "mock-plant-protein"
+        },
+        {
+          "rule_id": "replace-sugar",
+          "kind": "replace_ingredient",
+          "subject_id": "mock-sugar",
+          "replacement_id": "mock-sweetener"
+        },
+        {
+          "rule_id": "sodium",
+          "kind": "sodium_reduction_pct",
+          "limit": 25,
+          "unit": "mg/100g",
+          "basis": "MOCK-COOKED"
+        }
+      ]
+    },
+    {
+      "recipe_id": "MOCK-RECIPE-001",
+      "request_id": "MOCK-V2",
+      "original": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 원본",
+        "ingredients": [
+          {
+            "name": "mock-meat",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sugar",
+            "amount": "10 g",
+            "grams": 10,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "rules": [
+        {
+          "rule_id": "no-sugar",
+          "kind": "forbid_ingredient",
+          "subject_id": "mock-sugar"
+        },
+        {
+          "rule_id": "allergen",
+          "kind": "exclude_allergen",
+          "subject_id": "mock-allergen"
+        },
+        {
+          "rule_id": "replace-meat",
+          "kind": "replace_category",
+          "subject_id": "mock-meat",
+          "replacement_id": "mock-plant-protein"
+        },
+        {
+          "rule_id": "replace-sugar",
+          "kind": "replace_ingredient",
+          "subject_id": "mock-sugar",
+          "replacement_id": "mock-sweetener"
+        },
+        {
+          "rule_id": "sodium",
+          "kind": "sodium_reduction_pct",
+          "limit": 25,
+          "unit": "mg/100g",
+          "basis": "MOCK-COOKED"
+        }
+      ]
+    },
+    {
+      "recipe_id": "MOCK-RECIPE-001",
+      "request_id": "MOCK-V3",
+      "original": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 원본",
+        "ingredients": [
+          {
+            "name": "mock-meat",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sugar",
+            "amount": "10 g",
+            "grams": 10,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "rules": [
+        {
+          "rule_id": "no-sugar",
+          "kind": "forbid_ingredient",
+          "subject_id": "mock-sugar"
+        },
+        {
+          "rule_id": "allergen",
+          "kind": "exclude_allergen",
+          "subject_id": "mock-allergen"
+        },
+        {
+          "rule_id": "replace-meat",
+          "kind": "replace_category",
+          "subject_id": "mock-meat",
+          "replacement_id": "mock-plant-protein"
+        },
+        {
+          "rule_id": "replace-sugar",
+          "kind": "replace_ingredient",
+          "subject_id": "mock-sugar",
+          "replacement_id": "mock-sweetener"
+        },
+        {
+          "rule_id": "sodium",
+          "kind": "sodium_reduction_pct",
+          "limit": 25,
+          "unit": "mg/100g",
+          "basis": "MOCK-COOKED"
+        }
+      ]
+    },
+    {
+      "recipe_id": "MOCK-RECIPE-001",
+      "request_id": "MOCK-V4",
+      "original": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 원본",
+        "ingredients": [
+          {
+            "name": "mock-meat",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sugar",
+            "amount": "10 g",
+            "grams": 10,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "rules": [
+        {
+          "rule_id": "no-sugar",
+          "kind": "forbid_ingredient",
+          "subject_id": "mock-sugar"
+        },
+        {
+          "rule_id": "allergen",
+          "kind": "exclude_allergen",
+          "subject_id": "mock-allergen"
+        },
+        {
+          "rule_id": "replace-meat",
+          "kind": "replace_category",
+          "subject_id": "mock-meat",
+          "replacement_id": "mock-plant-protein"
+        },
+        {
+          "rule_id": "replace-sugar",
+          "kind": "replace_ingredient",
+          "subject_id": "mock-sugar",
+          "replacement_id": "mock-sweetener"
+        },
+        {
+          "rule_id": "sodium",
+          "kind": "sodium_reduction_pct",
+          "limit": 25,
+          "unit": "mg/100g",
+          "basis": "MOCK-COOKED"
+        }
+      ]
+    }
+  ]
+}

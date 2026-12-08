@@ -1,0 +1,178 @@
+{
+  "data_kind": "simulated",
+  "dataset_id": "MOCK-VERIFICATION-PAGE",
+  "rule_version": "v1",
+  "notice": "테스트 데이터 · 실제 영양 정보 또는 모델 평가 결과가 아닙니다.",
+  "ingredients": [
+    {
+      "ingredient_id": "mock-meat",
+      "source": "테스트 데이터",
+      "components": [],
+      "categories": [],
+      "allergens": [],
+      "allergens_complete": true,
+      "cross_contact": []
+    },
+    {
+      "ingredient_id": "mock-sugar",
+      "source": "테스트 데이터",
+      "components": [],
+      "categories": [],
+      "allergens": [],
+      "allergens_complete": true,
+      "cross_contact": []
+    },
+    {
+      "ingredient_id": "mock-tofu",
+      "source": "테스트 데이터",
+      "components": [],
+      "categories": [
+        "mock-plant-protein"
+      ],
+      "allergens": [],
+      "allergens_complete": true,
+      "cross_contact": []
+    },
+    {
+      "ingredient_id": "mock-sweetener",
+      "source": "테스트 데이터",
+      "components": [],
+      "categories": [],
+      "allergens": [],
+      "allergens_complete": true,
+      "cross_contact": []
+    },
+    {
+      "ingredient_id": "mock-sauce",
+      "source": "테스트 데이터",
+      "components": [
+        "mock-seed"
+      ],
+      "categories": [],
+      "allergens": [],
+      "allergens_complete": true,
+      "cross_contact": []
+    },
+    {
+      "ingredient_id": "mock-seed",
+      "source": "테스트 데이터",
+      "components": [],
+      "categories": [],
+      "allergens": [
+        "mock-allergen"
+      ],
+      "allergens_complete": true,
+      "cross_contact": []
+    },
+    {
+      "ingredient_id": "mock-unknown-sauce",
+      "source": "테스트 데이터",
+      "components": null,
+      "categories": [],
+      "allergens": [],
+      "allergens_complete": true,
+      "cross_contact": null
+    }
+  ],
+  "recipe_evidence": [
+    {
+      "recipe": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 원본",
+        "ingredients": [
+          {
+            "name": "mock-meat",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sugar",
+            "amount": "10 g",
+            "grams": 10,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "reviewed_steps": [],
+      "step_source": "테스트 데이터",
+      "sodium": {
+        "value": 400,
+        "unit": "mg/100g",
+        "basis": "MOCK-COOKED",
+        "source": "테스트 데이터"
+      }
+    },
+    {
+      "recipe": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 대체 성공",
+        "ingredients": [
+          {
+            "name": "mock-tofu",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sweetener",
+            "amount": "5 g",
+            "grams": 5,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "reviewed_steps": [],
+      "step_source": "테스트 데이터",
+      "sodium": {
+        "value": 290,
+        "unit": "mg/100g",
+        "basis": "MOCK-COOKED",
+        "source": "테스트 데이터"
+      }
+    },
+    {
+      "recipe": {
+        "recipe_id": "MOCK-RECIPE-001",
+        "name": "테스트 대체 실패",
+        "ingredients": [
+          {
+            "name": "mock-meat",
+            "amount": "100 g",
+            "grams": 100,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sugar",
+            "amount": "10 g",
+            "grams": 10,
+            "amount_source": "테스트 데이터"
+          },
+          {
+            "name": "mock-sauce",
+            "amount": "20 g",
+            "grams": 20,
+            "amount_source": "테스트 데이터"
+          }
+        ],
+        "steps": [
+          "재료를 넣고 조리해요."
+        ]
+      },
+      "reviewed_steps": [],
+      "step_source": "테스트 데이터",
+      "sodium": {
+        "value": 380,
+        "unit": "mg/100g",
+        "basis": "MOCK-COOKED",
+        "source": "테스트 데이터"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "data_kind": "simulated",
+  "notice": "테스트 데이터 · 실제 성분, 알레르기 또는 영양 평가 자료가 아닙니다.",
+  "instructions": {
+    "rule_version": "v1",
+    "recipe_id": "MOCK-RECIPE-001",
+    "request_id": "MOCK-REQUEST-001",
+    "rules": [
+      {"rule_id": "forbid-sugar", "kind": "forbid_ingredient", "subject_id": "mock-sugar"},
+      {"rule_id": "allergen", "kind": "exclude_allergen", "subject_id": "mock-allergen", "check_cross_contact": true},
+      {"rule_id": "sweetener", "kind": "replace_ingredient", "subject_id": "mock-sugar", "replacement_id": "mock-sweetener"},
+      {"rule_id": "protein", "kind": "replace_category", "subject_id": "mock-meat", "replacement_id": "mock-plant-protein"},
+      {"rule_id": "sodium-limit", "kind": "sodium_max", "limit": 300, "unit": "mg/100g", "basis": "MOCK-COOKED"},
+      {"rule_id": "sodium-reduction", "kind": "sodium_reduction_pct", "limit": 25, "unit": "mg/100g", "basis": "MOCK-COOKED"}
+    ]
+  },
+  "original": {
+    "recipe_id": "MOCK-RECIPE-001",
+    "name": "모의 원본 레시피",
+    "ingredients": [
+      {"name": "mock-meat", "amount": "100 g", "grams": 100, "amount_source": "테스트 데이터"},
+      {"name": "mock-sugar", "amount": "10 g", "grams": 10, "amount_source": "테스트 데이터"}
+    ],
+    "steps": []
+  },
+  "adjusted": {
+    "recipe_id": "MOCK-RECIPE-001",
+    "name": "모의 조정 레시피",
+    "ingredients": [
+      {"name": "mock-tofu", "amount": "100 g", "grams": 100, "amount_source": "테스트 데이터"},
+      {"name": "mock-sweetener", "amount": "5 g", "grams": 5, "amount_source": "테스트 데이터"}
+    ],
+    "steps": []
+  },
+  "sodium_evidence": {
+    "original": {"value": 400, "unit": "mg/100g", "basis": "MOCK-COOKED", "source": "테스트 데이터"},
+    "adjusted": {"value": 290, "unit": "mg/100g", "basis": "MOCK-COOKED", "source": "테스트 데이터"}
+  }
+}
