@@ -2,4 +2,6 @@
 __pycache__/
 *.py[cod]
 .env
+.env.*
 .streamlit/secrets.toml
+private_data/

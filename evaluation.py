@@ -5,7 +5,9 @@ import io
 import random
 import re
 from collections import defaultdict
+from hashlib import sha256
 from statistics import mean
+from uuid import uuid4
 
 from adapters import items, number, read_json, recipe_from_dict, text
 from contracts import format_grams
@@ -16,13 +18,13 @@ AUDIT_FIELDS = (
     "original_sodium_mg_per_serving", "adjusted_sodium_mg_per_serving",
     "claimed_change_pct", "recipe_draft_json", "notes",
 )
-KEY_FIELDS = ("data_kind", "pair_id", "recipe_id", "request_id", "system_side")
+KEY_FIELDS = ("data_kind", "blind_batch_id", "pair_id", "recipe_id", "request_id", "system_side")
 CRITERIA = {
     "adherence": "요청 반영",
     "naturalness": "자연스러움",
     "clarity": "설명 이해도",
 }
-RATING_FIELDS = ("data_kind", "pair_id", "rater_id") + tuple(
+RATING_FIELDS = ("data_kind", "blind_batch_id", "pair_id", "rater_id") + tuple(
     f"{criterion}_{side}" for criterion in CRITERIA for side in ("a", "b")
 )
 TASTING_FIELDS = (
@@ -30,7 +32,7 @@ TASTING_FIELDS = (
     "original_salinity_pct", "adjusted_salinity_pct", "original_saltiness_1_5",
     "adjusted_saltiness_1_5", "original_acceptability_1_5", "adjusted_acceptability_1_5", "notes",
 )
-DATA_LABELS = {"simulated": "모의 데이터", "observed": "실측·실제 평가 기록"}
+DATA_LABELS = {"simulated": "테스트 데이터 (모의 데이터)", "observed": "실측·실제 평가 기록"}
 
 
 def csv_bytes(rows, fields) -> bytes:
@@ -50,6 +52,8 @@ def csv_bytes(rows, fields) -> bytes:
 
 def read_csv(data: bytes, fields) -> list[dict]:
     reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""))
+    if "blind_batch_id" in fields and "blind_batch_id" not in (reader.fieldnames or ()):
+        raise ValueError("블라인드 배치 ID 열이 없습니다. 같은 배치에서 새 점수표와 대응표를 내려받아 주세요.")
     if (reader.fieldnames is None or len(set(reader.fieldnames)) != len(reader.fieldnames)
             or not set(fields).issubset(reader.fieldnames)):
         raise ValueError("기록 양식의 필수 열이 누락되어 있습니다.")
@@ -139,24 +143,54 @@ def blind_materials(payload: dict, seed: int):
             public.extend(["", "조정 설명", ""])
             public.extend(f"- {text(reason, 'reasons')}" for reason in items(candidate["reasons"], "reasons"))
             public.append("")
-        key.append(dict(zip(KEY_FIELDS, (kind, pair_id, *identity, system_side))))
+        key.append(dict(data_kind=kind, pair_id=pair_id, recipe_id=identity[0],
+                        request_id=identity[1], system_side=system_side))
         rating_rows.append({"data_kind": kind, "pair_id": pair_id})
+    batch = f"{uuid4().hex}-{blind_key_digest(key)}"
+    for row in key + rating_rows:
+        row["blind_batch_id"] = batch
+    public[2:2] = [f"블라인드 배치 ID: {batch}", ""]
     return "\n".join(public), key, rating_rows
 
 
+def blind_key_digest(key: list[dict]) -> str:
+    fields = tuple(field for field in KEY_FIELDS if field != "blind_batch_id")
+    return sha256(csv_bytes(sorted(key, key=lambda row: row["pair_id"]), fields)).hexdigest()
+
+
+def blind_batch_id(rows: list[dict], label: str) -> str:
+    batch_ids = {(row.get("blind_batch_id") or "").strip() for row in rows}
+    if not batch_ids or "" in batch_ids:
+        raise ValueError(f"{label}에 블라인드 배치 ID가 없는 기록이 있습니다.")
+    if len(batch_ids) != 1:
+        raise ValueError(f"{label}에 서로 다른 블라인드 배치 ID가 섞여 있습니다.")
+    batch = batch_ids.pop()
+    if not re.fullmatch(r"[0-9a-f]{32}-[0-9a-f]{64}", batch):
+        raise ValueError(f"{label}의 블라인드 배치 ID 형식이 올바르지 않습니다.")
+    return batch
+
+
 def blind_summary(ratings: list[dict], key: list[dict]) -> list[dict]:
+    batch = blind_batch_id(ratings, "평가 점수표")
+    if blind_batch_id(key, "A/B 대응표") != batch:
+        raise ValueError("평가 점수표와 A/B 대응표의 블라인드 배치 ID가 일치하지 않습니다.")
     kind = data_kind(ratings)
     if data_kind(key) != kind:
         raise ValueError("평가 기록과 대응표의 자료 유형이 다릅니다.")
     sides = {text(row["pair_id"], "pair_id"): row["system_side"] for row in key}
-    if len(sides) != 30 or len(key) != 30 or set(sides.values()) - {"A", "B"}:
-        raise ValueError("30쌍의 중복 없는 대응표와 올바른 A/B 위치가 필요합니다.")
+    expected_ids = {f"B{index:02d}" for index in range(1, 31)}
+    if len(key) != 30 or set(sides) != expected_ids or list(sides.values()).count("A") != 15 or list(sides.values()).count("B") != 15:
+        raise ValueError("A/B 대응표에는 B01부터 B30까지의 고유한 쌍과 A/B 각 15개가 필요합니다.")
+    if blind_key_digest(key) != batch.split("-", 1)[1]:
+        raise ValueError("A/B 대응표의 레시피, 요청 또는 모델 배정이 생성 당시의 배치와 일치하지 않습니다.")
     scores = defaultdict(list)
     used = set()
     for row in ratings:
         pair_id, rater = row["pair_id"], text(row["rater_id"], "rater_id")
-        if pair_id not in sides or (pair_id, rater) in used:
-            raise ValueError("대응표에 없는 쌍 또는 중복된 평가가 있습니다.")
+        if pair_id not in sides:
+            raise ValueError(f"평가 점수표의 쌍 ID({pair_id})가 A/B 대응표에 없습니다.")
+        if (pair_id, rater) in used:
+            raise ValueError("같은 평가자가 같은 쌍에 입력한 기록이 중복됩니다.")
         used.add((pair_id, rater))
         for criterion in CRITERIA:
             a, b = (cell_number(row, f"{criterion}_{side}", low=1, high=5, optional=True)

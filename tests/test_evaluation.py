@@ -49,8 +49,9 @@ def simulated_blind_input():
 def simulated_ratings(key):
     result = []
     for record in key:
-        row = {"data_kind": "simulated", "pair_id": record["pair_id"], "rater_id": "demo-rater"}
-        for field in RATING_FIELDS[3:]:
+        row = {"data_kind": "simulated", "blind_batch_id": record["blind_batch_id"],
+               "pair_id": record["pair_id"], "rater_id": "demo-rater"}
+        for field in RATING_FIELDS[4:]:
             row[field] = "5" if field[-1].upper() == record["system_side"] else "3"
         result.append(row)
     return result
@@ -125,7 +126,11 @@ class EvaluationTests(unittest.TestCase):
     def test_anonymization_and_decode(self):
         source = simulated_blind_input()
         materials, key, blanks = blind_materials(source, 42)
-        self.assertEqual(blind_materials(source, 42), (materials, key, blanks))
+        _, repeated_key, _ = blind_materials(source, 42)
+        self.assertNotEqual(key[0]["blind_batch_id"], repeated_key[0]["blind_batch_id"])
+        self.assertEqual([row["system_side"] for row in repeated_key], [row["system_side"] for row in key])
+        self.assertIn(key[0]["blind_batch_id"], materials)
+        self.assertTrue(all(row["blind_batch_id"] == key[0]["blind_batch_id"] for row in blanks))
         self.assertEqual(sum(row["system_side"] == "A" for row in key), 15)
         self.assertEqual(len(blanks), 30)
         for identifier in ("demo-integration-001", "baseline_llm", "tastefit"):
@@ -153,7 +158,7 @@ class EvaluationTests(unittest.TestCase):
         }
 
         def uploader(*args, key, **kwargs):
-            return SimpleNamespace(getvalue=lambda: uploads[key])
+            return SimpleNamespace(getvalue=lambda: uploads[key]) if key in uploads else None
 
         with patch("streamlit.file_uploader", side_effect=uploader):
             app = AppTest.from_file(str(ROOT / "evaluation_app.py")).run()
@@ -161,3 +166,64 @@ class EvaluationTests(unittest.TestCase):
         self.assertFalse(app.error)
         self.assertEqual(len(app.get("plotly_chart")), 4)
         self.assertGreaterEqual(len(app.get("download_button")), 10)
+
+    def test_blind_batch_mismatch_same_or_different_seed(self):
+        source = simulated_blind_input()
+        _, key, _ = blind_materials(source, 42)
+        scores = simulated_ratings(key)
+        self.assertEqual(blind_summary(scores, key), blind_summary(scores, list(reversed(key))))
+        for seed in (42, 43):
+            with self.subTest(seed=seed):
+                _, other_key, _ = blind_materials(source, seed)
+                with self.assertRaisesRegex(ValueError, "배치 ID가 일치하지 않습니다"):
+                    blind_summary(scores, other_key)
+
+    def test_blind_batch_missing_id_and_invalid_pair(self):
+        _, key, _ = blind_materials(simulated_blind_input(), 42)
+        scores = simulated_ratings(key)
+        with self.assertRaisesRegex(ValueError, "배치 ID가 없는"):
+            blind_summary([scores[0] | {"blind_batch_id": ""}], key)
+        with self.assertRaisesRegex(ValueError, "배치 ID 열이 없습니다"):
+            read_csv(csv_bytes(scores, tuple(f for f in RATING_FIELDS if f != "blind_batch_id")), RATING_FIELDS)
+        with self.assertRaisesRegex(ValueError, "쌍 ID"):
+            blind_summary([scores[0] | {"pair_id": "B31"}], key)
+        with self.assertRaisesRegex(ValueError, "중복"):
+            blind_summary([scores[0], scores[0]], key)
+
+    def test_blind_key_tampering_keeps_batch_but_is_rejected(self):
+        _, key, _ = blind_materials(simulated_blind_input(), 42)
+        _, other_key, _ = blind_materials(simulated_blind_input(), 43)
+        stale = [row | {"blind_batch_id": key[0]["blind_batch_id"]} for row in other_key]
+        with self.assertRaisesRegex(ValueError, "생성 당시의 배치"):
+            blind_summary(simulated_ratings(key), stale)
+
+    def test_bad_batch_upload_shows_korean_error_without_results(self):
+        source = simulated_blind_input()
+        _, key, _ = blind_materials(source, 42)
+        _, other_key, _ = blind_materials(source, 43)
+        uploads = {"ratings_csv": csv_bytes(simulated_ratings(key), RATING_FIELDS),
+                   "key_csv": csv_bytes(other_key, KEY_FIELDS)}
+
+        def uploader(*args, key, **kwargs):
+            return SimpleNamespace(getvalue=lambda: uploads[key]) if key in uploads else None
+
+        with patch("streamlit.file_uploader", side_effect=uploader):
+            app = AppTest.from_file(str(ROOT / "evaluation_app.py")).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("배치 ID가 일치하지 않습니다" in item.value for item in app.error))
+        self.assertFalse(app.get("plotly_chart"))
+
+    def test_blind_generation_keeps_batch_on_rerun(self):
+        upload = to_json(simulated_blind_input()).encode()
+
+        def uploader(*args, key, **kwargs):
+            return SimpleNamespace(getvalue=lambda: upload) if key == "pair_json" else None
+
+        with patch("streamlit.file_uploader", side_effect=uploader):
+            app = AppTest.from_file(str(ROOT / "evaluation_app.py")).run()
+            batch_id = app.session_state.blind_generation[1][1][0]["blind_batch_id"]
+            app.run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.session_state.blind_generation[1][1][0]["blind_batch_id"], batch_id)
+            app.number_input[0].set_value(43).run()
+            self.assertNotEqual(app.session_state.blind_generation[1][1][0]["blind_batch_id"], batch_id)

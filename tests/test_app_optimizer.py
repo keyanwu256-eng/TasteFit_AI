@@ -73,6 +73,13 @@ class OptimizerTests(unittest.TestCase):
         adjusted_mass = sum(item.grams for item in result.ingredients)
         self.assertLessEqual(abs(adjusted_mass - original_mass), original_mass * .005 + 1e-7)
 
+    def test_selected_substitution_has_optimizer_reason(self):
+        sauce = ORIGINAL.ingredients[-2]
+        result = solve(ORIGINAL, TargetSpec({Axis.SALTY: -.3}, excluded_ingredients=(sauce.name,)),
+                       mass_tolerance=0, additions={})
+        self.assertEqual(result.substitutions, ((sauce.name, SUBSTITUTIONS[sauce.name][0]),))
+        self.assertTrue(result.substitution_reasons[sauce.name])
+
     def test_all_demo_recipes_and_chart_values(self):
         for recipes in RECIPES_BY_CUISINE.values():
             for recipe in recipes:

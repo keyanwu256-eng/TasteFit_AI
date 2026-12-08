@@ -1,0 +1,93 @@
+﻿data_kind,recipe_id,request_id,condition,model,original_sodium_mg_per_serving,target_reduction_pct,reference_sodium_mg_per_serving,predicted_sodium_mg_per_serving,sodium_error_tolerance_mg,substitution_reasonable,taste_preference_met,rubric_id,recipe_draft_json,failure_reason,improvement_direction
+simulated,demo-shrimp-rice,R01,baseline_llm,MOCK Baseline,400,20,300,308,10,yes,yes,MOCK-RUBRIC-01,"{
+  ""name"": ""새우볶음밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""손질 새우"",
+      ""amount"": ""90 g"",
+      ""grams"": 90,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""마늘"",
+      ""amount"": ""10 g"",
+      ""grams"": 10,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""대파"",
+      ""amount"": ""15 g"",
+      ""grams"": 15,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""굴소스"",
+      ""amount"": ""12 g"",
+      ""grams"": 12,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""식용유"",
+      ""amount"": ""6 g"",
+      ""grams"": 6.0,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요."",
+    ""밥과 굴소스를 넣고 골고루 섞으며 볶아요.""
+  ],
+  ""recipe_id"": ""demo-shrimp-rice""
+}",,
+simulated,demo-shrimp-rice,R01,fine_tuned_llm,MOCK Fine-tuned,400,20,280,282,10,yes,yes,MOCK-RUBRIC-01,"{
+  ""name"": ""새우볶음밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""손질 새우"",
+      ""amount"": ""90 g"",
+      ""grams"": 90,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""마늘"",
+      ""amount"": ""10 g"",
+      ""grams"": 10,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""대파"",
+      ""amount"": ""15 g"",
+      ""grams"": 15,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""굴소스"",
+      ""amount"": ""12 g"",
+      ""grams"": 12,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""식용유"",
+      ""amount"": ""6 g"",
+      ""grams"": 6.0,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요."",
+    ""밥과 굴소스를 넣고 골고루 섞으며 볶아요.""
+  ],
+  ""recipe_id"": ""demo-shrimp-rice""
+}",,

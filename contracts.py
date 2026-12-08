@@ -49,6 +49,7 @@ class TasteVector:
     salinity_pct: float | None = None
     sugars_g_per_100g: float | None = None
     missing_mass_fraction: float | None = None
+    sodium_mg_per_100g: float | None = None
 
     def normalized(self) -> "TasteVector":
         """누락되거나 유효하지 않은 맛 수치를 None으로 통일합니다."""
@@ -58,6 +59,7 @@ class TasteVector:
             finite_nonnegative(self.salinity_pct),
             finite_nonnegative(self.sugars_g_per_100g),
             finite_nonnegative(self.missing_mass_fraction, maximum=1),
+            finite_nonnegative(self.sodium_mg_per_100g),
         )
 
 
@@ -80,6 +82,7 @@ class TargetSpec:
     fixed_ingredients: tuple[str, ...] = ()
     excluded_ingredients: tuple[str, ...] = ()
     max_salinity_pct: float | None = None
+    max_sodium_mg_per_100g: float | None = None
 
 
 @dataclass(frozen=True)
@@ -90,6 +93,7 @@ class RebalanceResult:
     taste: TasteVector
     unmet_axes: tuple[Axis, ...]
     unavailable_axes: tuple[Axis, ...] = ()
+    substitution_reasons: Mapping[str, str] | None = None
 
 
 @dataclass(frozen=True)

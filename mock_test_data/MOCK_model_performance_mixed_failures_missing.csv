@@ -1,0 +1,234 @@
+﻿data_kind,recipe_id,request_id,condition,model,original_sodium_mg_per_serving,target_reduction_pct,reference_sodium_mg_per_serving,predicted_sodium_mg_per_serving,sodium_error_tolerance_mg,substitution_reasonable,taste_preference_met,rubric_id,recipe_draft_json,failure_reason,improvement_direction
+simulated,demo-shrimp-rice,R01,baseline_llm,MOCK Baseline,400,20,300,308,10,yes,yes,MOCK-RUBRIC-01,"{
+  ""name"": ""새우볶음밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""손질 새우"",
+      ""amount"": ""90 g"",
+      ""grams"": 90,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""마늘"",
+      ""amount"": ""10 g"",
+      ""grams"": 10,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""대파"",
+      ""amount"": ""15 g"",
+      ""grams"": 15,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""굴소스"",
+      ""amount"": ""12 g"",
+      ""grams"": 12,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""식용유"",
+      ""amount"": ""6 g"",
+      ""grams"": 6.0,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요."",
+    ""밥과 굴소스를 넣고 골고루 섞으며 볶아요.""
+  ],
+  ""recipe_id"": ""demo-shrimp-rice""
+}",,
+simulated,demo-shrimp-rice,R01,fine_tuned_llm,MOCK Fine-tuned,400,20,280,282,10,yes,yes,MOCK-RUBRIC-01,"{
+  ""name"": ""새우볶음밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""손질 새우"",
+      ""amount"": ""90 g"",
+      ""grams"": 90,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""마늘"",
+      ""amount"": ""10 g"",
+      ""grams"": 10,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""대파"",
+      ""amount"": ""15 g"",
+      ""grams"": 15,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""굴소스"",
+      ""amount"": ""12 g"",
+      ""grams"": 12,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""식용유"",
+      ""amount"": ""6 g"",
+      ""grams"": 6.0,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요."",
+    ""밥과 굴소스를 넣고 골고루 섞으며 볶아요.""
+  ],
+  ""recipe_id"": ""demo-shrimp-rice""
+}",,
+simulated,demo-bibimbap,R02,baseline_llm,MOCK Baseline,400,20,360,320,10,no,no,MOCK-RUBRIC-01,"{
+  ""name"": ""소고기 비빔밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""소고기"",
+      ""amount"": ""70 g"",
+      ""grams"": 70,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""시금치"",
+      ""amount"": ""40 g"",
+      ""grams"": 40,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""당근"",
+      ""amount"": ""35 g"",
+      ""grams"": 35,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""고추장"",
+      ""amount"": ""18 g"",
+      ""grams"": 18,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""참기름"",
+      ""amount"": ""3.75 g"",
+      ""grams"": 3.75,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""채소를 익히고 잘게 썬 소고기를 볶아요."",
+    ""밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요.""
+  ],
+  ""recipe_id"": ""demo-bibimbap""
+}",,
+simulated,demo-bibimbap,R02,fine_tuned_llm,MOCK Fine-tuned,400,20,300,302,10,yes,yes,MOCK-RUBRIC-01,"{
+  ""name"": ""소고기 비빔밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""소고기"",
+      ""amount"": ""70 g"",
+      ""grams"": 70,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""시금치"",
+      ""amount"": ""40 g"",
+      ""grams"": 40,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""당근"",
+      ""amount"": ""35 g"",
+      ""grams"": 35,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""고추장"",
+      ""amount"": ""18 g"",
+      ""grams"": 18,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""참기름"",
+      ""amount"": ""3.75 g"",
+      ""grams"": 3.75,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""채소를 익히고 잘게 썬 소고기를 볶아요."",
+    ""밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요.""
+  ],
+  ""recipe_id"": ""demo-bibimbap""
+}",,
+simulated,demo-chicken-rice,R03,baseline_llm,MOCK Baseline,400,20,350,331,10,yes,no,MOCK-RUBRIC-01,{MOCK_INVALID,,
+simulated,demo-chicken-rice,R03,fine_tuned_llm,MOCK Fine-tuned,400,20,310,325,10,yes,yes,MOCK-RUBRIC-01,"{
+  ""name"": ""닭가슴살 채소볶음밥"",
+  ""ingredients"": [
+    {
+      ""name"": ""밥"",
+      ""amount"": ""200 g"",
+      ""grams"": 200,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""닭가슴살"",
+      ""amount"": ""100 g"",
+      ""grams"": 100,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""당근"",
+      ""amount"": ""35 g"",
+      ""grams"": 35,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""대파"",
+      ""amount"": ""15 g"",
+      ""grams"": 15,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""간장"",
+      ""amount"": ""12 g"",
+      ""grams"": 12,
+      ""amount_source"": ""모의 데이터""
+    },
+    {
+      ""name"": ""식용유"",
+      ""amount"": ""6 g"",
+      ""grams"": 6.0,
+      ""amount_source"": ""TEST DATA ONLY / 테스트 데이터""
+    }
+  ],
+  ""steps"": [
+    ""잘게 썬 닭가슴살을 식용유에 충분히 익혀요."",
+    ""당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요.""
+  ],
+  ""recipe_id"": ""demo-chicken-rice""
+}",,
+simulated,demo-mushroom-rice,R04,baseline_llm,MOCK Baseline,400,20,,,10,,,MOCK-RUBRIC-01,,,
+simulated,demo-mushroom-rice,R04,fine_tuned_llm,MOCK Fine-tuned,400,20,,,10,,,MOCK-RUBRIC-01,,,

@@ -1,0 +1,3 @@
+﻿data_kind,pair_id,taster_id,original_cooked_g,adjusted_cooked_g,original_salinity_pct,adjusted_salinity_pct,original_saltiness_1_5,adjusted_saltiness_1_5,original_acceptability_1_5,adjusted_acceptability_1_5,notes
+simulated,T1,MOCK-T1,300,280,1.2,0.9,4,3,3,4,TEST DATA ONLY / 테스트 데이터
+simulated,T2,MOCK-T1,320,300,1,0.8,4,2,4,4,TEST DATA ONLY / 테스트 데이터

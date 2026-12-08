@@ -7,9 +7,18 @@ from scipy.optimize import least_squares, minimize
 
 from contracts import Axis, IngredientAmount, IngredientMaster, RebalanceResult
 from contracts import RecipeDraft, TargetSpec, TasteVector, finite_nonnegative, format_grams
+from sodium import meets_sodium_cap
 
 
 class NoFeasibleRecipe(ValueError):
+    pass
+
+
+class SodiumDataUnavailable(ValueError):
+    pass
+
+
+class NoFeasibleLowSodiumRecipe(NoFeasibleRecipe):
     pass
 
 
@@ -38,6 +47,10 @@ def rebalance(
         not isfinite(target.max_salinity_pct) or target.max_salinity_pct < 0
     ):
         raise ValueError("염도 상한은 0 이상의 유한한 값이어야 합니다.")
+    sodium_cap = target.max_sodium_mg_per_100g
+    if sodium_cap is not None and finite_nonnegative(sodium_cap) is None:
+        raise ValueError("나트륨 상한은 0 이상의 유한한 값이어야 합니다.")
+    missing_sodium = False
     fixed, excluded = set(target.fixed_ingredients), set(target.excluded_ingredients)
     if fixed & excluded:
         raise NoFeasibleRecipe("같은 재료를 고정 재료와 제외 재료로 동시에 지정할 수 없습니다.")
@@ -142,12 +155,21 @@ def rebalance(
             return float(errors @ errors)
 
         def constraints(values):
+            nonlocal missing_sodium
             draft = draft_for(values)
             total = sum(item.grams for item in draft.ingredients)
             margins = [total - min_mass, max_mass - total]
+            taste = taste_vector(draft).normalized() if draft.ingredients and (
+                target.max_salinity_pct is not None or sodium_cap is not None
+            ) else None
             if target.max_salinity_pct is not None:
-                salinity = taste_vector(draft).normalized().salinity_pct if draft.ingredients else None
+                salinity = taste.salinity_pct if taste else None
                 margins.append(target.max_salinity_pct - salinity if salinity is not None else -1e6)
+            if sodium_cap is not None:
+                sodium = taste.sodium_mg_per_100g if taste else None
+                if sodium is None and all(margin >= -constraint_tolerance for margin in margins):
+                    missing_sodium = True
+                margins.append(sodium_cap - sodium if sodium is not None else -1e6)
             return np.asarray(margins)
 
         def feasible(values):
@@ -157,13 +179,16 @@ def rebalance(
                     and np.all(constraints(values) >= -constraint_tolerance))
 
         values = initial[varied]
+        if sodium_cap is not None:
+            constraints(values)
         if varied.any():
             solution = least_squares(residual, values, bounds=(lower[varied], upper[varied]))
             if solution.success and feasible(solution.x):
                 values = solution.x
             else:
                 constrained = minimize(
-                    score, values, method="SLSQP", bounds=list(zip(lower[varied], upper[varied])),
+                    score, solution.x if sodium_cap is not None and solution.success else values,
+                    method="SLSQP", bounds=list(zip(lower[varied], upper[varied])),
                     constraints={"type": "ineq", "fun": constraints}, options={"ftol": 1e-10},
                 )
                 if not constrained.success:
@@ -173,6 +198,8 @@ def rebalance(
             continue
         draft = draft_for(values)
         taste = taste_vector(draft).normalized()
+        if sodium_cap is not None and not meets_sodium_cap(taste.sodium_mg_per_100g, sodium_cap):
+            continue
         missing = sum(taste.ratios[axis] is None for axis in goals)
         candidate_score = (missing, score(values) + (0.002 if swap else 0))
         if best is None or candidate_score < best_score:
@@ -180,6 +207,10 @@ def rebalance(
             best_score = candidate_score
 
     if best is None:
+        if sodium_cap is not None and missing_sodium:
+            raise SodiumDataUnavailable("신뢰할 수 있는 나트륨 데이터가 부족해 목표를 확인할 수 없어요.")
+        if sodium_cap is not None:
+            raise NoFeasibleLowSodiumRecipe("나트륨 상한과 다른 제약을 모두 만족하는 조합을 찾지 못했어요.")
         raise NoFeasibleRecipe("총중량과 염도 제약을 충족하는 재료 조합이 없습니다.")
     adjusted, swap, taste = best
     unavailable = tuple(
@@ -201,4 +232,8 @@ def rebalance(
         }
         for axis, by_ingredient in contributions(adjusted).items()
     }
-    return RebalanceResult(adjusted.ingredients, swaps, shares, taste, unmet, unavailable)
+    reasons = {
+        old: "설정한 제약을 충족하는 후보 중 맛 자료의 누락, 목표 맛 오차, 재료 변경량을 함께 고려해 선택했어요."
+        for old, _ in swaps
+    }
+    return RebalanceResult(adjusted.ingredients, swaps, shares, taste, unmet, unavailable, reasons or None)

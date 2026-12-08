@@ -1,0 +1,3396 @@
+{
+  "data_kind": "simulated",
+  "notice": "TEST DATA ONLY / 테스트 데이터",
+  "pairs": [
+    {
+      "recipe_id": "demo-shrimp-rice",
+      "request_id": "R01",
+      "request": "원래보다 덜 짜게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "새우볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "손질 새우",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
+            "밥과 굴소스를 넣고 골고루 섞으며 볶아요."
+          ],
+          "recipe_id": "demo-shrimp-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "새우볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "손질 새우",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
+            "밥과 굴소스를 넣고 골고루 섞으며 볶아요."
+          ],
+          "recipe_id": "demo-shrimp-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-bibimbap",
+      "request_id": "R02",
+      "request": "짠맛을 아주 조금만 줄여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "소고기 비빔밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소고기",
+              "amount": "70 g",
+              "grams": 70,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "시금치",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "고추장",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "참기름",
+              "amount": "4.5 g",
+              "grams": 4.5,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "채소를 익히고 잘게 썬 소고기를 볶아요.",
+            "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."
+          ],
+          "recipe_id": "demo-bibimbap"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "소고기 비빔밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소고기",
+              "amount": "70 g",
+              "grams": 70,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "시금치",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "고추장",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "참기름",
+              "amount": "3.5 g",
+              "grams": 3.5,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "채소를 익히고 잘게 썬 소고기를 볶아요.",
+            "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."
+          ],
+          "recipe_id": "demo-bibimbap"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-chicken-rice",
+      "request_id": "R03",
+      "request": "짠맛을 20% 정도 낮춰 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "닭가슴살 채소볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
+            "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."
+          ],
+          "recipe_id": "demo-chicken-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "닭가슴살 채소볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
+            "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."
+          ],
+          "recipe_id": "demo-chicken-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-mushroom-rice",
+      "request_id": "R04",
+      "request": "밥 양은 그대로 두고 간을 약하게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "버섯볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "새송이버섯",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
+            "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "버섯볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "새송이버섯",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
+            "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-tomato-eggs",
+      "request_id": "R05",
+      "request": "평소 간이 세다고 느껴져서 한 단계만 싱겁게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "토마토 달걀볶음",
+          "ingredients": [
+            {
+              "name": "토마토",
+              "amount": "220 g",
+              "grams": 220,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "110 g",
+              "grams": 110,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "4 g",
+              "grams": 4,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "달걀을 부드럽게 익혀 덜어 둬요.",
+            "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-eggs"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "토마토 달걀볶음",
+          "ingredients": [
+            {
+              "name": "토마토",
+              "amount": "220 g",
+              "grams": 220,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "110 g",
+              "grams": 110,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "4 g",
+              "grams": 4,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "달걀을 부드럽게 익혀 덜어 둬요.",
+            "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-eggs"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-pepper-beef",
+      "request_id": "R06",
+      "request": "소금은 빼고 짠맛을 낮춰 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "피망 소고기볶음",
+          "ingredients": [
+            {
+              "name": "소고기",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피망",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
+            "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."
+          ],
+          "recipe_id": "demo-pepper-beef"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "피망 소고기볶음",
+          "ingredients": [
+            {
+              "name": "소고기",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피망",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
+            "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."
+          ],
+          "recipe_id": "demo-pepper-beef"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-oyakodon",
+      "request_id": "R07",
+      "request": "간장을 절반으로 줄여도 너무 밍밍하지 않게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "오야코동",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "60 g",
+              "grams": 60,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다시 육수",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3.6 g",
+              "grams": 3.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
+            "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."
+          ],
+          "recipe_id": "demo-oyakodon"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "오야코동",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "60 g",
+              "grams": 60,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다시 육수",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "2.8 g",
+              "grams": 2.8,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
+            "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."
+          ],
+          "recipe_id": "demo-oyakodon"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-pad-kra-pao",
+      "request_id": "R08",
+      "request": "짠맛을 30% 줄이고 다른 맛은 최대한 유지해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "팟카파오",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다진 돼지고기",
+              "amount": "120 g",
+              "grams": 120,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "홀리 바질",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "태국 고추",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피시 소스",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
+            "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."
+          ],
+          "recipe_id": "demo-pad-kra-pao"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "팟카파오",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다진 돼지고기",
+              "amount": "120 g",
+              "grams": 120,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "홀리 바질",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "태국 고추",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피시 소스",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
+            "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."
+          ],
+          "recipe_id": "demo-pad-kra-pao"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-tomato-pasta",
+      "request_id": "R09",
+      "request": "짠맛을 낮추되 주재료의 양은 그대로 유지해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "토마토 파스타",
+          "ingredients": [
+            {
+              "name": "익힌 스파게티",
+              "amount": "180 g",
+              "grams": 180,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토 페이스트",
+              "amount": "20 g",
+              "grams": 20,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "9 g",
+              "grams": 9.0,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
+            "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-pasta"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "토마토 파스타",
+          "ingredients": [
+            {
+              "name": "익힌 스파게티",
+              "amount": "180 g",
+              "grams": 180,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토 페이스트",
+              "amount": "20 g",
+              "grams": 20,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "7 g",
+              "grams": 7.0,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
+            "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-pasta"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-mushroom-chicken",
+      "request_id": "R10",
+      "request": "한 입 먹었을 때 소금 맛이 덜 도드라졌으면 좋겠어요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "버섯 크림 치킨",
+          "ingredients": [
+            {
+              "name": "닭가슴살",
+              "amount": "160 g",
+              "grams": 160,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양송이버섯",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "생크림",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "파르메산 치즈",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "7 g",
+              "grams": 7,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
+            "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-chicken"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "버섯 크림 치킨",
+          "ingredients": [
+            {
+              "name": "닭가슴살",
+              "amount": "160 g",
+              "grams": 160,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양송이버섯",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "생크림",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "파르메산 치즈",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "7 g",
+              "grams": 7,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
+            "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-chicken"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-shrimp-rice",
+      "request_id": "R11",
+      "request": "단맛을 조금 높여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "새우볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "손질 새우",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
+            "밥과 굴소스를 넣고 골고루 섞으며 볶아요."
+          ],
+          "recipe_id": "demo-shrimp-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "새우볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "손질 새우",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
+            "밥과 굴소스를 넣고 골고루 섞으며 볶아요."
+          ],
+          "recipe_id": "demo-shrimp-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-bibimbap",
+      "request_id": "R12",
+      "request": "지금보다 덜 달게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "소고기 비빔밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소고기",
+              "amount": "70 g",
+              "grams": 70,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "시금치",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "고추장",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "참기름",
+              "amount": "4.5 g",
+              "grams": 4.5,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "채소를 익히고 잘게 썬 소고기를 볶아요.",
+            "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."
+          ],
+          "recipe_id": "demo-bibimbap"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "소고기 비빔밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소고기",
+              "amount": "70 g",
+              "grams": 70,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "시금치",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "고추장",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "참기름",
+              "amount": "3.5 g",
+              "grams": 3.5,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "채소를 익히고 잘게 썬 소고기를 볶아요.",
+            "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."
+          ],
+          "recipe_id": "demo-bibimbap"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-chicken-rice",
+      "request_id": "R13",
+      "request": "단맛을 20% 낮춰 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "닭가슴살 채소볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
+            "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."
+          ],
+          "recipe_id": "demo-chicken-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "닭가슴살 채소볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
+            "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."
+          ],
+          "recipe_id": "demo-chicken-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-mushroom-rice",
+      "request_id": "R14",
+      "request": "단맛을 10% 높이고 짠맛은 그대로 유지해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "버섯볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "새송이버섯",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
+            "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "버섯볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "새송이버섯",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
+            "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-tomato-eggs",
+      "request_id": "R15",
+      "request": "설탕을 추가하지 않고 단맛을 조금 높여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "토마토 달걀볶음",
+          "ingredients": [
+            {
+              "name": "토마토",
+              "amount": "220 g",
+              "grams": 220,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "110 g",
+              "grams": 110,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "4 g",
+              "grams": 4,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "달걀을 부드럽게 익혀 덜어 둬요.",
+            "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-eggs"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "토마토 달걀볶음",
+          "ingredients": [
+            {
+              "name": "토마토",
+              "amount": "220 g",
+              "grams": 220,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "110 g",
+              "grams": 110,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "4 g",
+              "grams": 4,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "달걀을 부드럽게 익혀 덜어 둬요.",
+            "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-eggs"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-pepper-beef",
+      "request_id": "R16",
+      "request": "끝에 남는 단맛이 덜했으면 좋겠어요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "피망 소고기볶음",
+          "ingredients": [
+            {
+              "name": "소고기",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피망",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
+            "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."
+          ],
+          "recipe_id": "demo-pepper-beef"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "피망 소고기볶음",
+          "ingredients": [
+            {
+              "name": "소고기",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피망",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
+            "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."
+          ],
+          "recipe_id": "demo-pepper-beef"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-oyakodon",
+      "request_id": "R17",
+      "request": "감칠맛을 더 풍부하게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "오야코동",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "60 g",
+              "grams": 60,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다시 육수",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3.6 g",
+              "grams": 3.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
+            "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."
+          ],
+          "recipe_id": "demo-oyakodon"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "오야코동",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "60 g",
+              "grams": 60,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다시 육수",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "2.8 g",
+              "grams": 2.8,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
+            "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."
+          ],
+          "recipe_id": "demo-oyakodon"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-pad-kra-pao",
+      "request_id": "R18",
+      "request": "감칠맛을 아주 조금만 높여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "팟카파오",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다진 돼지고기",
+              "amount": "120 g",
+              "grams": 120,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "홀리 바질",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "태국 고추",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피시 소스",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
+            "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."
+          ],
+          "recipe_id": "demo-pad-kra-pao"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "팟카파오",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다진 돼지고기",
+              "amount": "120 g",
+              "grams": 120,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "홀리 바질",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "태국 고추",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피시 소스",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
+            "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."
+          ],
+          "recipe_id": "demo-pad-kra-pao"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-tomato-pasta",
+      "request_id": "R19",
+      "request": "감칠맛을 25% 높이고 단맛은 바꾸지 말아 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "토마토 파스타",
+          "ingredients": [
+            {
+              "name": "익힌 스파게티",
+              "amount": "180 g",
+              "grams": 180,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토 페이스트",
+              "amount": "20 g",
+              "grams": 20,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "9 g",
+              "grams": 9.0,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
+            "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-pasta"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "토마토 파스타",
+          "ingredients": [
+            {
+              "name": "익힌 스파게티",
+              "amount": "180 g",
+              "grams": 180,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토 페이스트",
+              "amount": "20 g",
+              "grams": 20,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "7 g",
+              "grams": 7.0,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
+            "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-pasta"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-mushroom-chicken",
+      "request_id": "R20",
+      "request": "버섯을 넣지 않고도 감칠맛을 살려 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "버섯 크림 치킨",
+          "ingredients": [
+            {
+              "name": "닭가슴살",
+              "amount": "160 g",
+              "grams": 160,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양송이버섯",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "생크림",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "파르메산 치즈",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "7 g",
+              "grams": 7,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
+            "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-chicken"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "버섯 크림 치킨",
+          "ingredients": [
+            {
+              "name": "닭가슴살",
+              "amount": "160 g",
+              "grams": 160,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양송이버섯",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "생크림",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "파르메산 치즈",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "7 g",
+              "grams": 7,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
+            "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-chicken"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-shrimp-rice",
+      "request_id": "R21",
+      "request": "감칠맛을 줄여 좀 더 담백하게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "새우볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "손질 새우",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
+            "밥과 굴소스를 넣고 골고루 섞으며 볶아요."
+          ],
+          "recipe_id": "demo-shrimp-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "새우볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "손질 새우",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 대파를 볶다가 새우를 넣고 익혀요.",
+            "밥과 굴소스를 넣고 골고루 섞으며 볶아요."
+          ],
+          "recipe_id": "demo-shrimp-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-bibimbap",
+      "request_id": "R22",
+      "request": "주재료는 그대로 두고 감칠맛을 더해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "소고기 비빔밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소고기",
+              "amount": "70 g",
+              "grams": 70,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "시금치",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "고추장",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "참기름",
+              "amount": "4.5 g",
+              "grams": 4.5,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "채소를 익히고 잘게 썬 소고기를 볶아요.",
+            "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."
+          ],
+          "recipe_id": "demo-bibimbap"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "소고기 비빔밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소고기",
+              "amount": "70 g",
+              "grams": 70,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "시금치",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "고추장",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "참기름",
+              "amount": "3.5 g",
+              "grams": 3.5,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "채소를 익히고 잘게 썬 소고기를 볶아요.",
+            "밥에 채소와 소고기를 얹고 고추장과 참기름을 넣어 비벼요."
+          ],
+          "recipe_id": "demo-bibimbap"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-chicken-rice",
+      "request_id": "R23",
+      "request": "덜 짜고 감칠맛은 더 풍부하게 해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "닭가슴살 채소볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
+            "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."
+          ],
+          "recipe_id": "demo-chicken-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "닭가슴살 채소볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "당근",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "잘게 썬 닭가슴살을 식용유에 충분히 익혀요.",
+            "당근과 대파를 볶다가 밥과 간장을 넣어 고루 섞어요."
+          ],
+          "recipe_id": "demo-chicken-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-mushroom-rice",
+      "request_id": "R24",
+      "request": "짠맛은 30% 줄이고 감칠맛은 20% 높여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "버섯볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "새송이버섯",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
+            "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "버섯볶음밥",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "새송이버섯",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "35 g",
+              "grams": 35,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 양파를 볶다가 잘게 썬 버섯을 넣어요.",
+            "밥을 넣고 볶은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-rice"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-tomato-eggs",
+      "request_id": "R25",
+      "request": "짠맛과 단맛을 모두 조금씩 줄여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "토마토 달걀볶음",
+          "ingredients": [
+            {
+              "name": "토마토",
+              "amount": "220 g",
+              "grams": 220,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "110 g",
+              "grams": 110,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "4 g",
+              "grams": 4,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "달걀을 부드럽게 익혀 덜어 둬요.",
+            "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-eggs"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "토마토 달걀볶음",
+          "ingredients": [
+            {
+              "name": "토마토",
+              "amount": "220 g",
+              "grams": 220,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "110 g",
+              "grams": 110,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "대파",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "4 g",
+              "grams": 4,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "달걀을 부드럽게 익혀 덜어 둬요.",
+            "토마토와 대파를 볶고 달걀을 넣은 뒤 소금과 설탕으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-eggs"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-pepper-beef",
+      "request_id": "R26",
+      "request": "짠맛을 줄이되 단맛은 약간 더해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "피망 소고기볶음",
+          "ingredients": [
+            {
+              "name": "소고기",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피망",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
+            "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."
+          ],
+          "recipe_id": "demo-pepper-beef"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "피망 소고기볶음",
+          "ingredients": [
+            {
+              "name": "소고기",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피망",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "15 g",
+              "grams": 15,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 마늘을 볶고 채 썬 소고기를 익혀요.",
+            "피망과 양파를 넣어 볶은 뒤 굴소스를 고루 섞어요."
+          ],
+          "recipe_id": "demo-pepper-beef"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-oyakodon",
+      "request_id": "R27",
+      "request": "덜 짜고 덜 달게 하되 감칠맛은 유지해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "오야코동",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "60 g",
+              "grams": 60,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다시 육수",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3.6 g",
+              "grams": 3.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
+            "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."
+          ],
+          "recipe_id": "demo-oyakodon"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "오야코동",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "닭가슴살",
+              "amount": "100 g",
+              "grams": 100,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "달걀",
+              "amount": "60 g",
+              "grams": 60,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양파",
+              "amount": "40 g",
+              "grams": 40,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다시 육수",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "간장",
+              "amount": "12 g",
+              "grams": 12,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "2.8 g",
+              "grams": 2.8,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "다시 육수에 양파, 간장, 설탕을 넣고 닭고기를 완전히 익혀요.",
+            "푼 달걀을 부어 익힌 뒤 밥 위에 올려요."
+          ],
+          "recipe_id": "demo-oyakodon"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-pad-kra-pao",
+      "request_id": "R28",
+      "request": "간을 약하게 하고 신맛은 조금만 더해 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "팟카파오",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다진 돼지고기",
+              "amount": "120 g",
+              "grams": 120,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "홀리 바질",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "태국 고추",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피시 소스",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
+            "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."
+          ],
+          "recipe_id": "demo-pad-kra-pao"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "팟카파오",
+          "ingredients": [
+            {
+              "name": "밥",
+              "amount": "200 g",
+              "grams": 200,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "다진 돼지고기",
+              "amount": "120 g",
+              "grams": 120,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "홀리 바질",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "태국 고추",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "피시 소스",
+              "amount": "10 g",
+              "grams": 10,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "굴소스",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "설탕",
+              "amount": "3 g",
+              "grams": 3,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "식용유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "식용유에 다진 마늘과 고추를 볶다가 다진 돼지고기를 넣어 완전히 익혀요.",
+            "피시 소스, 굴소스, 설탕을 섞어 간을 하고 홀리 바질을 넣어 숨이 죽으면 밥과 곁들여요."
+          ],
+          "recipe_id": "demo-pad-kra-pao"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-tomato-pasta",
+      "request_id": "R29",
+      "request": "소금 없이 감칠맛을 살리고 단맛도 줄여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "토마토 파스타",
+          "ingredients": [
+            {
+              "name": "익힌 스파게티",
+              "amount": "180 g",
+              "grams": 180,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토 페이스트",
+              "amount": "20 g",
+              "grams": 20,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "9 g",
+              "grams": 9.0,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
+            "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-pasta"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "토마토 파스타",
+          "ingredients": [
+            {
+              "name": "익힌 스파게티",
+              "amount": "180 g",
+              "grams": 180,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토",
+              "amount": "150 g",
+              "grams": 150,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "토마토 페이스트",
+              "amount": "20 g",
+              "grams": 20,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "8 g",
+              "grams": 8,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "7 g",
+              "grams": 7.0,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 마늘을 볶고 토마토와 토마토 페이스트를 넣어 끓여요.",
+            "익힌 스파게티를 넣고 소스를 섞은 뒤 소금으로 간을 맞춰요."
+          ],
+          "recipe_id": "demo-tomato-pasta"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    },
+    {
+      "recipe_id": "demo-mushroom-chicken",
+      "request_id": "R30",
+      "request": "짠맛은 10%만 줄이고 감칠맛은 30% 높여 주세요.",
+      "baseline_llm": {
+        "recipe": {
+          "name": "버섯 크림 치킨",
+          "ingredients": [
+            {
+              "name": "닭가슴살",
+              "amount": "160 g",
+              "grams": 160,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양송이버섯",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "생크림",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "파르메산 치즈",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "7 g",
+              "grams": 7,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "7.2 g",
+              "grams": 7.2,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
+            "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-chicken"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      },
+      "tastefit": {
+        "recipe": {
+          "name": "버섯 크림 치킨",
+          "ingredients": [
+            {
+              "name": "닭가슴살",
+              "amount": "160 g",
+              "grams": 160,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "양송이버섯",
+              "amount": "90 g",
+              "grams": 90,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "생크림",
+              "amount": "80 g",
+              "grams": 80,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "파르메산 치즈",
+              "amount": "18 g",
+              "grams": 18,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "마늘",
+              "amount": "7 g",
+              "grams": 7,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "소금",
+              "amount": "2 g",
+              "grams": 2,
+              "amount_source": "모의 데이터"
+            },
+            {
+              "name": "올리브유",
+              "amount": "5.6 g",
+              "grams": 5.6,
+              "amount_source": "TEST DATA ONLY / 테스트 데이터"
+            }
+          ],
+          "steps": [
+            "올리브유에 닭가슴살을 완전히 익혀 덜어 둬요.",
+            "마늘과 양송이버섯을 볶고 생크림과 치즈를 넣어 끓인 뒤 닭고기를 더하고 간을 맞춰요."
+          ],
+          "recipe_id": "demo-mushroom-chicken"
+        },
+        "reasons": [
+          "재료의 양을 조절했어요."
+        ]
+      }
+    }
+  ]
+}

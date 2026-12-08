@@ -82,16 +82,19 @@ def taste_from_dict(data: Mapping) -> TasteVector:
         {Axis(key): value for key, value in data["ratios"].items()},
         {Axis(key): text(value, key) for key, value in data.get("confidence", {}).items()},
         data.get("salinity_pct"), data.get("sugars_g_per_100g"), data.get("missing_mass_fraction"),
+        data.get("sodium_mg_per_100g"),
     ).normalized()
 
 
 def target_from_dict(data: Mapping) -> TargetSpec:
     cap = data.get("max_salinity_pct")
+    sodium_cap = data.get("max_sodium_mg_per_100g")
     return TargetSpec(
         {Axis(key): number(value, key, minimum=-1) for key, value in data["changes"].items()},
         tuple(text(name, "fixed_ingredients") for name in items(data.get("fixed_ingredients", []), "fixed_ingredients")),
         tuple(text(name, "excluded_ingredients") for name in items(data.get("excluded_ingredients", []), "excluded_ingredients")),
         None if cap is None else number(cap, "max_salinity_pct"),
+        None if sodium_cap is None else number(sodium_cap, "max_sodium_mg_per_100g"),
     )
 
 
@@ -111,6 +114,8 @@ def result_from_dict(data: Mapping) -> RebalanceResult:
         taste_from_dict(data["taste"]),
         tuple(Axis(axis) for axis in items(data["unmet_axes"], "unmet_axes")),
         tuple(Axis(axis) for axis in items(data.get("unavailable_axes", []), "unavailable_axes")),
+        {name: text(reason, "대체 이유") for name, reason in data["substitution_reasons"].items()}
+        if data.get("substitution_reasons") is not None else None,
     )
 
 
