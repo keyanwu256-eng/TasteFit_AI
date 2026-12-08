@@ -100,7 +100,7 @@ class AppTests(unittest.TestCase):
         mock_taste = TasteVector({Axis.SALTY: math.inf, Axis.SWEET: math.nan, Axis.UMAMI: None}, {})
         with patch.dict(RECIPES_BY_CUISINE, {"한식": (ORIGINAL, same_name)}, clear=True), patch(
             "demo_data.demo_taste", return_value=mock_taste
-        ):
+        ), patch.dict("os.environ", {"TASTEFIT_DATA": "demo"}):  # 모의 자료로 확인하는 테스트
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
             self.assertFalse(app.exception)
             self.assertEqual(len(set(app.selectbox[1].options)), 2)
