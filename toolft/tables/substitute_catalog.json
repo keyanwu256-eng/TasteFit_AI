@@ -1,0 +1,5523 @@
+{
+  "schema_version": 1,
+  "ingredients": {
+    "간장": {
+      "component": [
+        4783,
+        0,
+        1264.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "간장, 개량, 양조",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3147,
+        "food_code": 3011,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "간장",
+          "pick": 2700
+        },
+        "name_cell": "D3147",
+        "na_cell": "AA3147",
+        "raw_na_mg": 4783,
+        "na_status": "reported_value",
+        "sugar_cell": "L3147",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "간장",
+          "keyword": "간장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 2,
+          "basis": "문헌",
+          "citation": "FSANZ Technical Report 20 표2(한국 간장 1264 mg/100 g; Yoshida 1998)"
+        },
+        "legacy_component": [
+          4783.0,
+          0.0,
+          1264.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "계란": {
+      "component": [
+        137,
+        0.22,
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "달걀, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2161,
+        "food_code": 2059,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "계란",
+          "pick": 2106
+        },
+        "name_cell": "D2161",
+        "na_cell": "AA2161",
+        "raw_na_mg": 137,
+        "na_status": "reported_value",
+        "sugar_cell": "L2161",
+        "raw_sugar_g": 0.22,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "계란",
+          "keyword": "계란",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 38,
+          "basis": "문헌",
+          "citation": "Umami Information Center: chicken eggs 20"
+        },
+        "legacy_component": [
+          137.0,
+          0.22,
+          20.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "고추장": {
+      "component": [
+        3009,
+        14.7,
+        200.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "고추장, 재래",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3159,
+        "food_code": 3021,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "고추장",
+          "pick": 2712
+        },
+        "name_cell": "D3159",
+        "na_cell": "AA3159",
+        "raw_na_mg": 3009,
+        "na_status": "reported_value",
+        "sugar_cell": "L3159",
+        "raw_sugar_g": 14.7,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "고추장",
+          "keyword": "고추장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 5,
+          "basis": "추정",
+          "citation": "근거 표 없음. 발효 장류 하한 근처로 둠"
+        },
+        "legacy_component": [
+          3009.0,
+          14.7,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "고춧가루": {
+      "component": [
+        13,
+        17.45,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "고춧가루",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3160,
+        "food_code": 3022,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "고춧가루",
+          "pick": 2713
+        },
+        "name_cell": "D3160",
+        "na_cell": "AA3160",
+        "raw_na_mg": 13,
+        "na_status": "reported_value",
+        "sugar_cell": "L3160",
+        "raw_sugar_g": 17.45,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "고춧가루",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          13.0,
+          17.45,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "그릭요거트": {
+      "component": [
+        50,
+        3.33,
+        0.0,
+        0.0,
+        0.0,
+        0.9,
+        true
+      ],
+      "source": {
+        "kind": "K-FIND",
+        "food_code": "P119-202040200-1242",
+        "name": "무가당 그릭요거트",
+        "manufacturer": "풀무원다논주식회사",
+        "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P119-202040200-1242&searchRegionCd=ZZ&searchMonthCd=AVG",
+        "basis_g": 100,
+        "na_mg": 50,
+        "sugar_g": 3.33,
+        "inherited_from": "플레인요거트",
+        "item_report_no": "20090476011215",
+        "na_status": "label_value",
+        "sugar_status": "label_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "플레인요거트",
+          "keyword": "요거트",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 56,
+          "basis": "추정",
+          "citation": "젖산 발효유 일반값으로 둠",
+          "inheritance": "동종 기존 계산기 성분의 글루탐산·IMP·GMP·산도를 사용. 이 제품의 분석값은 아니다."
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "김치": {
+      "component": [
+        551,
+        2.4,
+        240.0,
+        0.0,
+        0.0,
+        0.6,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "김치, 배추 김치",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 844,
+        "food_code": 795,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "김치",
+          "pick": 825
+        },
+        "name_cell": "D844",
+        "na_cell": "AA844",
+        "raw_na_mg": 551,
+        "na_status": "reported_value",
+        "sugar_cell": "L844",
+        "raw_sugar_g": 2.4,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "김치",
+          "keyword": "김치",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 21,
+          "basis": "문헌",
+          "citation": "Umami Information Center: kimchi 240; 산도 0.4–0.8%(NCBI Bookshelf NBK234703)"
+        },
+        "legacy_component": [
+          551.0,
+          2.4,
+          240.0,
+          0.0,
+          0.0,
+          0.6,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "꿀": {
+      "component": [
+        1,
+        72.67,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "꿀",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 531,
+        "food_code": 495,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "꿀",
+          "pick": 517
+        },
+        "name_cell": "D531",
+        "na_cell": "AA531",
+        "raw_na_mg": 1,
+        "na_status": "reported_value",
+        "sugar_cell": "L531",
+        "raw_sugar_g": 72.67,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "꿀",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          1.0,
+          72.67,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "다시마육수": {
+      "component": [
+        31,
+        0,
+        1600.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "다시마 육수",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2888,
+        "food_code": 2778,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "다시마육수",
+          "pick": 2470
+        },
+        "name_cell": "D2888",
+        "na_cell": "AA2888",
+        "raw_na_mg": 31,
+        "na_status": "reported_value",
+        "sugar_cell": "L2888",
+        "raw_sugar_g": "-",
+        "sugar_status": "absent",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "다시마육수",
+          "keyword": "다시마",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 10,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: kombu 240–3380 (종류별), Kurihara 2015: 1200–3400"
+        },
+        "sugar_runtime": "기존 계산기의 결측 대체값 0. 표시·분석 수치 0을 뜻하지 않는다.",
+        "note": "KFCT 이름은 실제 조제 육수. 감칠맛 1600은 기존 계산기가 다시마 키워드에서 상속한 대리지표이며 이 육수의 분석값이 아니다.",
+        "legacy_component": [
+          31.0,
+          0.0,
+          1600.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "단호박": {
+      "component": [
+        0,
+        4.74,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "호박, 단호박, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1346,
+        "food_code": 1270,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "단호박",
+          "pick": 1302
+        },
+        "name_cell": "D1346",
+        "na_cell": "AA1346",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L1346",
+        "raw_sugar_g": 4.74,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "단호박",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          4.74,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "달걀": {
+      "component": [
+        137,
+        0.22,
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "달걀, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2161,
+        "food_code": 2059,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "달걀",
+          "pick": 2106
+        },
+        "name_cell": "D2161",
+        "na_cell": "AA2161",
+        "raw_na_mg": 137,
+        "na_status": "reported_value",
+        "sugar_cell": "L2161",
+        "raw_sugar_g": 0.22,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "달걀",
+          "keyword": "달걀",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 37,
+          "basis": "문헌",
+          "citation": "Umami Information Center: chicken eggs 20"
+        },
+        "legacy_component": [
+          137.0,
+          0.22,
+          20.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "달걀흰자": {
+      "component": [
+        174,
+        0.12,
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "달걀, 난백, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2163,
+        "food_code": 2061,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "exact_food_form"
+        },
+        "name_cell": "D2163",
+        "na_cell": "AA2163",
+        "raw_na_mg": 174,
+        "na_status": "reported_value",
+        "sugar_cell": "L2163",
+        "raw_sugar_g": 0.12,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "달걀흰자",
+          "keyword": "달걀",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 37,
+          "basis": "문헌",
+          "citation": "Umami Information Center: chicken eggs 20"
+        },
+        "legacy_component": [
+          174.0,
+          0.12,
+          20.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "닭가슴살": {
+      "component": [
+        45,
+        0,
+        22.0,
+        190.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "닭고기, 가슴, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1733,
+        "food_code": 1648,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "닭가슴살"
+        },
+        "name_cell": "D1733",
+        "na_cell": "AA1733",
+        "raw_na_mg": 45,
+        "na_status": "reported_value",
+        "sugar_cell": "L1733",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "닭가슴살",
+          "keyword": "닭",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 36,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: chicken 20–50 / IMP 150–230"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          22.0,
+          190.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "닭고기": {
+      "component": [
+        58,
+        0,
+        22.0,
+        190.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "닭고기, 살코기, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1728,
+        "food_code": 1643,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "닭고기",
+          "pick": 1673
+        },
+        "name_cell": "D1728",
+        "na_cell": "AA1728",
+        "raw_na_mg": 58,
+        "na_status": "reported_value",
+        "sugar_cell": "L1728",
+        "raw_sugar_g": "-",
+        "sugar_status": "absent",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "닭고기",
+          "keyword": "닭",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 36,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: chicken 20–50 / IMP 150–230"
+        },
+        "sugar_runtime": "기존 계산기의 결측 대체값 0. 표시·분석 수치 0을 뜻하지 않는다.",
+        "legacy_component": [
+          58.0,
+          0.0,
+          22.0,
+          190.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "닭다리살": {
+      "component": [
+        62,
+        0,
+        22.0,
+        190.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "닭고기, 다리(넓적다리), 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1741,
+        "food_code": 1656,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "닭다리살"
+        },
+        "name_cell": "D1741",
+        "na_cell": "AA1741",
+        "raw_na_mg": 62,
+        "na_status": "reported_value",
+        "sugar_cell": "L1741",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "닭다리살",
+          "keyword": "닭",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 36,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: chicken 20–50 / IMP 150–230"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          22.0,
+          190.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "당근": {
+      "component": [
+        25,
+        4.49,
+        50.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "당근, 뿌리, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 870,
+        "food_code": 820,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "당근",
+          "pick": 848
+        },
+        "name_cell": "D870",
+        "na_cell": "AA870",
+        "raw_na_mg": 25,
+        "na_status": "reported_value",
+        "sugar_cell": "L870",
+        "raw_sugar_g": 4.49,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "당근",
+          "keyword": "당근",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 45,
+          "basis": "문헌 범위",
+          "citation": "Kurihara 2015: carrot 40–80"
+        },
+        "legacy_component": [
+          25.0,
+          4.49,
+          50.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "돼지고기": {
+      "component": [
+        50,
+        0,
+        10.0,
+        230.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "돼지고기, 살코기, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1779,
+        "food_code": 1685,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "돼지고기",
+          "pick": 1724
+        },
+        "name_cell": "D1779",
+        "na_cell": "AA1779",
+        "raw_na_mg": 50,
+        "na_status": "reported_value",
+        "sugar_cell": "L1779",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "돼지고기",
+          "keyword": "돼지고기",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 35,
+          "basis": "문헌",
+          "citation": "Umami Information Center: pork 10 / IMP 230"
+        },
+        "legacy_component": [
+          50.0,
+          0.0,
+          10.0,
+          230.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "돼지고기안심": {
+      "component": [
+        46,
+        0,
+        10.0,
+        230.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "돼지고기, 안심, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1812,
+        "food_code": 1718,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "돼지고기안심"
+        },
+        "name_cell": "D1812",
+        "na_cell": "AA1812",
+        "raw_na_mg": 46,
+        "na_status": "reported_value",
+        "sugar_cell": "L1812",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "돼지고기안심",
+          "keyword": "돼지고기",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 35,
+          "basis": "문헌",
+          "citation": "Umami Information Center: pork 10 / IMP 230"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "된장": {
+      "component": [
+        5152,
+        0.41,
+        450.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "된장, 재래",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3169,
+        "food_code": 3031,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "된장",
+          "pick": 2721
+        },
+        "name_cell": "D3169",
+        "na_cell": "AA3169",
+        "raw_na_mg": 5152,
+        "na_status": "reported_value",
+        "sugar_cell": "L3169",
+        "raw_sugar_g": 0.41,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "된장",
+          "keyword": "된장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 3,
+          "basis": "문헌 범위 중간",
+          "citation": "Umami Information Center: miso 200–700 mg/100 g"
+        },
+        "legacy_component": [
+          5152.0,
+          0.41,
+          450.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "두부": {
+      "component": [
+        1,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "두부",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 608,
+        "food_code": 565,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "두부",
+          "pick": 593
+        },
+        "name_cell": "D608",
+        "na_cell": "AA608",
+        "raw_na_mg": 1,
+        "na_status": "reported_value",
+        "sugar_cell": "L608",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "두부",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "딸기": {
+      "component": [
+        1,
+        6.14,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "딸기, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1504,
+        "food_code": 1417,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "딸기",
+          "pick": 1454
+        },
+        "name_cell": "D1504",
+        "na_cell": "AA1504",
+        "raw_na_mg": 1,
+        "na_status": "reported_value",
+        "sugar_cell": "L1504",
+        "raw_sugar_g": 6.14,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "딸기",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          1.0,
+          6.14,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "레몬즙": {
+      "component": [
+        2,
+        0.97,
+        0.0,
+        0.0,
+        0.0,
+        4.8,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "레몬 착즙",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1520,
+        "food_code": 1429,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "레몬즙",
+          "pick": 1470
+        },
+        "name_cell": "D1520",
+        "na_cell": "AA1520",
+        "raw_na_mg": 2,
+        "na_status": "reported_value",
+        "sugar_cell": "L1520",
+        "raw_sugar_g": 0.97,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "레몬즙",
+          "keyword": "레몬",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 51,
+          "basis": "문헌",
+          "citation": "Penniston 외 2008(PMC2637791): 레몬즙 시트르산 48.0 g/L"
+        },
+        "legacy_component": [
+          2.0,
+          0.97,
+          0.0,
+          0.0,
+          0.0,
+          4.8,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "마요네즈": {
+      "component": [
+        482,
+        1.55,
+        0.0,
+        0.0,
+        0.0,
+        0.4,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "마요네즈",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3184,
+        "food_code": 3038,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "마요네즈",
+          "pick": 2736
+        },
+        "name_cell": "D3184",
+        "na_cell": "AA3184",
+        "raw_na_mg": 482,
+        "na_status": "reported_value",
+        "sugar_cell": "L3184",
+        "raw_sugar_g": 1.55,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "마요네즈",
+          "keyword": "마요네즈",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 62,
+          "basis": "추정",
+          "citation": "근거 표 없음"
+        },
+        "legacy_component": [
+          482.0,
+          1.55,
+          0.0,
+          0.0,
+          0.0,
+          0.4,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "맛술": {
+      "component": [
+        32,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "맛술",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3186,
+        "food_code": 3040,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "맛술",
+          "pick": 2738
+        },
+        "name_cell": "D3186",
+        "na_cell": "AA3186",
+        "raw_na_mg": 32,
+        "na_status": "reported_value",
+        "sugar_cell": "L3186",
+        "raw_sugar_g": "-",
+        "sugar_status": "absent",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "맛술",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "sugar_runtime": "기존 계산기의 결측 대체값 0. 표시·분석 수치 0을 뜻하지 않는다.",
+        "legacy_component": [
+          32.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "멸치육수": {
+      "component": [
+        52,
+        0,
+        630.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "멸치 육수",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2356,
+        "food_code": 2250,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "멸치육수",
+          "pick": 2206
+        },
+        "name_cell": "D2356",
+        "na_cell": "AA2356",
+        "raw_na_mg": 52,
+        "na_status": "reported_value",
+        "sugar_cell": "L2356",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "멸치육수",
+          "keyword": "멸치",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 9,
+          "basis": "문헌",
+          "citation": "Umami Information Center: anchovies 630 (IMP 0)"
+        },
+        "legacy_component": [
+          52.0,
+          0.0,
+          630.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "무": {
+      "component": [
+        13,
+        2.96,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "무, 조선무, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 951,
+        "food_code": 894,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "무"
+        },
+        "name_cell": "D951",
+        "na_cell": "AA951",
+        "raw_na_mg": 13,
+        "na_status": "reported_value",
+        "sugar_cell": "L951",
+        "raw_sugar_g": 2.96,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "무",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "무가당두유": {
+      "component": [
+        64,
+        0.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "두유, 대두, 무가당",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 616,
+        "food_code": 3554,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "무가당두유",
+          "pick": 601
+        },
+        "name_cell": "D616",
+        "na_cell": "AA616",
+        "raw_na_mg": 64,
+        "na_status": "reported_value",
+        "sugar_cell": "L616",
+        "raw_sugar_g": 0.7,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "무가당두유",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          64.0,
+          0.7,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "물엿": {
+      "component": [
+        0,
+        43.97,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "물엿",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 538,
+        "food_code": 502,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "물엿",
+          "pick": 524
+        },
+        "name_cell": "D538",
+        "na_cell": "AA538",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L538",
+        "raw_sugar_g": 43.97,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "물엿",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          43.97,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "미림": {
+      "component": [
+        32,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "맛술",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3186,
+        "food_code": 3040,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "미림"
+        },
+        "name_cell": "D3186",
+        "na_cell": "AA3186",
+        "raw_na_mg": 32,
+        "na_status": "reported_value",
+        "sugar_cell": "L3186",
+        "raw_sugar_g": "-",
+        "sugar_status": "absent",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "미림",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "sugar_runtime": "기존 계산기의 결측 대체값 0. 표시·분석 수치 0을 뜻하지 않는다.",
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "바나나": {
+      "component": [
+        0,
+        14.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "바나나, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1551,
+        "food_code": 1461,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "바나나",
+          "pick": 1499
+        },
+        "name_cell": "D1551",
+        "na_cell": "AA1551",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L1551",
+        "raw_sugar_g": 14.18,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "바나나",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          14.18,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "배": {
+      "component": [
+        0,
+        8.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "배, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1554,
+        "food_code": 1464,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "배"
+        },
+        "name_cell": "D1554",
+        "na_cell": "AA1554",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L1554",
+        "raw_sugar_g": 8.3,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "배",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "배추": {
+      "component": [
+        8,
+        1.71,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "배추, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 992,
+        "food_code": 932,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "배추",
+          "pick": 967
+        },
+        "name_cell": "D992",
+        "na_cell": "AA992",
+        "raw_na_mg": 8,
+        "na_status": "reported_value",
+        "sugar_cell": "L992",
+        "raw_sugar_g": 1.71,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "배추",
+          "keyword": "배추",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 44,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: Chinese cabbage 20–90"
+        },
+        "legacy_component": [
+          8.0,
+          1.71,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "배추김치": {
+      "component": [
+        551,
+        2.4,
+        240.0,
+        0.0,
+        0.0,
+        0.6,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "김치, 배추 김치",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 844,
+        "food_code": 795,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "배추김치",
+          "pick": 825
+        },
+        "name_cell": "D844",
+        "na_cell": "AA844",
+        "raw_na_mg": 551,
+        "na_status": "reported_value",
+        "sugar_cell": "L844",
+        "raw_sugar_g": 2.4,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "배추김치",
+          "keyword": "김치",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 21,
+          "basis": "문헌",
+          "citation": "Umami Information Center: kimchi 240; 산도 0.4–0.8%(NCBI Bookshelf NBK234703)"
+        },
+        "legacy_component": [
+          551.0,
+          2.4,
+          240.0,
+          0.0,
+          0.0,
+          0.6,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "백김치": {
+      "component": [
+        395,
+        1.04,
+        240.0,
+        0.0,
+        0.0,
+        0.6,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "김치, 백김치",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 848,
+        "food_code": 799,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "exact_food_form"
+        },
+        "name_cell": "D848",
+        "na_cell": "AA848",
+        "raw_na_mg": 395,
+        "na_status": "reported_value",
+        "sugar_cell": "L848",
+        "raw_sugar_g": 1.04,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "백김치",
+          "keyword": "김치",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 21,
+          "basis": "문헌",
+          "citation": "Umami Information Center: kimchi 240; 산도 0.4–0.8%(NCBI Bookshelf NBK234703)"
+        },
+        "legacy_component": [
+          395.0,
+          1.04,
+          240.0,
+          0.0,
+          0.0,
+          0.6,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "사과": {
+      "component": [
+        0,
+        10.62,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "사과, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1591,
+        "food_code": 1508,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "사과",
+          "pick": 1538
+        },
+        "name_cell": "D1591",
+        "na_cell": "AA1591",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L1591",
+        "raw_sugar_g": 10.62,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "사과",
+          "keyword": "사과",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 59,
+          "basis": "추정",
+          "citation": "근거 표 없음"
+        },
+        "legacy_component": [
+          0.0,
+          10.62,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "사과식초": {
+      "component": [
+        2,
+        2.21,
+        0.0,
+        0.0,
+        0.0,
+        5.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "식초, 사과식초",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3226,
+        "food_code": 3069,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "사과식초",
+          "pick": 2778
+        },
+        "name_cell": "D3226",
+        "na_cell": "AA3226",
+        "raw_na_mg": 2,
+        "na_status": "reported_value",
+        "sugar_cell": "L3226",
+        "raw_sugar_g": 2.21,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "사과식초",
+          "keyword": "식초",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 49,
+          "basis": "기준",
+          "citation": "미국 식품 기준 아세트산 4 g/100 mL 이상, 보통 5–7%"
+        },
+        "legacy_component": [
+          2.0,
+          2.21,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "생크림": {
+      "component": [
+        25,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "크림, 생크림",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2982,
+        "food_code": 2868,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "생크림",
+          "pick": 2540
+        },
+        "name_cell": "D2982",
+        "na_cell": "AA2982",
+        "raw_na_mg": 25,
+        "na_status": "reported_value",
+        "sugar_cell": "L2982",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "생크림",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          25.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "설탕": {
+      "component": [
+        2,
+        99.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "설탕, 백설탕",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 549,
+        "food_code": 510,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "exact_food_form"
+        },
+        "name_cell": "D549",
+        "na_cell": "AA549",
+        "raw_na_mg": 2,
+        "na_status": "reported_value",
+        "sugar_cell": "L549",
+        "raw_sugar_g": 99.7,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "설탕",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          99.9,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "소금": {
+      "component": [
+        36025,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "소금, 정제염",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3207,
+        "food_code": 3056,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "exact_food_form"
+        },
+        "name_cell": "D3207",
+        "na_cell": "AA3207",
+        "raw_na_mg": 36025,
+        "na_status": "reported_value",
+        "sugar_cell": "L3207",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "소금",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          38758.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "순두부": {
+      "component": [
+        4,
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "두부, 순두부",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 610,
+        "food_code": 567,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "순두부",
+          "pick": 595
+        },
+        "name_cell": "D610",
+        "na_cell": "AA610",
+        "raw_na_mg": 4,
+        "na_status": "reported_value",
+        "sugar_cell": "L610",
+        "raw_sugar_g": 0.6,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "순두부",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          4.0,
+          0.6,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "스팸": {
+      "component": [
+        1054,
+        1.17,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "햄, 통조림, 돼지고기 함유",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1866,
+        "food_code": 3522,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "스팸"
+        },
+        "name_cell": "D1866",
+        "na_cell": "AA1866",
+        "raw_na_mg": 1054,
+        "na_status": "reported_value",
+        "sugar_cell": "L1866",
+        "raw_sugar_g": 1.17,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "스팸",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "식초": {
+      "component": [
+        1,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        5.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "식초, 양조",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3228,
+        "food_code": 3072,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "exact_food_form"
+        },
+        "name_cell": "D3228",
+        "na_cell": "AA3228",
+        "raw_na_mg": 1,
+        "na_status": "reported_value",
+        "sugar_cell": "L3228",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "식초",
+          "keyword": "식초",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 49,
+          "basis": "기준",
+          "citation": "미국 식품 기준 아세트산 4 g/100 mL 이상, 보통 5–7%"
+        },
+        "legacy_component": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "알배추": {
+      "component": [
+        7,
+        2.11,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "배추, 알배기, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1007,
+        "food_code": 3484,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "알배추",
+          "pick": 982
+        },
+        "name_cell": "D1007",
+        "na_cell": "AA1007",
+        "raw_na_mg": 7,
+        "na_status": "reported_value",
+        "sugar_cell": "L1007",
+        "raw_sugar_g": 2.11,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "알배추",
+          "keyword": "배추",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 44,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: Chinese cabbage 20–90"
+        },
+        "legacy_component": [
+          7.0,
+          2.11,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "애호박": {
+      "component": [
+        0,
+        2.43,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "호박, 애호박, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1349,
+        "food_code": 1273,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "애호박",
+          "pick": 1305
+        },
+        "name_cell": "D1349",
+        "na_cell": "AA1349",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L1349",
+        "raw_sugar_g": 2.43,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "애호박",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          2.43,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "양배추": {
+      "component": [
+        9,
+        4.4,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "양배추, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1163,
+        "food_code": 1100,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "양배추",
+          "pick": 1132
+        },
+        "name_cell": "D1163",
+        "na_cell": "AA1163",
+        "raw_na_mg": 9,
+        "na_status": "reported_value",
+        "sugar_cell": "L1163",
+        "raw_sugar_g": 4.4,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "양배추",
+          "keyword": "배추",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 44,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: Chinese cabbage 20–90"
+        },
+        "legacy_component": [
+          9.0,
+          4.4,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "양송이버섯": {
+      "component": [
+        5,
+        0.1,
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "양송이버섯, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1412,
+        "food_code": 1334,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "exact_food_form"
+        },
+        "name_cell": "D1412",
+        "na_cell": "AA1412",
+        "raw_na_mg": 5,
+        "na_status": "reported_value",
+        "sugar_cell": "L1412",
+        "raw_sugar_g": 0.1,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "양송이버섯",
+          "keyword": "버섯",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 16,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: common mushroom 40–110"
+        },
+        "legacy_component": [
+          5.0,
+          0.1,
+          60.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "양조간장": {
+      "component": [
+        4783,
+        0,
+        1264.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "간장, 개량, 양조",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3147,
+        "food_code": 3011,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "양조간장"
+        },
+        "name_cell": "D3147",
+        "na_cell": "AA3147",
+        "raw_na_mg": 4783,
+        "na_status": "reported_value",
+        "sugar_cell": "L3147",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "양조간장",
+          "keyword": "간장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 2,
+          "basis": "문헌",
+          "citation": "FSANZ Technical Report 20 표2(한국 간장 1264 mg/100 g; Yoshida 1998)"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "양파": {
+      "component": [
+        2,
+        4.71,
+        50.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "양파, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1173,
+        "food_code": 1106,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "양파",
+          "pick": 1142
+        },
+        "name_cell": "D1173",
+        "na_cell": "AA1173",
+        "raw_na_mg": 2,
+        "na_status": "reported_value",
+        "sugar_cell": "L1173",
+        "raw_sugar_g": 4.71,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "양파",
+          "keyword": "양파",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 42,
+          "basis": "문헌",
+          "citation": "ANDEAL 표: onion 51"
+        },
+        "legacy_component": [
+          2.0,
+          4.71,
+          50.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "연두부": {
+      "component": [
+        55,
+        0.74,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "두부, 연두부",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 611,
+        "food_code": 568,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "연두부",
+          "pick": 596
+        },
+        "name_cell": "D611",
+        "na_cell": "AA611",
+        "raw_na_mg": 55,
+        "na_status": "reported_value",
+        "sugar_cell": "L611",
+        "raw_sugar_g": 0.74,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "연두부",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          55.0,
+          0.74,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "오이": {
+      "component": [
+        2,
+        1.77,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "오이, 취청, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1209,
+        "food_code": 1140,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "오이",
+          "pick": 1176
+        },
+        "name_cell": "D1209",
+        "na_cell": "AA1209",
+        "raw_na_mg": 2,
+        "na_status": "reported_value",
+        "sugar_cell": "L1209",
+        "raw_sugar_g": 1.77,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "오이",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          2.0,
+          1.77,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "올리고당": {
+      "component": [
+        0,
+        30.63,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "시럽, 올리고당",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 556,
+        "food_code": 3465,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "올리고당",
+          "pick": 542
+        },
+        "name_cell": "D556",
+        "na_cell": "AA556",
+        "raw_na_mg": 0,
+        "na_status": "reported_zero",
+        "sugar_cell": "L556",
+        "raw_sugar_g": 30.63,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "올리고당",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          30.63,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "요거트": {
+      "component": [
+        56,
+        8.51,
+        0.0,
+        0.0,
+        0.0,
+        0.9,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "요구르트, 호상, 플레인",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2958,
+        "food_code": 2845,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "요거트",
+          "pick": 2516
+        },
+        "name_cell": "D2958",
+        "na_cell": "AA2958",
+        "raw_na_mg": 56,
+        "na_status": "reported_value",
+        "sugar_cell": "L2958",
+        "raw_sugar_g": 8.51,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "요거트",
+          "keyword": "요거트",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 56,
+          "basis": "추정",
+          "citation": "젖산 발효유 일반값으로 둠"
+        },
+        "legacy_component": [
+          56.0,
+          8.51,
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "우유": {
+      "component": [
+        40,
+        4.81,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "우유",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2959,
+        "food_code": 2846,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "우유",
+          "pick": 2517
+        },
+        "name_cell": "D2959",
+        "na_cell": "AA2959",
+        "raw_na_mg": 40,
+        "na_status": "reported_value",
+        "sugar_cell": "L2959",
+        "raw_sugar_g": 4.81,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "우유",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          40.0,
+          4.81,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "저염간장": {
+      "component": [
+        3160,
+        3.5,
+        1264.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "manufacturer_specification",
+        "name": "Kikkoman Less Salt Soy Sauce",
+        "manufacturer": "Kikkoman Trading Europe GmbH",
+        "url": "https://plytix-files.com/api/v1.1/file/public_files/pim/assets/50/08/18/60/60180850c89f11f531d6e80c/texts/d5/f0/8b/61/618bf0d572a535ecfee53324/KIKKOMAN_Soyasosa_Less_Salt_6x150ml_DISP.pdf#page=3",
+        "product_url": "https://www.kikkoman.eu/food-service/products/detail/kikkoman-naturally-brewed-less-salt-soy-sauce",
+        "specification_version": "FID-Soy-Less salt-e, 10.02.12",
+        "basis_g": 100,
+        "na_mg": 3160,
+        "sugar_g": 3.5,
+        "raw_na_g": 3.16,
+        "inherited_from": "간장",
+        "mfds_volume_basis_records": [
+          {
+            "name": "몽고하송저염양조간장",
+            "food_code": "P112-004000400-0025",
+            "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-004000400-0025&searchRegionCd=ZZ&searchMonthCd=AVG",
+            "basis_ml": 100
+          },
+          {
+            "name": "기꼬만 염분 낮춘 간장",
+            "food_code": "P112-004000400-0153",
+            "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-004000400-0153&searchRegionCd=ZZ&searchMonthCd=AVG",
+            "basis_ml": 100
+          },
+          {
+            "name": "기꼬만 염분 낮춘 간장",
+            "food_code": "P112-004000400-0420",
+            "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-004000400-0420&searchRegionCd=ZZ&searchMonthCd=AVG",
+            "basis_ml": 100
+          }
+        ],
+        "note": "100g 기준을 명시한 기꼬만 유럽 제품 규격서에서 나트륨 3.16g을 3160mg으로 환산했다. K-FIND 확인 행과 현재 유럽 제품 페이지는 100mL 기준이므로 수치를 혼용하지 않았다. 규격서에 기재된 제품 기준값이다.",
+        "na_status": "specification_value",
+        "sugar_status": "specification_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "간장",
+          "keyword": "간장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 2,
+          "basis": "문헌",
+          "citation": "FSANZ Technical Report 20 표2(한국 간장 1264 mg/100 g; Yoshida 1998)",
+          "inheritance": "동종 기존 계산기 성분의 글루탐산·IMP·GMP·산도를 사용. 이 제품의 분석값은 아니다."
+        },
+        "legacy_component": [
+          3348.1,
+          0.0,
+          1264.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "저염고추장": {
+      "component": [
+        1540,
+        27,
+        200.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "K-FIND",
+        "food_code": "P112-010001000-0201",
+        "name": "우리쌀 고추장",
+        "manufacturer": "씨제이제일제당㈜",
+        "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-010001000-0201&searchRegionCd=ZZ&searchMonthCd=AVG",
+        "basis_g": 100,
+        "na_mg": 1540,
+        "sugar_g": 27,
+        "inherited_from": "고추장",
+        "marketed_name": "해찬들 나트륨을 줄인 100% 태양초 우리쌀 고추장",
+        "item_report_no": "20020464088461",
+        "label_crosscheck_url": "https://dept.sfcmall.com/item/itemView.ssg?itemId=1000599527219&salestrNo=1007&siteNo=6009",
+        "na_status": "label_value",
+        "sugar_status": "label_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "고추장",
+          "keyword": "고추장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 5,
+          "basis": "추정",
+          "citation": "근거 표 없음. 발효 장류 하한 근처로 둠",
+          "inheritance": "동종 기존 계산기 성분의 글루탐산·IMP·GMP·산도를 사용. 이 제품의 분석값은 아니다."
+        },
+        "legacy_component": [
+          2106.2999999999997,
+          14.7,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "저염된장": {
+      "component": [
+        2970,
+        5,
+        450.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "K-FIND",
+        "food_code": "P112-009000900-0139",
+        "name": "가정식 집된장",
+        "manufacturer": "씨제이제일제당㈜",
+        "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-009000900-0139&searchRegionCd=ZZ&searchMonthCd=AVG",
+        "basis_g": 100,
+        "na_mg": 2970,
+        "sugar_g": 5,
+        "inherited_from": "된장",
+        "marketed_name": "해찬들 나트륨을 줄인 가정식 집된장",
+        "item_report_no": "20020464088485",
+        "label_crosscheck_url": "https://www.ssg.com/item/itemView.ssg?itemId=1000593601217",
+        "na_status": "label_value",
+        "sugar_status": "label_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "된장",
+          "keyword": "된장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 3,
+          "basis": "문헌 범위 중간",
+          "citation": "Umami Information Center: miso 200–700 mg/100 g",
+          "inheritance": "동종 기존 계산기 성분의 글루탐산·IMP·GMP·산도를 사용. 이 제품의 분석값은 아니다."
+        },
+        "legacy_component": [
+          3037.2999999999997,
+          5.45,
+          450.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "저염소금": {
+      "component": [
+        13300,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "retailer_label",
+        "name": "LoSalt Original 350g",
+        "manufacturer": "Klinge Foods Ltd",
+        "retailer": "Waitrose & Partners",
+        "url": "https://www.waitrose.com/ecom/products/losalt-original/007935-3777-3778",
+        "basis_g": 100,
+        "na_mg": 13300,
+        "sugar_g": 0,
+        "potassium_mg": 34600,
+        "inherited_from": "소금",
+        "manufacturer_product_url": "https://uk.losalt.com/",
+        "manufacturer_faq_url": "https://uk.losalt.com/faqs/",
+        "mfds_queries_no_match": [
+          "LoSalt",
+          "로솔트",
+          "로우솔트",
+          "팬솔트",
+          "저염소금"
+        ],
+        "note": "염화칼륨 혼합 제품. 영국 350g 판매 단위의 판매처 표시 나트륨·당류를 사용한다. 제조사 일반 FAQ의 나트륨 170mg/g은 이 포장 기준 표로 확인되지 않아 사용하지 않는다. 절임·발효에는 적용하지 않는다.",
+        "na_status": "label_value",
+        "sugar_status": "label_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "소금",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0",
+          "inheritance": "동종 기존 계산기 성분의 글루탐산·IMP·GMP·산도를 사용. 이 제품의 분석값은 아니다."
+        },
+        "legacy_component": [
+          24479.699999999997,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "진간장": {
+      "component": [
+        4783,
+        0,
+        1264.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "간장, 개량, 양조",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3147,
+        "food_code": 3011,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "진간장",
+          "pick": 2700
+        },
+        "name_cell": "D3147",
+        "na_cell": "AA3147",
+        "raw_na_mg": 4783,
+        "na_status": "reported_value",
+        "sugar_cell": "L3147",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "진간장",
+          "keyword": "간장",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 2,
+          "basis": "문헌",
+          "citation": "FSANZ Technical Report 20 표2(한국 간장 1264 mg/100 g; Yoshida 1998)"
+        },
+        "legacy_component": [
+          4783.0,
+          0.0,
+          1264.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "천일염": {
+      "component": [
+        33811,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "소금, 천일염",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3208,
+        "food_code": 3057,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "천일염",
+          "pick": 2760
+        },
+        "name_cell": "D3208",
+        "na_cell": "AA3208",
+        "raw_na_mg": 33811,
+        "na_status": "reported_value",
+        "sugar_cell": "L3208",
+        "raw_sugar_g": 0,
+        "sugar_status": "reported_zero",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "천일염",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          33811.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "청주": {
+      "component": [
+        3,
+        3.11,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "발효주, 청주, 알코올 16%",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3133,
+        "food_code": 2999,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "청주",
+          "pick": 2688
+        },
+        "name_cell": "D3133",
+        "na_cell": "AA3133",
+        "raw_na_mg": 3,
+        "na_status": "reported_value",
+        "sugar_cell": "L3133",
+        "raw_sugar_g": 3.11,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "청주",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          3.0,
+          3.11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "케첩": {
+      "component": [
+        1056,
+        20.76,
+        300.0,
+        0.0,
+        0.0,
+        1.2,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "토마토 케첩",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3270,
+        "food_code": 3102,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "케첩",
+          "pick": 2822
+        },
+        "name_cell": "D3270",
+        "na_cell": "AA3270",
+        "raw_na_mg": 1056,
+        "na_status": "reported_value",
+        "sugar_cell": "L3270",
+        "raw_sugar_g": 20.76,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "케첩",
+          "keyword": "케첩",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 20,
+          "basis": "추정",
+          "citation": "근거 표 없음. 농축 토마토와 식초가 들어 있어 토마토보다 높게 둠"
+        },
+        "legacy_component": [
+          1056.0,
+          20.76,
+          300.0,
+          0.0,
+          0.0,
+          1.2,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "토마토케첩": {
+      "component": [
+        1056,
+        20.76,
+        300.0,
+        0.0,
+        0.0,
+        1.2,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "토마토 케첩",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 3270,
+        "food_code": 3102,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "토마토케첩",
+          "pick": 2822
+        },
+        "name_cell": "D3270",
+        "na_cell": "AA3270",
+        "raw_na_mg": 1056,
+        "na_status": "reported_value",
+        "sugar_cell": "L3270",
+        "raw_sugar_g": 20.76,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "토마토케첩",
+          "keyword": "케첩",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 20,
+          "basis": "추정",
+          "citation": "근거 표 없음. 농축 토마토와 식초가 들어 있어 토마토보다 높게 둠"
+        },
+        "legacy_component": [
+          1056.0,
+          20.76,
+          300.0,
+          0.0,
+          0.0,
+          1.2,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "토마토페이스트": {
+      "component": [
+        113,
+        11.78,
+        200.0,
+        0.0,
+        0.0,
+        0.4,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "토마토, 통조림, 페이스트",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1306,
+        "food_code": 1234,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "토마토페이스트",
+          "pick": 1262
+        },
+        "name_cell": "D1306",
+        "na_cell": "AA1306",
+        "raw_na_mg": 113,
+        "na_status": "reported_value",
+        "sugar_cell": "L1306",
+        "raw_sugar_g": 11.78,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "토마토페이스트",
+          "keyword": "토마토",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 19,
+          "basis": "문헌 범위(산은 추정)",
+          "citation": "Umami Information Center: tomatoes 150–250"
+        },
+        "legacy_component": [
+          113.0,
+          11.78,
+          200.0,
+          0.0,
+          0.0,
+          0.4,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "표고버섯": {
+      "component": [
+        3,
+        0.43,
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "표고버섯, 배지재배, 생것",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1436,
+        "food_code": 1358,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "표고버섯",
+          "pick": 1387
+        },
+        "name_cell": "D1436",
+        "na_cell": "AA1436",
+        "raw_na_mg": 3,
+        "na_status": "reported_value",
+        "sugar_cell": "L1436",
+        "raw_sugar_g": 0.43,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "표고버섯",
+          "keyword": "버섯",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 16,
+          "basis": "문헌 범위",
+          "citation": "Umami Information Center: common mushroom 40–110"
+        },
+        "legacy_component": [
+          3.0,
+          0.43,
+          60.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "플레인요거트": {
+      "component": [
+        56,
+        8.51,
+        0.0,
+        0.0,
+        0.0,
+        0.9,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "요구르트, 호상, 플레인",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2958,
+        "food_code": 2845,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "플레인요거트",
+          "pick": 2516
+        },
+        "name_cell": "D2958",
+        "na_cell": "AA2958",
+        "raw_na_mg": 56,
+        "na_status": "reported_value",
+        "sugar_cell": "L2958",
+        "raw_sugar_g": 8.51,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "플레인요거트",
+          "keyword": "요거트",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 56,
+          "basis": "추정",
+          "citation": "젖산 발효유 일반값으로 둠"
+        },
+        "legacy_component": [
+          56.0,
+          8.51,
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "플레인요구르트": {
+      "component": [
+        56,
+        8.51,
+        0.0,
+        0.0,
+        0.0,
+        0.9,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "요구르트, 호상, 플레인",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 2958,
+        "food_code": 2845,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "플레인요구르트",
+          "pick": 2516
+        },
+        "name_cell": "D2958",
+        "na_cell": "AA2958",
+        "raw_na_mg": 56,
+        "na_status": "reported_value",
+        "sugar_cell": "L2958",
+        "raw_sugar_g": 8.51,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "플레인요구르트",
+          "keyword": "요구르트",
+          "table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/umami_acid_table.csv",
+          "line": 55,
+          "basis": "추정",
+          "citation": "젖산 발효유 일반값으로 둠"
+        },
+        "legacy_component": [
+          56.0,
+          8.51,
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "햄": {
+      "component": [
+        628,
+        1.92,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "햄, 프레스햄",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 1860,
+        "food_code": 1762,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "햄"
+        },
+        "name_cell": "D1860",
+        "na_cell": "AA1860",
+        "raw_na_mg": 628,
+        "na_status": "reported_value",
+        "sugar_cell": "L1860",
+        "raw_sugar_g": 1.92,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "existing_alias",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/finetuning/recipe10k_tables/kfct_alias_ext.json",
+          "key": "햄",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          false
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    },
+    "황설탕": {
+      "component": [
+        2,
+        98.29,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "source": {
+        "kind": "KFCT 10.4",
+        "name": "설탕, 황설탕",
+        "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/raw/kfct_db_10_4/식품성분표(10개정판).xlsx",
+        "sheet": "국가표준식품성분 Database 10.4",
+        "row": 552,
+        "food_code": 512,
+        "basis_g": 100,
+        "basis": "가식부",
+        "mapping": {
+          "kind": "existing_match",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kr_match.json",
+          "names_file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/data/processed/kfct_names.json",
+          "key": "황설탕",
+          "pick": 538
+        },
+        "name_cell": "D552",
+        "na_cell": "AA552",
+        "raw_na_mg": 2,
+        "na_status": "reported_value",
+        "sugar_cell": "L552",
+        "raw_sugar_g": 98.29,
+        "sugar_status": "reported_value",
+        "flavor": {
+          "kind": "legacy_calculator",
+          "file": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json",
+          "key": "황설탕",
+          "keyword": null,
+          "basis": "선택된 감칠맛·산도 행이 없을 때 기존 구현의 기본값 0"
+        },
+        "legacy_component": [
+          2.0,
+          98.29,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          true
+        ],
+        "legacy_table": "NLP/06_FinalProject_AIProblemSolving/02_implementation/colab/calc_table.json"
+      }
+    }
+  },
+  "function_groups": {
+    "salt_seasoning": [
+      "소금",
+      "저염소금",
+      "천일염"
+    ],
+    "soy_seasoning": [
+      "간장",
+      "양조간장",
+      "저염간장",
+      "진간장"
+    ],
+    "doenjang_seasoning": [
+      "된장",
+      "저염된장"
+    ],
+    "red_pepper_seasoning": [
+      "고추장",
+      "고춧가루",
+      "저염고추장"
+    ],
+    "sweetener_glaze": [
+      "꿀",
+      "물엿",
+      "설탕",
+      "올리고당",
+      "황설탕"
+    ],
+    "tomato_sauce_base": [
+      "케첩",
+      "토마토케첩",
+      "토마토페이스트"
+    ],
+    "creamy_dressing": [
+      "마요네즈",
+      "플레인요거트"
+    ],
+    "cultured_yogurt": [
+      "그릭요거트",
+      "요거트",
+      "플레인요거트",
+      "플레인요구르트"
+    ],
+    "soft_soy_protein": [
+      "두부",
+      "순두부",
+      "연두부"
+    ],
+    "egg_binding": [
+      "계란",
+      "달걀",
+      "달걀흰자"
+    ],
+    "savory_squash": [
+      "단호박",
+      "애호박"
+    ],
+    "cold_crunch": [
+      "당근",
+      "무",
+      "양배추",
+      "오이"
+    ],
+    "savory_vegetable_bulk": [
+      "당근",
+      "무",
+      "양파"
+    ],
+    "kimchi_leaf": [
+      "배추",
+      "알배추",
+      "양배추"
+    ],
+    "fermented_kimchi": [
+      "김치",
+      "배추김치",
+      "백김치"
+    ],
+    "crisp_fruit": [
+      "배",
+      "사과"
+    ],
+    "blended_fruit": [
+      "딸기",
+      "바나나"
+    ],
+    "liquid_acid": [
+      "레몬즙",
+      "사과식초",
+      "식초"
+    ],
+    "cooking_wine": [
+      "맛술",
+      "미림",
+      "청주"
+    ],
+    "milk_base": [
+      "무가당두유",
+      "우유"
+    ],
+    "cream_base": [
+      "생크림",
+      "우유"
+    ],
+    "chicken_cuts": [
+      "닭가슴살",
+      "닭고기",
+      "닭다리살"
+    ],
+    "pork_cuts": [
+      "돼지고기",
+      "돼지고기안심"
+    ],
+    "savory_meat_pieces": [
+      "닭가슴살",
+      "돼지고기안심",
+      "스팸",
+      "햄"
+    ],
+    "broth_base": [
+      "다시마육수",
+      "멸치육수"
+    ],
+    "mushroom_pieces": [
+      "양송이버섯",
+      "표고버섯"
+    ]
+  },
+  "context_rules": {
+    "cold": {
+      "title": [
+        "샐러드",
+        "셀러드",
+        "냉국",
+        "냉채",
+        "냉파스타",
+        "냉우동",
+        "냉면",
+        "냉소바",
+        "물회",
+        "과일화채",
+        "요거트볼",
+        "카프레제",
+        "오이무침",
+        "오이생채",
+        "무생채",
+        "당근라페",
+        "당근무침",
+        "코울슬로"
+      ],
+      "category": [
+        "샐러드",
+        "셀러드",
+        "냉국",
+        "냉채",
+        "생채"
+      ],
+      "ingredients": [
+        "샐러드채소",
+        "샐러드믹스"
+      ]
+    },
+    "cold_vegetable_dish": {
+      "title": [
+        "냉채",
+        "무침",
+        "샐러드",
+        "셀러드",
+        "비빔"
+      ],
+      "category": [
+        "냉채",
+        "무침",
+        "샐러드",
+        "셀러드",
+        "비빔"
+      ],
+      "ingredients": []
+    },
+    "cold_soup": {
+      "title": [
+        "냉국",
+        "오이냉탕",
+        "미역냉탕",
+        "콩나물냉탕"
+      ],
+      "category": [
+        "냉국",
+        "냉탕"
+      ],
+      "ingredients": []
+    },
+    "salad": {
+      "title": [
+        "샐러드",
+        "셀러드",
+        "코울슬로",
+        "카프레제",
+        "당근라페"
+      ],
+      "category": [
+        "샐러드",
+        "셀러드"
+      ],
+      "ingredients": [
+        "샐러드채소",
+        "샐러드믹스"
+      ]
+    },
+    "kimbap": {
+      "title": [
+        "김밥",
+        "김초밥",
+        "후토마키"
+      ],
+      "category": [
+        "김밥"
+      ],
+      "ingredients": [
+        "김밥김",
+        "김밥용김",
+        "김밥용단무지"
+      ]
+    },
+    "soup": {
+      "title": [
+        "국물요리",
+        "미역국",
+        "콩나물국",
+        "북엇국",
+        "황태국",
+        "감잣국",
+        "감자국",
+        "뭇국",
+        "무국",
+        "두부무국",
+        "두부국",
+        "달걀국",
+        "계란국",
+        "시래깃국",
+        "시래기국",
+        "된장국",
+        "배춧국",
+        "배추국",
+        "시금치국",
+        "버섯국",
+        "토장국",
+        "들깻국",
+        "들깨국",
+        "떡국",
+        "어묵국",
+        "만둣국",
+        "만두국",
+        "국밥",
+        "장국",
+        "우거지국",
+        "아욱국",
+        "김칫국",
+        "김치국",
+        "해장국",
+        "곰탕",
+        "매운탕",
+        "감자탕",
+        "삼계탕",
+        "맑은탕",
+        "숭늉",
+        "육개장",
+        "순댓국",
+        "순대국",
+        "칼국수",
+        "수제비",
+        "전복죽",
+        "호박죽",
+        "닭죽",
+        "양송이스프",
+        "양송이수프",
+        "수프",
+        "스프"
+      ],
+      "category": [
+        "국&찌개",
+        "국/탕",
+        "국·탕",
+        "국,탕",
+        "국물",
+        "탕/국",
+        "국/찌개",
+        "국,찌개",
+        "국요리",
+        "국류",
+        "수프",
+        "스프"
+      ],
+      "ingredients": [
+        "떡국떡",
+        "국물용멸치"
+      ]
+    },
+    "stew": {
+      "title": [
+        "찌개",
+        "전골",
+        "부대찌개",
+        "짜글이",
+        "스튜",
+        "샤브샤브",
+        "마라탕"
+      ],
+      "category": [
+        "찌개",
+        "전골",
+        "스튜"
+      ],
+      "ingredients": []
+    },
+    "stir_fry": {
+      "title": [
+        "볶음",
+        "볶이",
+        "잡채",
+        "제육볶",
+        "마라샹궈"
+      ],
+      "category": [
+        "볶음",
+        "볶이"
+      ],
+      "ingredients": []
+    },
+    "grill": {
+      "title": [
+        "구이",
+        "스테이크",
+        "오븐다짐육",
+        "너비아니",
+        "떡갈비",
+        "닭꼬치",
+        "바비큐"
+      ],
+      "category": [
+        "구이",
+        "바비큐"
+      ],
+      "ingredients": []
+    },
+    "braise": {
+      "title": [
+        "조림",
+        "장조림",
+        "닭볶음탕",
+        "갈비찜",
+        "닭찜",
+        "찜닭",
+        "감바스"
+      ],
+      "category": [
+        "조림"
+      ],
+      "ingredients": []
+    },
+    "steamed": {
+      "title": [
+        "계란찜",
+        "달걀찜",
+        "두부찜",
+        "순두부찜",
+        "연두부찜",
+        "채소찜",
+        "양배추찜",
+        "단호박찜",
+        "애호박찜",
+        "오징어찜"
+      ],
+      "category": [
+        "찜"
+      ],
+      "ingredients": []
+    },
+    "pancake": {
+      "title": [
+        "부침",
+        "부추전",
+        "김치전",
+        "감자전",
+        "호박전",
+        "두부전",
+        "순두부전",
+        "해물전",
+        "파전",
+        "빈대떡",
+        "채소전",
+        "야채전",
+        "전병",
+        "팬케이크"
+      ],
+      "category": [
+        "부침",
+        "전/적",
+        "팬케이크"
+      ],
+      "ingredients": [
+        "부침가루"
+      ]
+    },
+    "scramble": {
+      "title": [
+        "스크램블",
+        "오믈렛",
+        "오믈레트",
+        "계란말이",
+        "달걀말이"
+      ],
+      "category": [
+        "스크램블",
+        "오믈렛"
+      ],
+      "ingredients": []
+    },
+    "kimchi": {
+      "title": [
+        "김치",
+        "겉절이",
+        "깍두기",
+        "석박지",
+        "나박김치",
+        "섞박지",
+        "동치미"
+      ],
+      "category": [
+        "김치",
+        "겉절이"
+      ],
+      "ingredients": []
+    },
+    "kimchi_cooked_side": {
+      "title": [
+        "김치볶음밥",
+        "김치전",
+        "김치부침",
+        "김치볶음",
+        "볶음김치",
+        "묵은지볶음밥"
+      ],
+      "category": [],
+      "ingredients": []
+    },
+    "kimchi_mixed_dish": {
+      "title": [
+        "김치만두",
+        "김치국수",
+        "김치비빔",
+        "김치덮밥",
+        "김치피자",
+        "김치튀김",
+        "김치전병",
+        "김치라면",
+        "김치죽",
+        "김치핫도그"
+      ],
+      "category": [],
+      "ingredients": []
+    },
+    "pickling": {
+      "title": [
+        "피클",
+        "장아찌",
+        "짱아치",
+        "짱아찌",
+        "절임",
+        "오이지",
+        "염장",
+        "염지"
+      ],
+      "category": [
+        "피클",
+        "절임",
+        "장아찌",
+        "염장"
+      ],
+      "ingredients": []
+    },
+    "dressing": {
+      "title": [
+        "드레싱",
+        "샐러드",
+        "셀러드",
+        "당근라페",
+        "코울슬로",
+        "카프레제",
+        "냉채"
+      ],
+      "category": [
+        "드레싱",
+        "샐러드",
+        "셀러드"
+      ],
+      "ingredients": [
+        "샐러드드레싱"
+      ]
+    },
+    "yogurt_dish": {
+      "title": [
+        "요거트볼",
+        "요구르트볼",
+        "요거트파르페",
+        "요구르트파르페",
+        "라씨",
+        "요거트드레싱",
+        "요거트딥",
+        "요거트스무디",
+        "요거트소스"
+      ],
+      "category": [
+        "요거트",
+        "요구르트"
+      ],
+      "ingredients": []
+    },
+    "shake": {
+      "title": [
+        "스무디",
+        "밀크셰이크",
+        "밀크쉐이크",
+        "과일주스",
+        "생과일주스",
+        "라떼",
+        "라테"
+      ],
+      "category": [
+        "스무디",
+        "주스",
+        "음료"
+      ],
+      "ingredients": []
+    },
+    "tomato_sauce": {
+      "title": [
+        "토마토소스",
+        "토마토 소스",
+        "미트소스",
+        "볼로네제",
+        "라구",
+        "피자소스",
+        "피자 소스",
+        "토마토파스타",
+        "토마토 파스타",
+        "스파게티",
+        "라자냐",
+        "칠리콘카르네",
+        "오므라이스",
+        "함박스테이크"
+      ],
+      "category": [
+        "피자",
+        "파스타"
+      ],
+      "ingredients": [
+        "토마토페이스트",
+        "홀토마토",
+        "토마토홀",
+        "토마토소스"
+      ]
+    },
+    "cream_sauce": {
+      "title": [
+        "크림소스",
+        "크림 소스",
+        "크림수프",
+        "크림 수프",
+        "크림스프",
+        "크림 스프",
+        "크림파스타",
+        "크림 파스타",
+        "로제파스타",
+        "감자수프",
+        "양송이수프",
+        "양송이스프",
+        "감자스프"
+      ],
+      "category": [],
+      "ingredients": []
+    },
+    "sauce": {
+      "title": [
+        "소스",
+        "양념장",
+        "딥소스",
+        "드레싱",
+        "쌈장"
+      ],
+      "category": [
+        "소스",
+        "양념장",
+        "드레싱"
+      ],
+      "ingredients": []
+    },
+    "marinade": {
+      "title": [
+        "불고기",
+        "떡갈비",
+        "너비아니",
+        "닭꼬치",
+        "데리야끼",
+        "데리야키",
+        "양념갈비",
+        "양념치킨",
+        "양념구이",
+        "갈비양념",
+        "고기양념",
+        "갈비찜",
+        "찜닭"
+      ],
+      "category": [
+        "마리네이드"
+      ],
+      "ingredients": []
+    },
+    "baking": {
+      "title": [
+        "쿠키",
+        "머핀",
+        "비스킷",
+        "케이크",
+        "마카롱",
+        "머랭",
+        "브라우니",
+        "식빵",
+        "스콘",
+        "타르트",
+        "과일파이",
+        "사과파이",
+        "애플파이",
+        "호두파이",
+        "피칸파이",
+        "고구마파이",
+        "단호박파이",
+        "호박파이",
+        "블루베리파이",
+        "미트파이",
+        "파이반죽",
+        "제누아즈",
+        "카스텔라",
+        "파운드",
+        "생크림휘핑",
+        "카라멜",
+        "캐러멜",
+        "설탕조림",
+        "정과",
+        "잼",
+        "쨈"
+      ],
+      "category": [
+        "베이킹",
+        "제과",
+        "제빵",
+        "잼"
+      ],
+      "ingredients": [
+        "이스트",
+        "드라이이스트",
+        "인스턴트드라이이스트",
+        "베이킹파우더"
+      ]
+    },
+    "sweet_pumpkin": {
+      "title": [
+        "단호박죽",
+        "단호박 수프",
+        "단호박수프",
+        "단호박 스프",
+        "단호박스프",
+        "단호박찜",
+        "단호박샐러드",
+        "단호박 샐러드",
+        "단호박라떼",
+        "단호박라테",
+        "단호박케이크"
+      ],
+      "category": [],
+      "ingredients": []
+    },
+    "chunky_cooked": {
+      "title": [
+        "카레",
+        "커리",
+        "잡채",
+        "볶음밥",
+        "채소볶음",
+        "야채볶음",
+        "감자조림",
+        "닭볶음탕",
+        "소고기스튜",
+        "채소스튜",
+        "미네스트로네"
+      ],
+      "category": [
+        "카레"
+      ],
+      "ingredients": []
+    },
+    "meat_topping": {
+      "title": [
+        "볶음밥",
+        "오므라이스",
+        "채소볶음",
+        "야채볶음",
+        "주먹밥",
+        "토스트",
+        "샌드위치",
+        "김치전",
+        "부침"
+      ],
+      "category": [],
+      "ingredients": []
+    },
+    "cooked_fish_meat": {
+      "title": [
+        "생선조림",
+        "고등어조림",
+        "갈치조림",
+        "코다리조림",
+        "갈비찜",
+        "수육",
+        "제육볶",
+        "불고기",
+        "닭볶음탕",
+        "찜닭",
+        "장조림",
+        "닭조림",
+        "생선구이",
+        "돼지고기구이"
+      ],
+      "category": [
+        "조림",
+        "구이"
+      ],
+      "ingredients": []
+    },
+    "western_soup": {
+      "title": [
+        "스프",
+        "수프",
+        "포타주",
+        "포타지",
+        "차우더",
+        "비스크",
+        "크림"
+      ],
+      "category": [
+        "스프",
+        "수프"
+      ],
+      "ingredients": []
+    },
+    "fruit_dish": {
+      "title": [
+        "사과",
+        "딸기",
+        "바나나",
+        "복숭아",
+        "파인애플",
+        "망고",
+        "블루베리",
+        "자몽",
+        "오렌지",
+        "키위",
+        "체리",
+        "멜론",
+        "수박",
+        "참외",
+        "석류",
+        "과일"
+      ],
+      "category": [
+        "과일"
+      ],
+      "ingredients": []
+    }
+  },
+  "pairs": [
+    {
+      "from": "소금",
+      "to": "저염소금",
+      "function_group": "salt_seasoning",
+      "max_alpha": 0.5,
+      "allowed_contexts": [],
+      "forbidden_contexts": [
+        "kimchi",
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "완성 맛을 조절하는 일반 간용. 염화칼륨 혼합이라 일부만 사용한다."
+    },
+    {
+      "from": "천일염",
+      "to": "저염소금",
+      "function_group": "salt_seasoning",
+      "max_alpha": 0.5,
+      "allowed_contexts": [],
+      "forbidden_contexts": [
+        "kimchi",
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "완성 맛을 조절하는 일반 간용. 염화칼륨 혼합이라 일부만 사용한다."
+    },
+    {
+      "from": "간장",
+      "to": "저염간장",
+      "function_group": "soy_seasoning",
+      "max_alpha": 1,
+      "allowed_contexts": [],
+      "forbidden_contexts": [
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·볶음·조림·무침·국·밥의 양조간장 역할을 유지한다. 저장용 장아찌·절임에는 쓰지 않는다."
+    },
+    {
+      "from": "진간장",
+      "to": "저염간장",
+      "function_group": "soy_seasoning",
+      "max_alpha": 1,
+      "allowed_contexts": [],
+      "forbidden_contexts": [
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·볶음·조림·무침·국·밥의 양조간장 역할을 유지한다. 저장용 장아찌·절임에는 쓰지 않는다."
+    },
+    {
+      "from": "양조간장",
+      "to": "저염간장",
+      "function_group": "soy_seasoning",
+      "max_alpha": 1,
+      "allowed_contexts": [],
+      "forbidden_contexts": [
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·볶음·조림·무침·국·밥의 양조간장 역할을 유지한다. 저장용 장아찌·절임에는 쓰지 않는다."
+    },
+    {
+      "from": "된장",
+      "to": "저염된장",
+      "function_group": "doenjang_seasoning",
+      "max_alpha": 1,
+      "allowed_contexts": [],
+      "forbidden_contexts": [],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "같은 된장 유형의 나트륨 저감 제품으로 바꾼다."
+    },
+    {
+      "from": "고추장",
+      "to": "저염고추장",
+      "function_group": "red_pepper_seasoning",
+      "max_alpha": 1,
+      "allowed_contexts": [],
+      "forbidden_contexts": [],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "고추장 양념의 제형과 발효 풍미를 유지한다. 표시 당류는 더 높다."
+    },
+    {
+      "from": "고추장",
+      "to": "고춧가루",
+      "function_group": "red_pepper_seasoning",
+      "max_alpha": 0.1,
+      "allowed_contexts": [
+        "stew",
+        "braise",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "고추장이 이미 있는 습식 양념에서 매운맛·붉은색을 일부 보강한다. 건조 분말이라 소량만 허용한다."
+    },
+    {
+      "from": "설탕",
+      "to": "올리고당",
+      "function_group": "sweetener_glaze",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "sauce",
+        "marinade",
+        "braise",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [
+        "baking",
+        "pickling",
+        "kimchi"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·조림의 단맛과 광택을 일부 유지하는 일반 올리고당 시럽. 제품마다 체감 단맛이 다르다."
+    },
+    {
+      "from": "황설탕",
+      "to": "올리고당",
+      "function_group": "sweetener_glaze",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "sauce",
+        "marinade",
+        "braise",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [
+        "baking",
+        "pickling",
+        "kimchi"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·조림의 단맛과 광택을 일부 유지하는 일반 올리고당 시럽. 제품마다 체감 단맛이 다르다."
+    },
+    {
+      "from": "꿀",
+      "to": "올리고당",
+      "function_group": "sweetener_glaze",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "sauce",
+        "marinade",
+        "braise",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [
+        "baking",
+        "pickling",
+        "kimchi"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·조림의 단맛과 광택을 일부 유지하는 일반 올리고당 시럽. 제품마다 체감 단맛이 다르다."
+    },
+    {
+      "from": "물엿",
+      "to": "올리고당",
+      "function_group": "sweetener_glaze",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "sauce",
+        "marinade",
+        "braise",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [
+        "baking",
+        "pickling",
+        "kimchi"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "양념·조림의 단맛과 광택을 일부 유지하는 일반 올리고당 시럽. 제품마다 체감 단맛이 다르다."
+    },
+    {
+      "from": "케첩",
+      "to": "토마토페이스트",
+      "function_group": "tomato_sauce_base",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "tomato_sauce"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "토마토 기반 조리 소스에서 케첩의 색과 농도를 일부 유지하며 단맛을 줄인다."
+    },
+    {
+      "from": "토마토케첩",
+      "to": "토마토페이스트",
+      "function_group": "tomato_sauce_base",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "tomato_sauce"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "토마토 기반 조리 소스에서 케첩의 색과 농도를 일부 유지하며 단맛을 줄인다."
+    },
+    {
+      "from": "마요네즈",
+      "to": "플레인요거트",
+      "function_group": "creamy_dressing",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "dressing"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "차가운 크리미 드레싱을 일부 대체한다."
+    },
+    {
+      "from": "플레인요거트",
+      "to": "그릭요거트",
+      "function_group": "cultured_yogurt",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "yogurt_dish",
+        "dressing",
+        "shake"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "떠먹는 요거트·드레싱·블렌딩 음료에서 무가당 그릭요거트를 섞는다. 액상 발효유 단독 음용은 제외한다."
+    },
+    {
+      "from": "플레인요구르트",
+      "to": "그릭요거트",
+      "function_group": "cultured_yogurt",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "yogurt_dish",
+        "dressing",
+        "shake"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "떠먹는 요거트·드레싱·블렌딩 음료에서 무가당 그릭요거트를 섞는다. 액상 발효유 단독 음용은 제외한다."
+    },
+    {
+      "from": "요거트",
+      "to": "그릭요거트",
+      "function_group": "cultured_yogurt",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "yogurt_dish",
+        "dressing",
+        "shake"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "떠먹는 요거트·드레싱·블렌딩 음료에서 무가당 그릭요거트를 섞는다. 액상 발효유 단독 음용은 제외한다."
+    },
+    {
+      "from": "두부",
+      "to": "연두부",
+      "function_group": "soft_soy_protein",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "steamed",
+        "soup",
+        "stew",
+        "pancake",
+        "sauce",
+        "scramble"
+      ],
+      "forbidden_contexts": [
+        "salad",
+        "kimbap",
+        "grill",
+        "stir_fry"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "수분이 많은 두부를 써도 조리 구조가 유지되는 요리에서 일부만 치환한다."
+    },
+    {
+      "from": "연두부",
+      "to": "순두부",
+      "function_group": "soft_soy_protein",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "steamed",
+        "soup",
+        "stew",
+        "pancake",
+        "sauce",
+        "scramble"
+      ],
+      "forbidden_contexts": [
+        "salad",
+        "kimbap",
+        "grill",
+        "stir_fry"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "수분이 많은 두부를 써도 조리 구조가 유지되는 요리에서 일부만 치환한다."
+    },
+    {
+      "from": "순두부",
+      "to": "두부",
+      "function_group": "soft_soy_protein",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "steamed",
+        "soup",
+        "stew",
+        "pancake",
+        "sauce",
+        "scramble"
+      ],
+      "forbidden_contexts": [
+        "salad",
+        "kimbap",
+        "grill",
+        "stir_fry"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "국물·찜·소스에 으깬 두부를 일부 섞는다."
+    },
+    {
+      "from": "달걀",
+      "to": "달걀흰자",
+      "function_group": "egg_binding",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "steamed",
+        "scramble",
+        "pancake"
+      ],
+      "forbidden_contexts": [
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "익혀 굳히는 달걀의 일부를 흰자로 치환한다."
+    },
+    {
+      "from": "계란",
+      "to": "달걀흰자",
+      "function_group": "egg_binding",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "steamed",
+        "scramble",
+        "pancake"
+      ],
+      "forbidden_contexts": [
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "익혀 굳히는 달걀의 일부를 흰자로 치환한다."
+    },
+    {
+      "from": "단호박",
+      "to": "애호박",
+      "function_group": "savory_squash",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "stew",
+        "chunky_cooked",
+        "pancake"
+      ],
+      "forbidden_contexts": [
+        "sweet_pumpkin",
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "짭짤한 조리에서만 호박의 일부를 더 순하고 덜 단 호박으로 치환한다."
+    },
+    {
+      "from": "무",
+      "to": "오이",
+      "function_group": "cold_crunch",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cold_vegetable_dish"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "cold_soup",
+        "kimchi",
+        "pickling",
+        "steamed",
+        "pancake"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "차가운 냉채·무침·샐러드·비빔에서 아삭함을 유지하며 단맛을 줄인다."
+    },
+    {
+      "from": "당근",
+      "to": "오이",
+      "function_group": "cold_crunch",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cold_vegetable_dish"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "cold_soup",
+        "kimchi",
+        "pickling",
+        "steamed",
+        "pancake"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "차가운 냉채·무침·샐러드·비빔에서 아삭함을 유지하며 단맛을 줄인다."
+    },
+    {
+      "from": "양배추",
+      "to": "오이",
+      "function_group": "cold_crunch",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cold_vegetable_dish"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "cold_soup",
+        "kimchi",
+        "pickling",
+        "steamed",
+        "pancake"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "차가운 냉채·무침·샐러드·비빔에서 아삭함을 유지하며 단맛을 줄인다."
+    },
+    {
+      "from": "당근",
+      "to": "무",
+      "function_group": "savory_vegetable_bulk",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "soup",
+        "stew",
+        "braise",
+        "chunky_cooked"
+      ],
+      "forbidden_contexts": [
+        "kimchi"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "국물·카레·조림에서 깍둑 썬 뿌리채소의 일부를 덜 단 무로 치환한다."
+    },
+    {
+      "from": "양파",
+      "to": "무",
+      "function_group": "savory_vegetable_bulk",
+      "max_alpha": 0.25,
+      "allowed_contexts": [
+        "soup",
+        "stew",
+        "braise"
+      ],
+      "forbidden_contexts": [
+        "kimchi",
+        "western_soup",
+        "fruit_dish"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "국물이나 조림의 채소 고형분 일부를 바꾼다. 양파 향을 내는 대부분의 양파는 남긴다."
+    },
+    {
+      "from": "양배추",
+      "to": "배추",
+      "function_group": "kimchi_leaf",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "kimchi"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "pancake",
+        "kimbap",
+        "salad",
+        "sauce",
+        "meat_topping",
+        "kimchi_mixed_dish"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "양배추김치·겉절이의 잎채소 일부를 배추로 바꾼다."
+    },
+    {
+      "from": "배추",
+      "to": "알배추",
+      "function_group": "kimchi_leaf",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "kimchi"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "grill",
+        "braise",
+        "pancake",
+        "kimbap",
+        "salad",
+        "sauce",
+        "meat_topping",
+        "kimchi_mixed_dish"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "김치나 겉절이를 담글 때 통배추 잎 일부를 알배추 잎으로 치환한다."
+    },
+    {
+      "from": "김치",
+      "to": "백김치",
+      "function_group": "fermented_kimchi",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "kimchi",
+        "kimchi_cooked_side"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "grill",
+        "braise",
+        "kimbap"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "차갑게 곁들이거나 잘게 썰어 전·볶음밥 등에 쓰는 익은 김치 일부를 건더기를 건진 백김치로 치환한다."
+    },
+    {
+      "from": "배추김치",
+      "to": "백김치",
+      "function_group": "fermented_kimchi",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "kimchi",
+        "kimchi_cooked_side"
+      ],
+      "forbidden_contexts": [
+        "soup",
+        "stew",
+        "grill",
+        "braise",
+        "kimbap"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "차갑게 곁들이거나 잘게 썰어 전·볶음밥 등에 쓰는 익은 김치 일부를 건더기를 건진 백김치로 치환한다."
+    },
+    {
+      "from": "사과",
+      "to": "배",
+      "function_group": "crisp_fruit",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cold",
+        "marinade"
+      ],
+      "forbidden_contexts": [
+        "baking",
+        "kimchi"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "얇게 썬 차가운 과일 또는 간 과일 양념에서 사과를 배와 섞는다."
+    },
+    {
+      "from": "바나나",
+      "to": "딸기",
+      "function_group": "blended_fruit",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "shake"
+      ],
+      "forbidden_contexts": [
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "과일 스무디의 바나나 일부를 딸기로 바꾼다. 바나나를 남겨 농도를 유지한다."
+    },
+    {
+      "from": "식초",
+      "to": "레몬즙",
+      "function_group": "liquid_acid",
+      "max_alpha": 1,
+      "allowed_contexts": [
+        "dressing",
+        "cold",
+        "marinade"
+      ],
+      "forbidden_contexts": [
+        "kimchi",
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "즉석 드레싱·냉채·고기 양념의 산미를 낸다."
+    },
+    {
+      "from": "레몬즙",
+      "to": "식초",
+      "function_group": "liquid_acid",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "dressing",
+        "cold"
+      ],
+      "forbidden_contexts": [
+        "kimchi",
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "차가운 드레싱에서 감귤 향을 일부 남기면서 산미를 보충한다."
+    },
+    {
+      "from": "사과식초",
+      "to": "레몬즙",
+      "function_group": "liquid_acid",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "dressing",
+        "cold"
+      ],
+      "forbidden_contexts": [
+        "kimchi",
+        "pickling",
+        "baking"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "차가운 요리의 과일 산미 일부를 레몬즙으로 조정한다."
+    },
+    {
+      "from": "맛술",
+      "to": "청주",
+      "function_group": "cooking_wine",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cooked_fish_meat",
+        "braise",
+        "marinade",
+        "grill"
+      ],
+      "forbidden_contexts": [
+        "cold",
+        "shake"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [
+        "sweet+",
+        "sweet-"
+      ],
+      "use": "가열하는 생선·고기 요리에서 잡내를 줄이는 조리주를 일부 치환한다."
+    },
+    {
+      "from": "미림",
+      "to": "청주",
+      "function_group": "cooking_wine",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cooked_fish_meat",
+        "braise",
+        "marinade",
+        "grill"
+      ],
+      "forbidden_contexts": [
+        "cold",
+        "shake"
+      ],
+      "main_ingredient": false,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [
+        "sweet+",
+        "sweet-"
+      ],
+      "use": "가열하는 생선·고기 요리에서 잡내를 줄이는 조리주를 일부 치환한다."
+    },
+    {
+      "from": "우유",
+      "to": "무가당두유",
+      "function_group": "milk_base",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cream_sauce",
+        "shake",
+        "pancake",
+        "soup",
+        "chunky_cooked"
+      ],
+      "forbidden_contexts": [
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": true,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "희석·블렌딩·반죽용 우유 일부에 무가당 두유를 섞는다."
+    },
+    {
+      "from": "생크림",
+      "to": "우유",
+      "function_group": "cream_base",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "cream_sauce",
+        "soup"
+      ],
+      "forbidden_contexts": [
+        "baking"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "휘핑하지 않는 크림 소스·수프의 생크림 일부를 우유로 희석한다."
+    },
+    {
+      "from": "닭고기",
+      "to": "닭가슴살",
+      "function_group": "chicken_cuts",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "stew",
+        "stir_fry",
+        "braise",
+        "grill",
+        "chunky_cooked"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [
+        "sweet+",
+        "sweet-"
+      ],
+      "use": "뼈 없는 닭고기 조각 일부를 가슴살로 바꾼다."
+    },
+    {
+      "from": "닭다리살",
+      "to": "닭가슴살",
+      "function_group": "chicken_cuts",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "stew",
+        "stir_fry",
+        "braise",
+        "grill",
+        "chunky_cooked"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "뼈 없는 닭고기 조각 일부를 가슴살로 바꾼다."
+    },
+    {
+      "from": "돼지고기",
+      "to": "돼지고기안심",
+      "function_group": "pork_cuts",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "stir_fry",
+        "grill",
+        "braise",
+        "chunky_cooked"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": false,
+      "blocked_requests": [],
+      "use": "잘라 익히는 돼지고기 조각 일부를 안심으로 치환한다."
+    },
+    {
+      "from": "스팸",
+      "to": "돼지고기안심",
+      "function_group": "savory_meat_pieces",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "meat_topping",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [
+        "salad",
+        "kimbap",
+        "cold"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [
+        "umami+"
+      ],
+      "use": "볶음밥·부침 등에서 햄의 일부를 잘게 썰어 충분히 익힌 살코기로 바꾼다."
+    },
+    {
+      "from": "햄",
+      "to": "닭가슴살",
+      "function_group": "savory_meat_pieces",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "meat_topping",
+        "stir_fry"
+      ],
+      "forbidden_contexts": [
+        "salad",
+        "kimbap",
+        "cold"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [
+        "umami+"
+      ],
+      "use": "볶음밥·부침 등에서 햄의 일부를 잘게 썰어 충분히 익힌 살코기로 바꾼다."
+    },
+    {
+      "from": "멸치육수",
+      "to": "다시마육수",
+      "function_group": "broth_base",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "soup",
+        "stew",
+        "braise"
+      ],
+      "forbidden_contexts": [
+        "cold"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [
+        "sweet+",
+        "sweet-",
+        "umami+"
+      ],
+      "use": "국물의 일부를 KFCT의 조제 다시마 육수에 해당하는 육수로 치환한다."
+    },
+    {
+      "from": "다시마육수",
+      "to": "멸치육수",
+      "function_group": "broth_base",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "soup",
+        "stew",
+        "braise"
+      ],
+      "forbidden_contexts": [
+        "cold"
+      ],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [
+        "sweet+",
+        "sweet-",
+        "umami-"
+      ],
+      "use": "국물에 멸치 풍미를 보탠다. 원래 다시마 육수도 유지한다."
+    },
+    {
+      "from": "양송이버섯",
+      "to": "표고버섯",
+      "function_group": "mushroom_pieces",
+      "max_alpha": 0.5,
+      "allowed_contexts": [
+        "soup",
+        "stew",
+        "stir_fry",
+        "braise"
+      ],
+      "forbidden_contexts": [],
+      "main_ingredient": true,
+      "sensory_sweet_reduction": false,
+      "identity_change": true,
+      "blocked_requests": [],
+      "use": "버섯 건더기의 일부를 생표고로 치환한다. 육수 환산은 적용하지 않는다."
+    }
+  ],
+  "mfds_lookup": {
+    "checked_on": "2026-12-10",
+    "search_page": "https://various.foodsafetykorea.go.kr/nutrient/general/food/firstList.do",
+    "search_method": "GET",
+    "search_endpoint": "https://various.foodsafetykorea.go.kr/nutrient/general/food/listJson.do",
+    "parameters": {
+      "searchText": "<검색어>",
+      "dbGrpCm": "P",
+      "firstYn": "N",
+      "searchDetailMode": "all",
+      "searchOrderby": "CAL",
+      "searchThrs": "Y",
+      "pagenum": 1,
+      "pagesize": 30,
+      "searchPageCnt": 30
+    },
+    "search_terms": {
+      "저염간장": [
+        "하송저염양조간장",
+        "기꼬만",
+        "저염",
+        "염도"
+      ],
+      "저염된장": [
+        "가정식집된장"
+      ],
+      "저염고추장": [
+        "우리쌀고추장"
+      ],
+      "그릭요거트": [
+        "무가당 그릭요거트"
+      ]
+    },
+    "products": {
+      "저염간장": {
+        "kind": "manufacturer_specification",
+        "name": "Kikkoman Less Salt Soy Sauce",
+        "manufacturer": "Kikkoman Trading Europe GmbH",
+        "url": "https://plytix-files.com/api/v1.1/file/public_files/pim/assets/50/08/18/60/60180850c89f11f531d6e80c/texts/d5/f0/8b/61/618bf0d572a535ecfee53324/KIKKOMAN_Soyasosa_Less_Salt_6x150ml_DISP.pdf#page=3",
+        "product_url": "https://www.kikkoman.eu/food-service/products/detail/kikkoman-naturally-brewed-less-salt-soy-sauce",
+        "specification_version": "FID-Soy-Less salt-e, 10.02.12",
+        "basis_g": 100,
+        "na_mg": 3160,
+        "sugar_g": 3.5,
+        "raw_na_g": 3.16,
+        "inherited_from": "간장",
+        "mfds_volume_basis_records": [
+          {
+            "name": "몽고하송저염양조간장",
+            "food_code": "P112-004000400-0025",
+            "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-004000400-0025&searchRegionCd=ZZ&searchMonthCd=AVG",
+            "basis_ml": 100
+          },
+          {
+            "name": "기꼬만 염분 낮춘 간장",
+            "food_code": "P112-004000400-0153",
+            "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-004000400-0153&searchRegionCd=ZZ&searchMonthCd=AVG",
+            "basis_ml": 100
+          },
+          {
+            "name": "기꼬만 염분 낮춘 간장",
+            "food_code": "P112-004000400-0420",
+            "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-004000400-0420&searchRegionCd=ZZ&searchMonthCd=AVG",
+            "basis_ml": 100
+          }
+        ],
+        "note": "100g 기준을 명시한 기꼬만 유럽 제품 규격서에서 나트륨 3.16g을 3160mg으로 환산했다. K-FIND 확인 행과 현재 유럽 제품 페이지는 100mL 기준이므로 수치를 혼용하지 않았다. 규격서에 기재된 제품 기준값이다."
+      },
+      "저염된장": {
+        "kind": "K-FIND",
+        "food_code": "P112-009000900-0139",
+        "name": "가정식 집된장",
+        "manufacturer": "씨제이제일제당㈜",
+        "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-009000900-0139&searchRegionCd=ZZ&searchMonthCd=AVG",
+        "basis_g": 100,
+        "na_mg": 2970,
+        "sugar_g": 5,
+        "inherited_from": "된장",
+        "marketed_name": "해찬들 나트륨을 줄인 가정식 집된장",
+        "item_report_no": "20020464088485",
+        "label_crosscheck_url": "https://www.ssg.com/item/itemView.ssg?itemId=1000593601217"
+      },
+      "저염고추장": {
+        "kind": "K-FIND",
+        "food_code": "P112-010001000-0201",
+        "name": "우리쌀 고추장",
+        "manufacturer": "씨제이제일제당㈜",
+        "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P112-010001000-0201&searchRegionCd=ZZ&searchMonthCd=AVG",
+        "basis_g": 100,
+        "na_mg": 1540,
+        "sugar_g": 27,
+        "inherited_from": "고추장",
+        "marketed_name": "해찬들 나트륨을 줄인 100% 태양초 우리쌀 고추장",
+        "item_report_no": "20020464088461",
+        "label_crosscheck_url": "https://dept.sfcmall.com/item/itemView.ssg?itemId=1000599527219&salestrNo=1007&siteNo=6009"
+      },
+      "저염소금": {
+        "kind": "retailer_label",
+        "name": "LoSalt Original 350g",
+        "manufacturer": "Klinge Foods Ltd",
+        "retailer": "Waitrose & Partners",
+        "url": "https://www.waitrose.com/ecom/products/losalt-original/007935-3777-3778",
+        "basis_g": 100,
+        "na_mg": 13300,
+        "sugar_g": 0,
+        "potassium_mg": 34600,
+        "inherited_from": "소금",
+        "manufacturer_product_url": "https://uk.losalt.com/",
+        "manufacturer_faq_url": "https://uk.losalt.com/faqs/",
+        "mfds_queries_no_match": [
+          "LoSalt",
+          "로솔트",
+          "로우솔트",
+          "팬솔트",
+          "저염소금"
+        ],
+        "note": "염화칼륨 혼합 제품. 영국 350g 판매 단위의 판매처 표시 나트륨·당류를 사용한다. 제조사 일반 FAQ의 나트륨 170mg/g은 이 포장 기준 표로 확인되지 않아 사용하지 않는다. 절임·발효에는 적용하지 않는다."
+      },
+      "그릭요거트": {
+        "kind": "K-FIND",
+        "food_code": "P119-202040200-1242",
+        "name": "무가당 그릭요거트",
+        "manufacturer": "풀무원다논주식회사",
+        "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=P119-202040200-1242&searchRegionCd=ZZ&searchMonthCd=AVG",
+        "basis_g": 100,
+        "na_mg": 50,
+        "sugar_g": 3.33,
+        "inherited_from": "플레인요거트",
+        "item_report_no": "20090476011215"
+      }
+    },
+    "exclusions": [
+      "감미도가 높은 제로 제품과 고감미 감미료는 치환 카탈로그에서 제외한다.",
+      "표고버섯육수는 KFCT 10.4 조제 육수 행을 확인할 수 없어 포함하지 않았다. 생표고 건더기를 별도의 치환으로 제공한다.",
+      "음식 맥락·치환 상한·감각적 단맛 플래그는 조리 용도를 검토한 규칙이며, 제품 관능시험 결과가 아니다."
+    ]
+  },
+  "patches": [
+    "v3.1: 서양식 스프·과일 요리 문맥 추가, 양파→무 금지 (Exp 02 ood #278 사과스프)"
+  ]
+}

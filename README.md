@@ -4,10 +4,16 @@ emoji: 🍚
 colorFrom: green
 colorTo: green
 sdk: gradio
-sdk_version: 6.13.0
-python_version: "3.11"
+sdk_version: 6.33.0
+python_version: "3.12"
 app_file: gradio_app.py
 pinned: false
+short_description: 한식 레시피 맛 조절(미세조정 Qwen3.5-4B + 계산기)
+startup_duration_timeout: 1h
+models:
+  - Qwen/Qwen3.5-4B
+preload_from_hub:
+  - Qwen/Qwen3.5-4B
 ---
 
 # TasteFit AI
@@ -25,7 +31,17 @@ Gradio에서는 레시피 조정과 실험 평가를 한 주소에서 사용합�
 
 **레시피 조정** 탭에서 맛 목표, 나트륨 상한, 재료 변경 내역과 오미 레이더를 확인합니다. **실험 평가** 탭에서는 기존 CSV와 JSON을 그대로 사용합니다. 각 탭에서 자료를 선택하고 집계 버튼을 누릅니다. 모델 비교에서 업로드한 결과는 실패 사례 탭에서도 확인할 수 있습니다.
 
-이 브랜치의 README 상단 설정과 `requirements.txt`는 Hugging Face Gradio Spaces용입니다. 앱은 Space에서 7860 포트를 사용하도록 구성되어 있습니다. 팀원 모델 및 실제 영양 데이터는 연동 후 사용할 수 있습니다.
+이 브랜치의 README 상단 설정과 `requirements.txt`는 Hugging Face Gradio Spaces용입니다. 앱은 Space에서 7860 포트를 사용하도록 구성되어 있습니다.
+
+### 실제 자료와 AI 모델 (ZeroGPU Space)
+
+- **자료**: `tastefit_bundle.json`(식약처 조리식품 레시피 DB의 밥 요리 10개, 국가표준식품성분표)이 있으면 그것을 씁니다. `TASTEFIT_DATA=demo`이면 기존 모의 레시피 10개를 씁니다. 맛 수치는 성분 농도로 계산한 값이며 맛의 세기가 아닙니다. 쓴맛은 계산하지 않습니다.
+- **슬라이더**: 계산기(`optimizer.rebalance`)가 여러 맛과 나트륨 감소 목표를 함께 맞춥니다. 나트륨 목표 칸을 비우거나 0이면 목표 없이 계산합니다.
+- **자연어**: 요청을 규칙으로 읽습니다(`tastefit_bridge.rule_parse`). 짠맛·단맛·감칠맛·신맛 중 한 가지를 바꾸고 재료 조건이 없는 요청이면, 미세조정한 모델(Qwen3.5-4B + ToolFT v3.1 GRPO)이 ZeroGPU에서 바꿀 재료를 고르고 계산기가 양을 정해 검사합니다. 평가와 같은 프롬프트, 탐욕 생성, 실패 시 두 번 재시도입니다(`tastefit_toolft.py`). 세 번 모두 실패하면 계산기가 같은 방식의 조합을 차례로 시험해 처음 통과한 답을 씁니다(`TASTEFIT_SEARCH_SECONDS`, 기본 20초). 그래도 검사를 통과한 답이 없으면 레시피를 바꾸지 않고 시도별 결과만 보여 줍니다. 이 경로에서는 검사를 거치지 않는 최적화기(`rebalance`)를 쓰지 않습니다. 예전에는 마지막에 이것으로 맞췄는데, 요청하지 않은 맛을 크게 바꾸는 경우가 있었습니다(가지볶음밥 '훨씬 덜 달게': 단맛 -2%, 짠맛 -29%, 감칠맛 -36%). 모델을 쓸 수 없을 때(불러오기 실패, ZeroGPU 한도)도 같은 탐색으로 풉니다. 여러 맛을 함께 바꾸거나 재료 조건이 있는 요청은 처음부터 최적화기가 맞춥니다. 화면의 g과 맛 수치는 언제나 계산기 값입니다.
+- **모델 불러오기**(`tastefit_model.py`): Space에서는 기본으로 켜고(`TASTEFIT_MODEL=off`로 끔), 로컬에서는 `TASTEFIT_MODEL=on`일 때만 켭니다. `Qwen/Qwen3.5-4B`에 Exp 01 15k → v3.1 SFT → v3.1 GRPO 어댑터를 학습과 같은 순서로 bf16 `safe_merge` 병합합니다. 어댑터는 비공개 모델 저장소(`TASTEFIT_ADAPTER_REPO`, 기본 `kcyoow/tastefit-qwen35-4b-v31`)에 있고 Space 비밀값 `HF_TOKEN`(읽기 전용)으로 내려받습니다. 불러오지 못하면 화면에 이유를 표시하고 계산기 탐색만 씁니다.
+- **ZeroGPU 사용량**: 모델이 필요한 요청에서만 `@spaces.GPU`로 GPU를 빌립니다(`TASTEFIT_GPU_SECONDS`, 기본 20초 예약). Space에서 잰 GPU 시간은 요청당 0.7~4.4초(재시도 포함)였습니다. 방문자 하루 한도는 비로그인 2분, 무료 계정 5분입니다.
+- **ZeroGPU 주의**: 주 프로세스에서는 `torch.cuda.is_available()`이 늘 True라서 peft가 어댑터를 `cuda`로 바로 읽으려 하고, 그러면 CUDA 상태가 망가져 모든 GPU 호출이 `No CUDA GPUs are available`로 실패합니다. 그래서 어댑터는 `torch_device="cpu"`로 읽어 CPU에서 병합하고 마지막에만 `cuda`로 보냅니다.
+- Space 변수 `PYTHONHASHSEED=0`을 두면 탐색 순서가 평가와 같아집니다.
 
 ## 기존 Streamlit 로컬 실행
 
@@ -45,7 +61,7 @@ py -3.11 -m venv .venv
 2. **기존 레시피**를 고른 뒤 슬라이더를 조절하고 **목표 맛 적용**을 누릅니다. 목표 맛 수치는 기존 수치에 `1 + 변화율`을 곱해 계산합니다.
 3. **레시피 비교**에서 바뀐 재료와 중량을 확인하고, **오미 레이더**에서 기존·목표·조정 후의 모의 맛 수치를 비교합니다.
 
-자연어 입력란은 추후 LLM을 연동할 때 사용합니다. 신맛은 명시적인 요청이 있을 때 보조 목표로 반영할 예정이며, 쓴맛은 참고 지표로 표시합니다.
+자연어 입력은 위의 **실제 자료와 AI 모델**에 적은 순서로 처리합니다. 신맛은 자연어로 요청할 수 있고, 쓴맛은 참고 지표로만 표시합니다.
 
 ## 재료 최적화
 

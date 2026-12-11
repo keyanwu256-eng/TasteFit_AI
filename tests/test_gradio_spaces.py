@@ -1,12 +1,16 @@
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import gradio as gr
 
 from evaluation import KEY_FIELDS, RATING_FIELDS, read_csv
-from gradio_app import audit_report, benchmark_report, blind_files, blind_report, create_app
-from gradio_app import failure_note, recipe_choices, recipe_result, tasting_report, verification_report
 from sodium_test_data import TEST_RECIPE_ID
+
+# 이 파일은 모의 레시피 10개(새우볶음밥 테스트 나트륨 등)를 전제로 한다. 자료는 앱을 읽을 때 정해진다.
+with patch.dict("os.environ", {"TASTEFIT_DATA": "demo"}):
+    from gradio_app import audit_report, benchmark_report, blind_files, blind_report, create_app
+    from gradio_app import failure_note, recipe_choices, recipe_result, tasting_report, verification_report
 
 
 ROOT = Path(__file__).resolve().parents[1]

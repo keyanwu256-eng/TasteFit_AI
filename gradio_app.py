@@ -1,10 +1,21 @@
-"""TasteFit AI의 레시피 조정과 실험 평가를 한 화면에서 실행합니다."""
+"""TasteFit AI의 레시피 조정과 실험 평가를 한 화면에서 실행합니다.
+
+레시피 조정
+- 슬라이더: 계산기(rebalance)가 여러 맛과 나트륨 목표를 함께 맞춥니다.
+- 자연어: 요청을 규칙으로 읽고, 맛 하나를 바꾸는 요청이면 미세조정한 모델이 ZeroGPU에서 바꿀 재료를 고르고
+  계산기가 양을 정해 검사합니다(tastefit_toolft.py, tastefit_model.py). 모델이 못 맞추면 같은 검사를 쓰는 계산기 탐색을 하고,
+  그래도 통과한 답이 없으면 레시피를 바꾸지 않습니다. 여러 맛이나 재료 조건이 있는 요청은 계산기(rebalance)가 맞춥니다.
+데이터는 tastefit_bundle.json(식약처 레시피, 국가표준식품성분표)이 있으면 그것을, 없거나 TASTEFIT_DATA=demo면 모의 데이터를 씁니다.
+"""
 
 import os
+import time
 from dataclasses import replace
 from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory, mkdtemp
+
+import tastefit_model as MODEL  # ZeroGPU: spaces를 torch보다 먼저 가져온다
 
 import gradio as gr
 import plotly.graph_objects as go
@@ -12,7 +23,7 @@ from plotly.subplots import make_subplots
 
 from adapters import read_json, to_json
 from benchmark import CONDITIONS, FAIL_REASON, FIELDS, IMPROVEMENT, benchmark_cases, benchmark_summary
-from contracts import Axis, TargetSpec, format_grams
+from contracts import Axis, IngredientAmount, RebalanceResult, TargetSpec, format_grams
 from demo_data import ADDITIONS_BY_RECIPE, MASTER, RECIPES_BY_CUISINE, SUBSTITUTIONS
 from demo_data import demo_change_summary, demo_contributions, demo_taste
 from evaluation import AUDIT_FIELDS, DATA_LABELS, KEY_FIELDS, RATING_FIELDS, TASTING_FIELDS
@@ -23,10 +34,27 @@ from sodium import meets_sodium_cap, sodium_cap_for_reduction, sodium_comparison
 from sodium_test_data import TEST_RECIPE_ID, with_test_sodium
 from verification import Status
 from verification_import import RULE_LABELS, run_verification_import
+from tastefit_bridge import KO, rule_parse
 
 
 ROOT = Path(__file__).resolve().parent
 DOWNLOADS = TemporaryDirectory(prefix="tastefit-gradio-")
+BUNDLE = ROOT / "tastefit_bundle.json"
+BRIDGE = TOOLFT = None
+if os.environ.get("TASTEFIT_DATA", "").lower() != "demo" and BUNDLE.is_file():
+    from tastefit_bridge import Bridge
+
+    import tastefit_toolft as TOOLFT
+
+    BRIDGE = Bridge.load(str(BUNDLE), llm=False)
+    MASTER = BRIDGE.master()
+    RECIPES_BY_CUISINE = {"한식(밥)": BRIDGE.recipes(demo=True)}
+    SUBSTITUTIONS = BRIDGE.substitutions
+    DATA_NOTE = ("**실제 자료** · 식약처 조리식품 레시피 DB와 국가표준식품성분표로 계산한 맛 성분의 농도예요"
+                 "(맛의 세기가 아니에요). 쓴맛은 계산하지 않아요.")
+else:
+    DATA_NOTE = "**테스트 데이터** · 예제 레시피와 맛 수치는 시연용입니다."
+MODEL_TASTES = ("salty", "sweet", "umami", "sour")
 RECIPES = {recipe.recipe_id: recipe for recipes in RECIPES_BY_CUISINE.values() for recipe in recipes}
 NO_DATA = "<p>데이터 없음</p>"
 INPUT_ERRORS = (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError)
@@ -96,38 +124,40 @@ def recipe_view(recipe, counterpart=None):
     return f"<h4>{escape(recipe.name)}</h4>" + table(rows, changed) + (f"<ol>{steps}</ol>" if steps else "")
 
 
-def recipe_result(recipe_id, sweet, salty, umami, sodium_goal, use_test, *, apply=True):
-    if recipe_id not in RECIPES:
-        return NO_DATA, NO_DATA, NO_DATA, None
-    original = RECIPES[recipe_id]
+def calculator_for(recipe_id, use_test):
+    if BRIDGE is not None:
+        return BRIDGE.taste_vector
     use_test = use_test and recipe_id == TEST_RECIPE_ID
 
     def calculator(recipe):
         taste = demo_taste(recipe)
         return with_test_sodium(recipe, taste) if use_test else taste
 
+    return calculator
+
+
+def solve_with_calculator(original, target, calculator):
+    if BRIDGE is not None:
+        return rebalance(original, target, MASTER, calculator, SUBSTITUTIONS,
+                         BRIDGE.additions_for(original, target), BRIDGE.contributions)
+    return rebalance(original, target, MASTER, calculator, SUBSTITUTIONS,
+                     ADDITIONS_BY_RECIPE.get(original.recipe_id, {}), demo_contributions)
+
+
+def change_notes(original, result):
+    if BRIDGE is not None:
+        return list(BRIDGE.write_dict(original, result)["reasons"])
+    return list(demo_change_summary(original, result)) + list((result.substitution_reasons or {}).values())
+
+
+def render(original, calculator, target, result, notes, status, cap):
     before = calculator(original).normalized()
-    changes = {axis: value / 100 for axis, value in (
-        (Axis.SWEET, sweet), (Axis.SALTY, salty), (Axis.UMAMI, umami),
-    ) if value}
-    cap = sodium_cap_for_reduction(before.sodium_mg_per_100g, sodium_goal)
-    target = TargetSpec(changes, max_sodium_mg_per_100g=cap) if apply else None
-    result, status = None, ""
-    if apply:
-        try:
-            if sodium_goal is not None and cap is None:
-                raise SodiumDataUnavailable("신뢰할 수 있는 나트륨 데이터가 없어 목표를 확인할 수 없어요.")
-            result = rebalance(original, target, MASTER, calculator, SUBSTITUTIONS,
-                               ADDITIONS_BY_RECIPE.get(recipe_id, {}), demo_contributions)
-        except (NoFeasibleRecipe, SodiumDataUnavailable) as error:
-            status = f"<p>{escape(str(error))}</p>"
     after = result.taste.normalized() if result else None
     adjusted_view = NO_DATA
     if result:
         adjusted = replace(original, ingredients=result.ingredients, steps=())
         adjusted_view = recipe_view(adjusted, original.ingredients)
-        notes = list(demo_change_summary(original, result))
-        notes.extend((result.substitution_reasons or {}).values())
+        notes = list(notes)
         if result.unmet_axes:
             notes.append("목표에 미치지 못한 맛 " + ", ".join(LABELS[axis] for axis in result.unmet_axes))
         if result.unavailable_axes:
@@ -137,19 +167,228 @@ def recipe_result(recipe_id, sweet, salty, umami, sodium_goal, use_test, *, appl
     a, b, reduction, ratio, _ = sodium_comparison(before.sodium_mg_per_100g, after.sodium_mg_per_100g if after else None)
     sodium_rows = [{"기존 나트륨 (mg/100 g)": a, "조정 후 (mg/100 g)": b,
                     "감소량 (mg/100 g)": reduction, "감소율 (%)": ratio, "나트륨 상한 (mg/100 g)": cap}]
-    if target and cap is not None and meets_sodium_cap(b, cap):
+    if result and target and cap is not None and meets_sodium_cap(b, cap):
         status = "<p><strong>저나트륨 목표를 달성했어요.</strong></p>"
     goal_ratios = target_ratios(before, target) if target else {}
     taste_rows = [{
         "맛": label + (" · 참고" if axis in REFERENCE_AXES else ""),
         "기존": before.ratios[axis], "목표": goal_ratios.get(axis), "조정 결과": after.ratios[axis] if after else None,
     } for axis, label in LABELS.items()]
-    ancillary = [{"항목": "모의 염도 (%)", "기존": before.salinity_pct, "조정 결과": after.salinity_pct if after else None},
-                 {"항목": "모의 당류 (g/100 g)", "기존": before.sugars_g_per_100g,
+    mock = "" if BRIDGE is not None else "모의 "
+    ancillary = [{"항목": f"{mock}염도 (%)", "기존": before.salinity_pct, "조정 결과": after.salinity_pct if after else None},
+                 {"항목": f"{mock}당류 (g/100 g)", "기존": before.sugars_g_per_100g,
                   "조정 결과": after.sugars_g_per_100g if after else None}]
     summary = ("<h4>나트륨 비교</h4>" + status + table(sodium_rows) + "<h4>오미 수치</h4>"
                + table(taste_rows) + table(ancillary))
     return recipe_view(original, result.ingredients if result else None), adjusted_view, summary, radar_chart(before, target, after)
+
+
+def recipe_result(recipe_id, sweet, salty, umami, sodium_goal, use_test, *, apply=True):
+    if recipe_id not in RECIPES:
+        return NO_DATA, NO_DATA, NO_DATA, None
+    original = RECIPES[recipe_id]
+    sodium_goal = sodium_goal or None  # 화면의 빈 칸은 0으로 넘어온다. 0%는 목표가 없는 것으로 본다
+    calculator = calculator_for(recipe_id, use_test)
+    before = calculator(original).normalized()
+    changes = {axis: value / 100 for axis, value in (
+        (Axis.SWEET, sweet), (Axis.SALTY, salty), (Axis.UMAMI, umami),
+    ) if value}
+    cap = sodium_cap_for_reduction(before.sodium_mg_per_100g, sodium_goal)
+    target = TargetSpec(changes, max_sodium_mg_per_100g=cap) if apply else None
+    result, status, notes = None, "", []
+    if apply:
+        try:
+            if sodium_goal is not None and cap is None:
+                raise SodiumDataUnavailable("신뢰할 수 있는 나트륨 데이터가 없어 목표를 확인할 수 없어요.")
+            result = solve_with_calculator(original, target, calculator)
+            notes = change_notes(original, result)
+        except (NoFeasibleRecipe, SodiumDataUnavailable) as error:
+            status = f"<p>{escape(str(error))}</p>"
+    return render(original, calculator, target, result, notes, status, cap)
+
+
+# ---------------------------------------------------------------- 자연어 요청
+def parse_spec(original, request):
+    if BRIDGE is not None:
+        return BRIDGE.target_dict(request, original)
+    names = [item.name for item in original.ingredients]
+    swaps = [alt for name in names for alt in SUBSTITUTIONS.get(name, ())]
+    spec = rule_parse(request, names, list(ADDITIONS_BY_RECIPE.get(original.recipe_id, {})), swaps)
+    if spec is None:
+        raise ValueError("요청에서 바꿀 맛을 찾지 못했어요. 예: '조금 덜 짜게', '감칠맛은 더'")
+    return spec
+
+
+def describe(spec):
+    parts = [f"{KO[a]} {x:+.0%}" for a, x in spec["changes"].items() if x]
+    parts += [f"{KO[a]} 그대로" for a, x in spec["changes"].items() if not x]
+    if spec.get("fixed_ingredients"):
+        parts.append("그대로 둘 재료 " + ", ".join(spec["fixed_ingredients"]))
+    if spec.get("excluded_ingredients"):
+        parts.append("뺄 재료 " + ", ".join(spec["excluded_ingredients"]))
+    if spec.get("max_salinity_pct") is not None:
+        parts.append(f"염도 {spec['max_salinity_pct']:g}% 이하")
+    return ", ".join(parts) or "바꿀 맛 없음"
+
+
+def read_html(state, done=False):
+    if state.get("error"):
+        return f"<p>{escape(state['error'])}</p>"
+    line = f"<p><strong>읽은 목표</strong>: {escape(describe(state['spec']))}</p>"
+    if state.get("case") and not done and not state.get("model_off"):
+        return line + "<p>AI 모델이 바꿀 재료를 고르는 중이에요(ZeroGPU). 처음에는 GPU를 빌리느라 조금 걸릴 수 있어요.</p>"
+    return line + (f"<p>{escape(state['note'])}</p>" if state.get("note") else "")
+
+
+def nl_prepare(recipe_id, request):
+    """요청을 읽고 어느 경로로 풀지 정한다(CPU)."""
+    request = (request or "").strip()
+    state = {"recipe_id": recipe_id, "request": request, "spec": None, "case": None, "note": "", "error": ""}
+    if recipe_id not in RECIPES:
+        state["error"] = "레시피를 먼저 골라 주세요."
+    elif not request:
+        state["error"] = "원하는 맛을 적어 주세요. 예: 조금 덜 짜게 해 줘"
+    else:
+        original = RECIPES[recipe_id]
+        try:
+            spec = parse_spec(original, request)
+        except ValueError as error:
+            state["error"] = str(error)
+        else:
+            state["spec"] = spec
+            asked = {a: x for a, x in spec["changes"].items() if x}
+            single = (len(asked) == 1 and next(iter(asked)) in MODEL_TASTES and not spec["fixed_ingredients"]
+                      and not spec["excluded_ingredients"] and spec["max_salinity_pct"] is None)
+            if not asked:
+                state["note"] = "바꿀 맛이 없어 재료 조건만 지켜 계산기가 확인해요."
+            elif not single:
+                state["note"] = ("여러 맛을 함께 바꾸거나 재료 조건이 있는 요청은 계산기가 바로 맞춰요. "
+                                 "AI 모델은 맛 하나(짠맛·단맛·감칠맛·신맛)를 바꾸는 요청을 맡아요.")
+            elif TOOLFT is None:
+                state["note"] = "테스트 데이터에서는 계산기만 써요."
+            else:
+                (taste, goal), = asked.items()
+                state["case"] = TOOLFT.build_case(
+                    BRIDGE.per100, original.recipe_id, original.name,
+                    [(item.name, item.grams) for item in original.ingredients], taste, goal, request)
+                if not MODEL.ready():  # 모델 없이도 같은 검사를 쓰는 계산기 탐색으로 푼다
+                    state["model_off"] = True
+                    state["note"] = f"AI 모델을 쓸 수 없어 계산기 탐색만 써요. 모델 상태: {MODEL.STATUS}"
+    return state, read_html(state), ""  # 새 요청을 받으면 지난 처리 기록을 지운다
+
+
+@MODEL.gpu
+def model_rounds_on_gpu(case):
+    """ZeroGPU에서 GPU를 빌리는 부분. 모델이 바꿀 재료를 고르고 계산기가 검사한다(평가처럼 최대 세 번)."""
+    start = time.perf_counter()
+    attempts = TOOLFT.model_rounds(case, MODEL.generate)
+    return attempts, round(time.perf_counter() - start, 1)
+
+
+def nl_model_step(state):
+    """모델이 필요할 때만 GPU를 빌린다. 계산기만 쓰는 요청은 GPU 사용량을 쓰지 않는다."""
+    if not state or not state.get("case") or not MODEL.ready():
+        return state
+    try:
+        attempts, seconds = model_rounds_on_gpu(state["case"])
+    except Exception as error:  # 모델 오류나 ZeroGPU 거절(사용 한도 등)은 계산기 경로로 넘긴다
+        return {**state, "model_error": f"{type(error).__name__}: {str(error)[:200]}"}
+    return {**state, "attempts": attempts, "model_seconds": seconds}
+
+
+def model_result(original, attempt):
+    sources = {item.name: item.amount_source for item in original.ingredients}
+    ingredients = tuple(
+        IngredientAmount(item["name"], format_grams(float(item["grams"])), float(item["grams"]),
+                         sources.get(item["name"], "계산기 결과"))
+        for item in attempt["items"] if float(item["grams"]) > 0)
+    swap = (attempt.get("call") or {}).get("replace")
+    swaps = ()
+    if swap and attempt.get("used_replace"):
+        source = next((item.name for item in original.ingredients if TOOLFT.C.clean(item.name) == swap["from"]),
+                      swap["from"])
+        swaps = ((source, swap["to"]),)
+    taste = BRIDGE.taste_vector(replace(original, ingredients=ingredients))
+    return RebalanceResult(ingredients, swaps, {}, taste, ())
+
+
+def trace_html(state, search, path):
+    attempts = state.get("attempts") or []
+    case = state.get("case")
+    why = "AI 모델이 세 번 모두 검사를 통과하지 못해, " if attempts else ""
+    labels = {"model": "AI 모델이 고른 재료로 계산기가 양을 정했어요.",
+              "search": why + "계산기가 같은 방식의 조합을 차례로 시험해 처음 통과한 답을 썼어요.",
+              "none": "AI 모델과 계산기 탐색 모두 검사를 통과한 답을 찾지 못해 레시피를 바꾸지 않았어요.",
+              "calculator": "계산기(최적화기)가 바로 양을 정했어요."}
+    html = "<h4>처리 기록</h4>" + f"<p>{escape(labels.get(path, ''))}</p>"
+    if attempts:
+        rows = "".join(f"<li>{index}차: {escape(TOOLFT.call_text(a['call']) if a['call'] else '답 ' + a['text'][:80])}"
+                       f" → {escape(TOOLFT.verdict(case, a))}</li>" for index, a in enumerate(attempts, 1))
+        seconds = f" ({state['model_seconds']}초)" if state.get("model_seconds") is not None else ""
+        html += f"<p><strong>AI 모델 호출</strong>{seconds}</p><ol>" + rows + "</ol>"
+    if state.get("model_error"):
+        html += f"<p>AI 모델 오류: {escape(state['model_error'])}</p>"
+    elif case and "attempts" not in state and not state.get("model_off"):
+        html += "<p>AI 모델을 부르지 못했어요(ZeroGPU 사용 한도나 대기 등). 계산기 탐색으로 이어서 처리했어요.</p>"
+    if search:
+        found = "통과한 조합을 찾았어요" if search["found"] else (
+            "시간 안에 통과한 조합을 찾지 못했어요" if search["timed_out"] else "통과하는 조합이 없었어요")
+        html += f"<p>계산기 탐색: {search['tried']}개 조합을 {search['seconds']}초 동안 시험해 {found}.</p>"
+    return html
+
+
+def no_answer_html(search):
+    """검사를 통과한 답이 없을 때 조정 레시피 자리에 보이는 안내."""
+    why = ("계산기 탐색이 제한 시간 안에 끝나지 않아 모든 조합을 보지는 못했어요." if search and search.get("timed_out")
+           else "가능한 조합을 모두 시험했지만 통과한 답이 없었어요.")
+    return ("<p><strong>레시피를 바꾸지 않았어요.</strong> 요청하지 않은 맛은 ±5% 안, 바꾸는 재료는 3개 이하, "
+            "주재료는 0.7~1.3배, 총량 변화는 ±10% 안이라는 규칙을 모두 지키면서 목표에 닿는 답을 찾지 못했어요. "
+            f"{why} 시도별 결과는 처리 기록에 있어요.</p>")
+
+
+def nl_finish(state):
+    """검사를 통과한 답만 내보낸다(CPU). 모델 답, 그다음 계산기 탐색이고, 둘 다 없으면 레시피를 바꾸지 않는다.
+
+    예전에는 마지막에 검사 없이 최적화기(rebalance)로 맞췄는데, 그 결과가 요청하지 않은 맛을 크게 바꾸기도 했다
+    (가지볶음밥 '훨씬 덜 달게': 단맛 -2%, 짠맛 -29%, 감칠맛 -36%). 최적화기는 모델이 맡지 않는 요청(여러 맛, 재료 조건)에만 쓴다.
+    GPU 단계가 ZeroGPU에서 거절돼도(사용 한도 등) .failure로 이 단계가 돌고, 그때 상태에는 모델 결과가 없다.
+    """
+    if not state or state.get("recipe_id") not in RECIPES:
+        return NO_DATA, NO_DATA, NO_DATA, None, "", (read_html(state, done=True) if state else "")
+    original = RECIPES[state["recipe_id"]]
+    calculator = calculator_for(state["recipe_id"], False)
+    if state.get("error") or not state.get("spec"):
+        views = render(original, calculator, None, None, [], "", None)
+        return (*views, f"<p>{escape(state.get('error') or '')}</p>", read_html(state, done=True))
+    spec = state["spec"]
+    target = TargetSpec({Axis(a): x for a, x in spec["changes"].items()}, tuple(spec["fixed_ingredients"]),
+                        tuple(spec["excluded_ingredients"]), spec["max_salinity_pct"])
+    attempts = state.get("attempts") or []
+    final = next((a for a in attempts if a["passed"]), None)
+    search = None
+    if final is None and state.get("case"):
+        search = TOOLFT.search_first(state["case"])
+        final = search["found"]
+    result, notes, status = None, [], ""
+    if final is not None:
+        path = "search" if final["source"] == "search" else "model"
+        result = model_result(original, final)
+        written = TOOLFT.reasons(TOOLFT.facts(state["case"], final))
+        notes = [r["reason"] for r in written["reasons"]] + [written["summary"]]
+    elif state.get("case"):  # 바꾸지 않은 레시피를 결과로 두어 표에 '조정 결과 = 기존'으로 보이게 한다
+        path = "none"
+        result = RebalanceResult(original.ingredients, (), {}, calculator(original), ())
+    else:
+        path = "calculator"
+        try:
+            result = solve_with_calculator(original, target, calculator)
+            notes = change_notes(original, result)
+        except (NoFeasibleRecipe, SodiumDataUnavailable) as error:
+            status = f"<p>{escape(str(error))}</p>"
+    views = render(original, calculator, target, result, notes, status, None)
+    if path == "none":
+        views = (views[0], no_answer_html(search), *views[2:])
+    return (*views, trace_html(state, search, path), read_html(state, done=True))
 
 
 def charts(groups):
@@ -211,7 +450,7 @@ def tasting_report(data):
 
 def benchmark_report(data):
     if not data:
-        return NO_DATA, None, None, [], gr.Dropdown(choices=[], value=None), NO_DATA, None
+        return NO_DATA, None, None, [], gr.update(choices=[], value=None), NO_DATA, None
     raw = read_csv(data, FIELDS)
     rows = benchmark_cases(raw)
     summary = benchmark_summary(rows)
@@ -227,7 +466,7 @@ def benchmark_report(data):
     outputs = [{"조건": CONDITIONS[row["condition"]], "레시피 ID": row["recipe_id"],
                 "요청 ID": row["request_id"], "모델 출력": row["recipe_draft_json"] or None} for row in raw]
     return (table(summary) + "<h4>요청별 모델 출력</h4>" + table(outputs) + table(rows), charts(groups),
-            export(files) if files else None, failures, gr.Dropdown(choices=choices, value=None),
+            export(files) if files else None, failures, gr.update(choices=choices, value=None),
             table(failures), export(failure_files) if failure_files else None)
 
 
@@ -302,7 +541,7 @@ def create_app():
         gr.HTML('<div class="tastefit-hero"><p>TasteFit AI</p><h1>내 입맛에 맞추는 레시피</h1>'
                 '<p>목표 맛에 맞게 재료를 조정하고 모델의 결과를 비교해 보세요.</p></div>')
         with gr.Tab("레시피 조정"):
-            gr.Markdown("**테스트 데이터** · 예제 레시피와 맛 수치는 시연용입니다.")
+            gr.Markdown(DATA_NOTE)
             with gr.Row():
                 with gr.Column(scale=1):
                     cuisine = gr.Dropdown(["전체", *RECIPES_BY_CUISINE], value="전체", label="요리 종류")
@@ -318,8 +557,13 @@ def create_app():
                                                 info="새우볶음밥 전용 임의 수치입니다.")
                         apply = gr.Button("목표 맛 적용", variant="primary")
                     with gr.Group(visible=False) as natural_controls:
-                        gr.Textbox(label="원하는 맛", placeholder="예: 덜 짜고 감칠맛이 나게")
-                        gr.Markdown("자연어 입력은 팀원 LLM을 연결한 뒤 사용할 수 있습니다.")
+                        request = gr.Textbox(label="원하는 맛", placeholder="예: 조금 덜 짜게 해 줘")
+                        gr.Examples([["조금 덜 짜게 해 줘"], ["훨씬 덜 달게 해 줘"], ["감칠맛을 조금 더 살려 줘"],
+                                     ["덜 짜고 감칠맛은 더"]], inputs=[request], label="예시")
+                        ask = gr.Button("요청 적용", variant="primary")
+                        read_view = gr.HTML()
+                        gr.Markdown(f"AI 모델: {MODEL.STATUS}" if BRIDGE is not None
+                                    else "테스트 데이터에서는 자연어 요청을 계산기로만 맞춰요.")
                 with gr.Column(scale=3):
                     with gr.Tab("레시피 비교"):
                         with gr.Row():
@@ -330,6 +574,7 @@ def create_app():
                                 gr.Markdown("### 조정 레시피")
                                 adjusted_view = gr.HTML(NO_DATA)
                         taste_view = gr.HTML()
+                        trace_view = gr.HTML()
                     with gr.Tab("오미 레이더"):
                         radar = gr.Plot(label="기존·목표·조정 결과")
             inputs = [recipe_id, sweet, salty, umami, sodium_goal, test_data]
@@ -341,15 +586,24 @@ def create_app():
 
             def preview_recipe(identifier):
                 views = recipe_result(identifier, 0, 0, 0, None, False, apply=False)
-                return *views, gr.Checkbox(value=False, visible=identifier == TEST_RECIPE_ID)
+                return *views, gr.Checkbox(value=False, visible=identifier == TEST_RECIPE_ID), ""
 
-            site.load(preview_recipe, recipe_id, [*outputs, test_data], api_visibility="private")
+            site.load(preview_recipe, recipe_id, [*outputs, test_data, trace_view], api_visibility="private")
             cuisine.change(filter_recipes, cuisine, recipe_id, api_visibility="private")
-            recipe_id.change(preview_recipe, recipe_id, [*outputs, test_data], api_visibility="private")
+            recipe_id.change(preview_recipe, recipe_id, [*outputs, test_data, trace_view], api_visibility="private")
             mode.change(lambda value: (gr.Group(visible=value == "슬라이더"),
                                        gr.Group(visible=value == "자연어")),
                         mode, [slider_controls, natural_controls], api_visibility="private")
-            apply.click(recipe_result, inputs, outputs, api_name="adjust_recipe")
+            apply.click(recipe_result, inputs, outputs, api_name="adjust_recipe").then(
+                lambda: "", None, trace_view, api_visibility="private")
+            nl_state = gr.State(None)
+            for trigger in (ask.click, request.submit):
+                gpu_step = trigger(nl_prepare, [recipe_id, request], [nl_state, read_view, trace_view],
+                                   api_visibility="private").then(nl_model_step, nl_state, nl_state, api_visibility="private")
+                # GPU 단계가 실패해도(ZeroGPU 사용 한도 등) 계산기로 마무리한다. gradio 6.33에서는 실패 뒤 .then이 돌지 않아
+                # 성공과 실패에 각각 건다.
+                for finish in (gpu_step.success, gpu_step.failure):
+                    finish(nl_finish, nl_state, [*outputs, trace_view, read_view], api_visibility="private")
 
         with gr.Tab("실험 평가"):
             with gr.Tab("일반 LLM 감사"):
@@ -404,7 +658,7 @@ def create_app():
                 gr.Markdown("### 지시 이행 검증 불가")
                 instruction_unknown = gr.HTML(NO_DATA)
             compare.click(
-                safe(benchmark_report, (NO_DATA, None, None, [], gr.Dropdown(choices=[], value=None), NO_DATA, None)),
+                safe(benchmark_report, (NO_DATA, None, None, [], gr.update(choices=[], value=None), NO_DATA, None)),
                 benchmark, [*benchmark_outputs, failed_cases, selection, failure_view, failure_download],
                 api_name="benchmark",
             )
@@ -419,7 +673,9 @@ def create_app():
                 [rules, model_outputs, evidence], [*instruction_outputs, instruction_failure, instruction_unknown],
                 api_name="verify_instructions",
             )
-        gr.Markdown("조리 참고용입니다. 질환으로 식단을 조절하는 경우 전문가와 상담하세요.")
+        gr.Markdown("조리 참고용입니다. 질환으로 식단을 조절하는 경우 전문가와 상담하세요. "
+                    "AI 모델: Qwen3.5-4B를 한식 맛 조절용으로 미세조정한 ToolFT v3.1(GRPO). "
+                    "재료의 g과 맛 수치는 언제나 계산기 값입니다.")
     return site
 
 
