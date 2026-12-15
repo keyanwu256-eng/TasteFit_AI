@@ -1,6 +1,8 @@
+import os
 from collections import Counter
 from dataclasses import replace
 from html import escape
+from pathlib import Path
 
 import streamlit as st
 
@@ -12,8 +14,80 @@ from radar import LABELS, REFERENCE_AXES, radar_chart, target_ratios
 from sodium import meets_sodium_cap, sodium_cap_for_reduction, sodium_comparison
 from sodium_test_data import TEST_RECIPE_ID, with_test_sodium
 
+# 팀원 계산기 연결: tastefit_bridge.py와 tastefit_bundle.json이 이 폴더에 있으면 실제 자료를 쓰고, 없으면 모의 자료를 쓴다.
+# 환경 변수 TASTEFIT_DATA=demo를 주면 파일이 있어도 모의 자료를 쓴다.
+BUNDLE_PATH = Path(__file__).with_name("tastefit_bundle.json")
+USE_BRIDGE = BUNDLE_PATH.exists() and os.environ.get("TASTEFIT_DATA") != "demo"
+try:
+    from tastefit_bridge import Bridge
+    BRIDGE = Bridge.load(str(BUNDLE_PATH)) if USE_BRIDGE else None
+except ImportError:
+    BRIDGE = None
+if BRIDGE:
+    MASTER = BRIDGE.master()
+    RECIPES_BY_CUISINE = {"한식(밥)": BRIDGE.recipes(demo=True)}
+    SUBSTITUTIONS = BRIDGE.substitutions
+    taste_of, contributions_of = BRIDGE.taste_vector, BRIDGE.contributions
+    DATA_NOTE = "식약처 레시피와 국가표준식품성분표로 계산한 값이에요. 맛의 세기가 아니라 성분 농도예요."
+else:
+    taste_of, contributions_of = demo_taste, demo_contributions
+    DATA_NOTE = "테스트 데이터 · 레시피, 맛 수치와 염도는 시연용이에요."
 
-CUISINE_OPTIONS = ("전체", "한식", "중식", "일식", "동남아식", "양식")
+
+def additions_for(recipe: RecipeDraft, target: TargetSpec) -> dict[str, float]:
+    return BRIDGE.additions_for(recipe, target) if BRIDGE else ADDITIONS_BY_RECIPE.get(recipe.recipe_id, {})
+
+
+def apply_target(recipe: RecipeDraft, target: TargetSpec, calculator=None):
+    """목표를 적용합니다. 연결 모듈이 있으면 LLM이 바꿀 재료를 고르고 최적화기가 양을 정합니다(LLM이 없으면 계산기만).
+    연결 모듈이 없으면 최적화기 예외(NoFeasibleRecipe 등)를 그대로 올려 부르는 쪽이 안내 문구를 고르게 합니다."""
+    if not BRIDGE:
+        return rebalance(recipe, target, MASTER, calculator or taste_of, SUBSTITUTIONS,
+                         additions_for(recipe, target), contributions_of)
+    with st.spinner("LLM이 바꿀 재료를 고르고 계산기가 양을 정해 검사하는 중이에요…" if BRIDGE.llm else "계산하는 중이에요…"):
+        result, info = BRIDGE.solve(recipe, target, rebalance)
+        writeup = BRIDGE.write_recipe(recipe, result) if result else None
+    issues = BRIDGE.check_recipe(writeup, result) if writeup else ()
+    st.session_state.setdefault("recipe_notes", {})[recipe.recipe_id] = {"info": info, "writeup": writeup, "issues": issues}
+    return result
+
+
+def saved_note(recipe: RecipeDraft, result) -> dict | None:
+    """apply_target이 저장한 글과 설명. 없으면(이전 실행의 결과 등) 지금 만듭니다."""
+    if not BRIDGE or result is None:
+        return None
+    note = st.session_state.setdefault("recipe_notes", {}).get(recipe.recipe_id)
+    if note is None or note["writeup"] is None:
+        writeup = BRIDGE.write_recipe(recipe, result)
+        note = {"info": None, "writeup": writeup, "issues": BRIDGE.check_recipe(writeup, result)}
+        st.session_state["recipe_notes"][recipe.recipe_id] = note
+    return note
+
+
+def change_summary(recipe: RecipeDraft, result) -> tuple[str, ...]:
+    note = saved_note(recipe, result)
+    if not note:
+        return demo_change_summary(recipe, result)
+    return note["writeup"].reasons + tuple(f"확인 필요: {issue}" for issue in note["issues"])
+
+
+def llm_note(recipe: RecipeDraft, result) -> str | None:
+    """LLM이 고른 재료와 이유, 또는 계산기 답으로 바꾼 까닭을 한 줄로 알려 줍니다."""
+    note = saved_note(recipe, result)
+    info = note["info"] if note else None
+    if not info or not info["llm"]:
+        return None
+    if not info["picked"]:
+        return "LLM이 재료를 고르지 못해 계산기만으로 양을 정했어요."
+    picked = ", ".join(info["picked"])
+    tries = len(info.get("tries") or [])
+    if info["path"] == "llm":
+        note = f"LLM이 고른 재료: {picked}" + (f" · {info['reason']}" if info["reason"] else "")
+        return note + (f" (계산기 결과를 받아 {tries}번 골랐고, 그중 검사에서 가장 나은 답이에요)" if tries > 1 else "")
+    return f"LLM이 {tries}번 골랐지만({picked}) 검사에서 더 어긋나서, 마지막 수단으로 계산기만으로 정한 답을 썼어요."
+
+
+CUISINE_OPTIONS = ("전체", *RECIPES_BY_CUISINE) if BRIDGE else ("전체", "한식", "중식", "일식", "동남아식", "양식")
 
 
 def recipe_card(recipe: RecipeDraft, other: RecipeDraft | None, heading: str) -> None:
@@ -64,7 +138,7 @@ def show_sodium(original, adjusted, goal, cap, error, using_test_data):
 
 
 def calculate_taste(recipe: RecipeDraft, using_test_data: bool) -> TasteVector:
-    taste = demo_taste(recipe)
+    taste = taste_of(recipe)
     return with_test_sodium(recipe, taste) if using_test_data else taste
 
 
@@ -106,12 +180,14 @@ def show_comparison(original: TasteVector, target: TargetSpec | None, adjusted: 
             '<th scope="col">기존</th><th scope="col">목표</th><th scope="col">조정 결과</th>'
             '</tr></thead><tbody>' + "".join(rows) + "</tbody></table>"
         )
-        st.caption("모의 기준선 1.0 · 같은 레시피의 조정 전후를 비교해요. 신맛과 쓴맛은 참고 지표예요.")
+        prefix = "" if BRIDGE else "모의 "
+        st.caption(f"{prefix}기준선 1.0" + (" = 시연 레시피 10개의 중앙값" if BRIDGE else "")
+                   + " · 같은 레시피의 조정 전후를 비교해요. 신맛과 쓴맛은 참고 지표예요.")
         if adjusted:
             st.caption(
-                f"모의 염도 {format_taste(original.salinity_pct, unit='%')} → "
+                f"{prefix}염도 {format_taste(original.salinity_pct, unit='%')} → "
                 f"{format_taste(adjusted.salinity_pct, unit='%')} · "
-                f"모의 당류 {format_taste(original.sugars_g_per_100g, 1, ' g/100 g')} → "
+                f"{prefix}당류 {format_taste(original.sugars_g_per_100g, 1, ' g/100 g')} → "
                 f"{format_taste(adjusted.sugars_g_per_100g, 1, ' g/100 g')}"
             )
 
@@ -140,7 +216,7 @@ st.html("""
   <p>원하는 맛의 변화를 설정하고 재료와 다섯 가지 맛을 비교해 보세요.</p>
 </section>
 """)
-st.info("테스트 데이터 · 레시피, 맛 수치와 염도는 시연용이에요.")
+st.info(DATA_NOTE)
 
 settings, results = st.columns([1, 2.25], gap="large")
 with settings, st.container(border=True):
@@ -210,28 +286,41 @@ with settings, st.container(border=True):
                 try:
                     if sodium_goal is not None and cap is None:
                         raise SodiumDataUnavailable("기존 레시피에 신뢰할 수 있는 나트륨 데이터가 없어 목표를 확인할 수 없어요.")
-                    applied_result = rebalance(
-                        original, applied_target, MASTER, calculator, SUBSTITUTIONS,
-                        ADDITIONS_BY_RECIPE.get(original.recipe_id, {}),
-                        demo_contributions,
-                    )
+                    applied_result = apply_target(original, applied_target, calculator)
                 except (SodiumDataUnavailable, NoFeasibleLowSodiumRecipe) as error:
                     sodium_error = str(error)
                     applied_result = None
                 except NoFeasibleRecipe:
-                    if sodium_goal is not None:
-                        sodium_error = "현재 재료 제약에서 저나트륨 조건을 만족하는 조합을 찾지 못했어요."
                     applied_result = None
+                if applied_result is None and sodium_goal is not None and not sodium_error:
+                    sodium_error = "현재 재료 제약에서 저나트륨 조건을 만족하는 조합을 찾지 못했어요."
                 saved[original.recipe_id] = (applied_target, applied_result)
                 sodium_context[original.recipe_id] = (using_test_data, sodium_error)
         if applied_target is not None and applied_result is None and not sodium_error:
+            st.warning("현재 제약을 만족하는 재료 조합을 찾지 못했어요.")
+    elif BRIDGE:
+        with st.form("request"):
+            request = st.text_area("원하는 맛", placeholder="예: 조금 덜 짜고 감칠맛이 풍부하게", max_chars=500)
+            if st.form_submit_button("목표 맛 적용", type="primary", width="stretch"):
+                try:
+                    applied_target = BRIDGE.parse_request(request, original)
+                except ValueError as error:
+                    st.warning(str(error))
+                else:
+                    applied_result = apply_target(original, applied_target)
+                    saved[original.recipe_id] = (applied_target, applied_result)
+        if applied_target is not None:
+            st.caption("읽은 목표: " + (", ".join(f"{LABELS[axis]} {change:+.0%}" for axis, change in applied_target.changes.items())
+                                        or "바꿀 맛 없음"))
+        if applied_target is not None and applied_result is None:
             st.warning("현재 제약을 만족하는 재료 조합을 찾지 못했어요.")
     else:
         st.text_area("원하는 맛", placeholder="예: 조금 덜 짜고 감칠맛이 풍부하게", max_chars=500)
         st.caption("자연어 입력은 LLM 연결 후 목표 맛으로 변환돼요.")
 
-target, adjusted = (applied_target, applied_result) if mode == "슬라이더" else (None, None)
-adjusted_recipe = replace(original, ingredients=adjusted.ingredients, steps=()) if adjusted else None
+target, adjusted = (applied_target, applied_result) if mode == "슬라이더" or BRIDGE else (None, None)
+adjusted_recipe = (saved_note(original, adjusted)["writeup"].recipe if BRIDGE else
+                   replace(original, ingredients=adjusted.ingredients, steps=())) if adjusted else None
 original_taste = calculate_taste(original, using_test_data if target is not None else False)
 
 with results:
@@ -244,13 +333,15 @@ with results:
             recipe_card(original, adjusted_recipe, "기존 레시피")
         with after, st.container(border=True):
             if adjusted_recipe:
-                recipe_card(adjusted_recipe, original, "조정 레시피 · 모의 계산")
+                recipe_card(adjusted_recipe, original, "조정 레시피 · 계산" if BRIDGE else "조정 레시피 · 모의 계산")
             else:
                 st.write("목표 맛을 적용하면 조정한 재료와 양이 표시돼요.")
         if adjusted:
             with st.container(border=True):
                 st.markdown("#### 재료 변경 내역")
-                for description in demo_change_summary(original, adjusted) or ("변경된 재료가 없어요.",):
+                if note_line := llm_note(original, adjusted):
+                    st.caption(note_line)
+                for description in change_summary(original, adjusted) or ("변경된 재료가 없어요.",):
                     st.write(description)
                 show_substitutions(original, adjusted)
                 if adjusted.unmet_axes:

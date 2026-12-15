@@ -1,0 +1,37 @@
+{
+  "data": {
+    "train_short_json.jsonl": {
+      "bytes": 41851211,
+      "sha256": "c07ea394960121f86f5cf5d577c77c3163e12760a6a6190b162a91f92cf39351",
+      "rows": 15150
+    },
+    "val_mfds.jsonl": {
+      "bytes": 875182,
+      "sha256": "eaece68932a0f1db927869b6ef517ba11c7cd618777f1855a20e1595ae254d22",
+      "rows": 166
+    },
+    "val_r10k.jsonl": {
+      "bytes": 806823,
+      "sha256": "63c6aad2d954cadfdb0fe6f0306a3df32ba56d253f64e39baff3610ecba47719",
+      "rows": 240
+    }
+  },
+  "protocol": {
+    "calc_loop.py": {
+      "bytes": 22189,
+      "sha256": "4987b9048117fd603dd26ce743caef9dd6286618a6dbc0c8263f5bedb1fd3010"
+    },
+    "calc_table.json": {
+      "bytes": 103195,
+      "sha256": "6fd46386316b149a2ac4b084db16e367ad19774efaa6fd368797d2c205fc4086"
+    },
+    "toolft_protocol.py": {
+      "bytes": 8933,
+      "sha256": "bf635ffef287017912ae6e2798385a41599765bf8e9e548c4cebbaab46c37a53"
+    },
+    "toolft_v2_protocol.py": {
+      "bytes": 12457,
+      "sha256": "e50b79230fab35dd8877dac64a610f6bf8efa06d5ae0d91aaa2c3e81f9c0bfbd"
+    }
+  }
+}

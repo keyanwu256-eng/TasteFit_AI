@@ -1,0 +1,9 @@
+{
+  "data/test_v3_mfds.jsonl": "ae84b66694779b32cb5fe5fbec8f1da491849b5bb9ba0a15e7a2c7986077eed9",
+  "data/test_v3_r10k.jsonl": "f68fcd3dee9e193e170b3fd46f37838a17985794e5ca1b7045a71a94e15dca62",
+  "data/train_v3_grpo.jsonl": "194b8ad5da0be8eea626de620dec933f05b0d4a6817d9ef4f3daf91841995e23",
+  "data/train_v3_sft.jsonl": "b9dd7a7e1b7c4407c489631ceede0d385ac9b60389fd824e9addbc11b408ae08",
+  "data/v3_oracle_report.json": "b6cf0444d3a9f59c597d74ff9674ea1d60635b91be5d2885466140c0b3f45a39",
+  "data/val_v3_mfds.jsonl": "2ba2c8d094d85de8c49fdd44837600e12b715ae38a66429d63bf1b1ea0ef62b4",
+  "data/val_v3_r10k.jsonl": "32faf08aeafe34af417d4c523b9817ed68cfbe3fd7f1e466afa1e64333c20ff4"
+}

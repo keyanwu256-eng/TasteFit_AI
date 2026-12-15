@@ -33,6 +33,19 @@ def test_records():
     ]
 
 
+# 이 파일의 화면 테스트는 모의 자료(새우볶음밥 나트륨 테스트 데이터)를 전제로 합니다.
+# tastefit_bundle.json(계산기 연결)이 있어도 모의 자료로 돌도록 TASTEFIT_DATA=demo를 줍니다.
+_DEMO_DATA = patch.dict("os.environ", {"TASTEFIT_DATA": "demo"})
+
+
+def setUpModule():
+    _DEMO_DATA.start()
+
+
+def tearDownModule():
+    _DEMO_DATA.stop()
+
+
 class BenchmarkTests(unittest.TestCase):
     def test_sodium_missing_zero_increase_and_threshold(self):
         self.assertEqual(sodium_comparison(None, 0, 10), (None, 0, None, None, None))

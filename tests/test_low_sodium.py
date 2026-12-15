@@ -1,5 +1,6 @@
 import math
 import unittest
+from unittest.mock import patch
 from dataclasses import replace
 from pathlib import Path
 
@@ -23,6 +24,19 @@ def calculator(recipe):
 def solve(target, taste=calculator, substitutions=SUBSTITUTIONS):
     return rebalance(ORIGINAL, target, MASTER, taste, substitutions,
                      ADDITIONS_BY_RECIPE[ORIGINAL.recipe_id], demo_contributions)
+
+
+# 이 파일의 화면 테스트는 모의 자료(새우볶음밥 나트륨 테스트 데이터)를 전제로 합니다.
+# tastefit_bundle.json(계산기 연결)이 있어도 모의 자료로 돌도록 TASTEFIT_DATA=demo를 줍니다.
+_DEMO_DATA = patch.dict("os.environ", {"TASTEFIT_DATA": "demo"})
+
+
+def setUpModule():
+    _DEMO_DATA.start()
+
+
+def tearDownModule():
+    _DEMO_DATA.stop()
 
 
 class LowSodiumTests(unittest.TestCase):

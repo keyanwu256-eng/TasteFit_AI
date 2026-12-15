@@ -2,5 +2,8 @@ streamlit>=1.50,<2
 plotly>=6,<7
 scipy>=1.13,<2
 numpy>=1.25,<3
-gradio==6.13.0
+gradio==6.33.0
 pandas==2.3.3
+# AI 모델(tastefit_model.py). torch와 spaces는 ZeroGPU Space에 미리 설치돼 있다.
+transformers==5.25.1
+peft==0.22.0

@@ -1,0 +1,16 @@
+version,stage,section,messages,rows
+v3,grpo,d2_easy,2,200
+v3,grpo,d3_extra,2,200
+v3,grpo,hard,2,600
+v3,sft,d2_d3_anchor,3,2500
+v3,sft,hard_replace,3,1635
+v3,sft,two_turn_recovery,5,750
+v3.1,grpo,d2_easy,2,200
+v3.1,grpo,d3_extra,2,200
+v3.1,grpo,hard,2,600
+v3.1,grpo,retry_null,4,390
+v3.1,grpo,retry_replace,4,150
+v3.1,sft,d2_d3_anchor,3,2606
+v3.1,sft,hard_replace,3,1628
+v3.1,sft,two_turn_recovery,5,500
+v3.1,sft,two_turn_recovery_null,5,750
